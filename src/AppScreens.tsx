@@ -1,5 +1,9 @@
 import { sweepPositionFor } from "./components/RoleBadge";
 import { HomeScreen } from "./screens/HomeScreen";
+import { WelcomeScreen } from "./home/WelcomeScreen";
+import { markWelcomeSeen, shouldShowWelcome } from "./home/welcomeGate";
+import { hasSeenGuide } from "./home/FirstVisitGuide";
+import { guideKey } from "./home/homeGuide";
 import { MethodologyScreen } from "./screens/MethodologyScreen";
 import { MakingOfScreen } from "./screens/MakingOfScreen";
 import { CustomTaskScreen } from "./screens/CustomTaskScreen";
@@ -23,13 +27,16 @@ import { loadLastRoleId } from "./session/sessionStorage";
 import type { AiAvailability } from "./runtime/useAiAvailability";
 import type { AiBackend } from "./ai/aiBackend";
 import { useMemo } from "react";
-import { savedCustomRole } from "./customTask/savedCustomTask";
-import { isCustomTask } from "./customTask/customTaskRole";
+import { loadCustomTask, savedCustomRole } from "./customTask/savedCustomTask";
+import { customTaskConfigId, isCustomTask } from "./customTask/customTaskRole";
+import { pathToScreen, type KnownContent } from "./screenUrl";
 
 // Plain state instead of a router: the page runs inside claude.ai and from a
 // local file, where URL-based routing is unreliable.
 export type Screen =
   | { name: "home" }
+  // The first-visit welcome page, a full screen without the header and footer (web version only).
+  | { name: "welcome" }
   | { name: "methodology" }
   // Old name of the "O projektu" page, still possible in browser history: shows makingOf.
   | { name: "about" }
@@ -57,6 +64,18 @@ function sweepPositionOfRole(roleId: string): number {
   return sweepPositionFor(groups.findIndex((group) => group.role.roleId === roleId), groups.length);
 }
 
+// What the addresses (src/screenUrl.ts) may point at: only what this page really has.
+const knownContent: KnownContent = {
+  hasRole: (id) => activeRoles.some((role) => role.roleId === id),
+  hasTask: (id) => activeRoles.some((role) => role.id === id),
+  hasChallenge: (id) => challenges.some((challenge) => challenge.id === id),
+  savedCustomTaskId: () => {
+    const saved = loadCustomTask();
+    return saved ? customTaskConfigId(saved.id) : null;
+  },
+  hasAuthorTools: () => !isParticipantBuild,
+};
+
 // After a reload, go straight back to the task that was open, if that role still exists.
 export function initialScreen(): Screen {
   // ?kalibrace opens the author's calibration panel (docs/SPEC.md, M3.5).
@@ -65,6 +84,8 @@ export function initialScreen(): Screen {
   if (!isParticipantBuild && params.has("kalibrace")) return { name: "calibration" };
   // ?ukazky opens the sample evaluations for demos (docs/DEMO.md).
   if (!isParticipantBuild && params.has("ukazky")) return { name: "samples" };
+  // ?brana shows the welcome page while it is being built; the first visit will open it by itself.
+  if (isWebBuild && params.has("brana")) return { name: "welcome" };
   // ?prohlidka opens the guided tour, so a link can send someone straight to it.
   if (params.has("prohlidka")) return { name: "tour" };
   // ?testovani opens the tester scenario; it sends answers to the server, so web version only.
@@ -75,11 +96,17 @@ export function initialScreen(): Screen {
   if (isWebBuild && params.has("vlastni-vyzva")) return { name: "customTask" };
   // ?admin opens the author's admin page (docs/PRODUCTION.md, part 11); it needs the secret token.
   if (isWebBuild && params.has("admin")) return { name: "admin" };
+  // The address of the screen (/o-projektu, /role/project-manager), web version only.
+  const fromPath = isWebBuild ? pathToScreen(window.location.pathname, knownContent) : null;
+  if (fromPath) return fromPath;
   const lastRoleId = loadLastRoleId();
   // A generated custom task is known only in this browser (src/customTask/savedCustomTask.ts).
-  return lastRoleId && (activeRoles.some((role) => role.id === lastRoleId) || (isWebBuild && savedCustomRole(lastRoleId)))
-    ? { name: "task", roleId: lastRoleId }
-    : { name: "home" };
+  if (lastRoleId && (activeRoles.some((role) => role.id === lastRoleId) || (isWebBuild && savedCustomRole(lastRoleId)))) {
+    return { name: "task", roleId: lastRoleId };
+  }
+  // Someone who opens the bare root for the first time starts at the welcome page.
+  const welcome = shouldShowWelcome({ pathname: window.location.pathname, isWebBuild, guideSeen: hasSeenGuide(guideKey) });
+  return welcome ? { name: "welcome" } : { name: "home" };
 }
 
 type ScreenContentProps = {
@@ -104,6 +131,14 @@ export function ScreenContent({ screen, setScreen, aiStatus, backend }: ScreenCo
 
   return (
     <>
+      {isWebBuild && screen.name === "welcome" && (
+        <WelcomeScreen
+          roles={groups.map((group) => group.role)}
+          onEnter={() => (markWelcomeSeen(), setScreen({ name: "home" }))}
+          onPickRole={(roleId) => (markWelcomeSeen(), setScreen({ name: "role", roleId }))}
+          onOpenMakingOf={() => (markWelcomeSeen(), setScreen({ name: "makingOf" }))}
+        />
+      )}
       {screen.name === "home" && (
         <HomeScreen
           activeRoles={activeRoles}

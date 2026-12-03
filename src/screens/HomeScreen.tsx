@@ -6,10 +6,7 @@ import { DailyChallengeCard } from "../challenges/DailyChallengeCard";
 import { CustomTaskCard } from "../customTask/CustomTaskCard";
 import type { ChallengeConfig } from "../challenges/challengeSchema";
 import { useCallback, useState } from "react";
-import { MessageSquare } from "lucide-react";
 import { useGuideOpener } from "../home/guideButton";
-import { FeedbackDialog } from "../components/FeedbackDialog";
-import { isWebBuild } from "../buildFlags";
 import { RoleList } from "../home/RoleList";
 import { FirstVisitGuide, hasSeenGuide } from "../home/FirstVisitGuide";
 import { guideKey, guideSteps } from "../home/homeGuide";
@@ -47,7 +44,6 @@ export function HomeScreen({
   onOpenCustomTask,
 }: HomeScreenProps) {
   const roleCards = roleGroups(activeRoles);
-  const [isSuggestionOpen, setIsSuggestionOpen] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(() => !hasSeenGuide(guideKey));
   // The "?" in the header opens it again.
   useGuideOpener(useCallback(() => setIsGuideOpen(true), []));
@@ -69,11 +65,8 @@ export function HomeScreen({
         />
       </div>
 
-      {/* The note sits under the heading on every screen; the extra space below keeps it apart from the cards. */}
-      <div className="mb-5 space-y-1" data-guide="roles">
+      <div className="mb-5" data-guide="roles">
         <h2>Vyber si roli</h2>
-        {/* Role Lab is for practice for now (decided 17. 11. 2026): said once, where people choose. */}
-        <p className="text-sm text-ink-muted">Je to trénink, ne zkouška. Výsledek vidíš jen ty.</p>
       </div>
       {activeRoles.length === 0 && (
         <p className="text-ink-muted mb-8">
@@ -84,22 +77,6 @@ export function HomeScreen({
 
       {/* Web: opens the custom task here. claude.ai pages: a link to the web version. */}
       <CustomTaskCard onOpen={onOpenCustomTask} />
-
-      {/* Instead of a list of roles "coming soon": ask which role is missing. The answer
-          lands in the author's backlog. The form needs the server, so web version only. */}
-      {isWebBuild && (
-        <>
-          <button
-            type="button"
-            onClick={() => setIsSuggestionOpen(true)}
-            className="inline-flex items-center gap-2 text-ink-muted hover:text-ink underline-offset-4 hover:underline"
-          >
-            <MessageSquare aria-hidden="true" size={16} />
-            Chybí ti tvoje role? Napiš autorovi
-          </button>
-          <FeedbackDialog open={isSuggestionOpen} page="home-role" onClose={() => setIsSuggestionOpen(false)} />
-        </>
-      )}
     </section>
   );
 }
@@ -119,7 +96,7 @@ function HomeHero({
   onOpenAbout?: () => void;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-card mb-6 bg-linear-to-br from-[#241d5c] via-[#3a2a8a] to-[#5a37b8]">
+    <div className="rl-on-dark relative overflow-hidden rounded-card mb-6 bg-linear-to-br from-[#241d5c] via-[#3a2a8a] to-[#5a37b8]">
       <svg viewBox="0 0 640 80" preserveAspectRatio="none" aria-hidden="true" className="sm:hidden absolute bottom-0 left-0 w-full h-10">
         <defs>
           <linearGradient id="home-hero-strip" x1="0" y1="1" x2="1" y2="0">
@@ -155,7 +132,7 @@ function HomeHero({
       </svg>
       <div className="relative text-white px-6 pt-6 pb-12 sm:px-8 sm:py-10 sm:max-w-2xl">
         <h1 className="mb-3 sm:mb-4 sm:text-[34px]">Práce s AI na úkolu z praxe</h1>
-        <p className="text-white/85 leading-relaxed text-balance sm:text-lg">Vyřeš úkol z praxe s AI asistentem a uvidíš hodnocení výsledku i postupu.</p>
+        <p className="text-white/85 leading-relaxed text-balance sm:text-lg">Vyzkoušíš si pracovní úkol s AI asistentem a uvidíš, co ti jde i co zlepšit.</p>
         <div className="mt-5 sm:mt-8 flex flex-wrap gap-2">
           {/* The one solid button: for anyone who wants to see how it works before spending 15 minutes. */}
           <button type="button" data-guide="tour" onClick={onOpenTour} className="rounded-full bg-white text-[#241d5c] px-4 py-2 font-semibold hover:bg-white/90">

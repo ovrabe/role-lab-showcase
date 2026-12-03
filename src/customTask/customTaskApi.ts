@@ -60,4 +60,4 @@ export const fetchCustomTaskStatus = (id: string) => postId("/api/custom-task-st
 export const requestCustomTaskShare = (id: string) => postId("/api/custom-task-share", id);
 
 /** The one link for both: the status for whoever generated the task, the task for colleagues once approved. */
-export const customTaskLink = (id: string) => `${window.location.origin}/?vlastni-vyzva=${id}`;
+export const customTaskLink = (id: string) => `${window.location.origin}/vlastni-vyzva/${id}`;

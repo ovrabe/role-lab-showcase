@@ -4,7 +4,7 @@ import { GeneratedPreview } from "./GeneratedPreview";
 import { loadCustomTask, saveCustomTask } from "./savedCustomTask";
 import { customTaskConfigId } from "./customTaskRole";
 
-// A link ?vlastni-vyzva=<id> opened in another browser than the one that generated the task.
+// A link /vlastni-vyzva/<id> (the old one: ?vlastni-vyzva=<id>) opened in another browser than the one that generated the task.
 
 const waitingText: Record<string, string> = {
   none: "Tenhle úkol zatím není sdílený.",

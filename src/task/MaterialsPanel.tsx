@@ -109,7 +109,7 @@ function MaterialView({
       ) : (
         // Same renderer as the assistant's answers; wide tables scroll inside their own box on a phone.
         <div className="bg-surface border border-line rounded-control p-4">
-          <Markdown text={text} />
+          <Markdown text={text} headingLevel={4} />
         </div>
       )}
     </section>

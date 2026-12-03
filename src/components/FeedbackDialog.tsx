@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { apiHeaders } from "../ai/apiHeaders";
 
 type FeedbackDialogProps = { open: boolean; page: string; onClose: () => void };
@@ -10,6 +10,8 @@ type SendState = "idle" | "sending" | "sent" | "limit" | "error";
  */
 export function FeedbackDialog({ open, page, onClose }: FeedbackDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // A unique id per dialog, so two dialogs on one page never share a heading id.
+  const titleId = useId();
   const [message, setMessage] = useState("");
   const [contact, setContact] = useState("");
   const [state, setState] = useState<SendState>("idle");
@@ -51,12 +53,12 @@ export function FeedbackDialog({ open, page, onClose }: FeedbackDialogProps) {
     <dialog
       ref={dialogRef}
       onClose={close}
-      aria-labelledby="feedback-title"
+      aria-labelledby={titleId}
       className="card m-auto w-[min(32rem,calc(100vw-2rem))] text-base text-left text-ink backdrop:bg-black/40"
     >
       {state === "sent" ? (
         <div className="space-y-4">
-          <h2 id="feedback-title">Díky, zpráva dorazila</h2>
+          <h2 id={titleId}>Díky, zpráva dorazila</h2>
           <p>Autor si ji přečte.{contact.trim() ? " Až se k námětu dostane, dá ti vědět, jak s ním naložil." : ""}</p>
           <button type="button" autoFocus onClick={close} className="rounded-full bg-action text-action-contrast px-5 py-2 font-semibold">
             Zavřít
@@ -64,7 +66,7 @@ export function FeedbackDialog({ open, page, onClose }: FeedbackDialogProps) {
         </div>
       ) : (
         <form onSubmit={send} className="space-y-4">
-          <h2 id="feedback-title">Zpětná vazba</h2>
+          <h2 id={titleId}>Zpětná vazba</h2>
           <p className="text-ink-muted">Co se líbilo, co nefungovalo, co by stálo za změnu? Zprávu si přečte autor.</p>
           <label className="block">
             <span className="block font-medium mb-1">Zpráva</span>

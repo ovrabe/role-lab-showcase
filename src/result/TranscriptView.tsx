@@ -79,7 +79,7 @@ export function TranscriptView({ transcript, submission, reflection, citations, 
             {entry.kind === "assistant" && !hasHighlight(entry.content, cited) ? (
               // Nothing cited here, so it can look like the chat: tables, bold, lists.
               <div className="w-full break-words">
-                <Markdown text={entry.content} />
+                <Markdown text={entry.content} headingLevel={3} />
               </div>
             ) : (
             <p

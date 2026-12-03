@@ -99,7 +99,7 @@ async function decide(record, status) {
   const ttlDays = Math.floor((await redis("TTL", keyOf(record.id))) / 86_400);
   console.log(
     status === "approved"
-      ? `Schváleno. Odkaz pro kolegy: https://role-lab-gamma.vercel.app/?vlastni-vyzva=${record.id}\nÚkol se smaže asi za ${ttlDays} dní.`
+      ? `Schváleno. Odkaz pro kolegy: https://role-lab-gamma.vercel.app/vlastni-vyzva/${record.id}\nÚkol se smaže asi za ${ttlDays} dní.`
       : "Zamítnuto. Úkol zůstává jen tomu, kdo ho vygeneroval.",
   );
 }

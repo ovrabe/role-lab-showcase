@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadChallenges } from "./loadChallenges";
 import { parseChallenges } from "./parseChallenges";
+import { skillGoals } from "../roles/skillNames";
 
 const { challenges, errors } = loadChallenges();
 const validChallenge = structuredClone(challenges[0]);
@@ -20,6 +21,17 @@ describe("challenge configs in data/challenges", () => {
     // The task asks what to check; words like these would give the answer away.
     for (const challenge of challenges) {
       expect(`${challenge.title} ${challenge.task}`).not.toMatch(/chyb[aěuy] je|záludnost|past/i);
+    }
+  });
+});
+
+describe("what a challenge trains (skillGoals)", () => {
+  it("has a sentence for every skill a challenge uses, with no hint of a mistake", () => {
+    for (const skill of new Set(challenges.map((challenge) => challenge.skill))) {
+      expect(skillGoals[skill].length).toBeGreaterThan(20);
+    }
+    for (const goal of Object.values(skillGoals)) {
+      expect(goal).not.toMatch(/chyb|záludn|past|špatn|podvrh|nesrovnal/i);
     }
   });
 });

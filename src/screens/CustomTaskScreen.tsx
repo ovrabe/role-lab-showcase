@@ -8,6 +8,7 @@ import { SharePanel } from "../customTask/SharePanel";
 import { SharedTaskView } from "../customTask/SharedTaskView";
 import { findSensitiveData } from "../customTask/sensitiveData";
 import { SensitiveNotice } from "../customTask/SensitiveNotice";
+import { sharedTaskIdOf } from "../screenUrl";
 
 // "Vlastní výzva" (docs/SPEC.md, section 14), step 1 and 2: the description and the optional
 // table. Only the text in the preview leaves the browser. Step 3: the server generates the task.
@@ -26,7 +27,7 @@ export function buildRequestText(role: string, situation: string, deliverable: s
 
 export function CustomTaskScreen({ onStart }: { onStart: (taskId: string) => void }) {
   // A link to someone else's task shows only that task (src/customTask/SharedTaskView.tsx).
-  const linkedId = new URLSearchParams(window.location.search).get("vlastni-vyzva");
+  const linkedId = sharedTaskIdOf(window.location);
   const saved = loadCustomTask();
   if (linkedId && linkedId !== saved?.id) {
     return (
@@ -135,11 +136,18 @@ function CustomTaskForm({ onStart }: { onStart: (taskId: string) => void }) {
           <FileSpreadsheet aria-hidden="true" size={18} />
           Tabulka jako vzor <span className="font-normal text-ink-muted">(nepovinné)</span>
         </span>
-        <p className="text-sm text-ink-muted mb-2">
+        <p id="custom-task-table-help" className="text-sm text-ink-muted mb-2">
           CSV nebo Excel. Přečte se jen v tvém prohlížeči. Odejdou z ní jen názvy sloupců, typ hodnot a hrubé rozsahy, nikdy
           samotné hodnoty. Podle toho se vymyslí data, která vypadají podobně.
         </p>
-        <input type="file" accept=".csv,.tsv,.txt,.xlsx,.xls,.ods" onChange={onFile} className="block text-sm" />
+        <input
+          type="file"
+          accept=".csv,.tsv,.txt,.xlsx,.xls,.ods"
+          onChange={onFile}
+          aria-label="Tabulka jako vzor (nepovinné)"
+          aria-describedby="custom-task-table-help"
+          className="block text-sm"
+        />
         {fileError && <p role="alert" className="mt-2 text-sm text-notice-ink">{fileError}</p>}
         {summary && (
           <fieldset className="mt-3 rounded-control border border-line p-3">

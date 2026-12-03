@@ -38,6 +38,9 @@ export default function App() {
     if (screen.name !== "admin") track("screen_view", screen.name);
   }, [screen]);
 
+  // The welcome page is the whole screen: no header, no footer.
+  if (screen.name === "welcome") return <ScreenContent screen={screen} setScreen={setScreen} aiStatus={status} backend={backend} />;
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* import.meta.env.DEV lets the build drop this banner entirely. */}

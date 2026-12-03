@@ -116,7 +116,7 @@ Hotové kroky označuje ✅ (listopad 2026). Navíc hotovo: patička s odkazem n
 
 - zpráva z okna „Poslat zpětnou vazbu“ vždy, se štítkem `zpětná vazba`,
 - odpověď „Odpovídá hodnocení tvé práci?“ jen když je záporná nebo s komentářem, se štítkem `hodnocení`,
-- zpráva z testovacího scénáře (`?testovani`, jen webová verze) se štítkem `testování`.
+- zpráva z testovacího scénáře (`/testovani`, jen webová verze) se štítkem `testování`.
 
 E-mail je všude nepovinný a slouží jen k odpovědi na danou zprávu. Nastavení serveru: `GITHUB_ISSUES_TOKEN` a `GITHUB_ISSUES_REPO`. Když chybí nebo GitHub nejde, zprávy zůstanou v Upstash a nic se neztratí.
 
@@ -227,7 +227,7 @@ Schváleno 22. 11. 2026. Autor chce vidět návštěvnost, průběh a výsledky 
 
 ### Admin
 
-- **Kroky:** admin API `/api/admin` a stránka `?admin`, obojí s tajným tokenem `ADMIN_TOKEN` z nastavení Vercelu.
+- **Kroky:** admin API `/api/admin` a stránka `/admin`, obojí s tajným tokenem `ADMIN_TOKEN` z nastavení Vercelu.
 - **Ochrana tokenu:** porovnání v konstantním čase, nejvýš 10 chybných pokusů z adresy za den, upozornění v GitHub Issues.
 - **Kde je token:** v prohlížeči jen po dobu otevřené karty (sessionStorage).
 - **Co admin umí:** ukazuje součty, schvaluje sdílení vlastních výzev a vypíná generování. Každou akci zapisuje do logu.
@@ -268,3 +268,35 @@ Schváleno 22. 11. 2026. Autor chce vidět návštěvnost, průběh a výsledky 
 | Únik osobních údajů | Admin vrací jen součty a vlastní frontu zpětné vazby (kontakt testera jen přihlášenému autorovi); log akcí bez adres | test |
 
 **Zbylé riziko:** kdo získá token (třeba z odemčeného počítače), vidí zpětnou vazbu včetně kontaktů a může schvalovat sdílení. Proto token jen ve správci hesel. Při podezření vygeneruj nový, ve Vercelu ho přepiš a nasaď znovu. Starší nasazení si drží starou hodnotu, ale jejich adresy (`role-xxxx-ovrabe.vercel.app`) chrání Vercel Authentication (Deployment Protection, Standard), takže se k nim bez přihlášení do Vercelu nikdo nedostane. Ověřeno 23. 11. 2026.
+
+## 12. Adresy stránek (od verze 3.0)
+
+Každá obrazovka webové verze má vlastní adresu, stejně jako záložky uvnitř úkolu a adminu. Jde poslat odkaz na konkrétní část a obnovení stránky zůstane na místě. Verze pro claude.ai adresy nemají.
+
+| Adresa | Obrazovka |
+|---|---|
+| `/` | úvod |
+| `/prohlidka` | prohlídka |
+| `/o-projektu` | O projektu (čísla, graf vývoje, schéma, hrozby) |
+| `/jak-hodnotime` | Jak hodnotíme |
+| `/vyzvy` | mapa výzev |
+| `/vyzva/<id>` | jedna výzva |
+| `/role/<id>` | úkoly role |
+| `/ukol/<id>` | jeden úkol, otevře se na zadání |
+| `/ukol/<id>/zadani`, `/podklady`, `/asistent`, `/odevzdani` | záložky úkolu |
+| `/ukol/<id>/vysledek` | výsledek po odevzdání (bez odevzdání se otevře zadání) |
+| `/ukol/vlastni` | vlastní výzva, kterou má tento prohlížeč uložený (stejné záložky) |
+| `/profil` | můj profil (vlastní údaje jsou jen v prohlížeči, příjemce odkazu uvidí svůj profil) |
+| `/co-je-noveho` | co je nového |
+| `/testovani` | scénář pro testery |
+| `/vlastni-vyzva` | vlastní výzva |
+| `/vlastni-vyzva/<id>` | sdílená vlastní výzva |
+| `/admin`, `/admin/prehled`, `/ukoly`, `/modely`, `/ke-schvaleni`, `/zpetna-vazba` | admin (s tajným tokenem, adresa nic neprozrazuje) |
+| `/kalibrace`, `/ukazky` | nástroje autora, jen ve verzi pro autora, ne na webu |
+
+- **Jak to funguje:** adresu a obrazovku převádí čistá funkce `src/screenUrl.ts`. Server vrací pro každou adresu stejnou stránku (pravidlo `rewrites` ve `vercel.json`, které nezachytí `/api/`, `/_vercel/`, složku BotID a žádnou adresu se souborem, tedy s tečkou: písma, obrázek, `/robots.txt` i `/favicon.ico` zůstávají soubory nebo chybou 404). Neznámá adresa nebo neznámé id ukáže úvod a adresa se opraví na `/`.
+- **Záložky** se do adresy zapisují bez nového záznamu v historii: tlačítko zpět opustí úkol, nevrací se po záložkách.
+- **Id sdílené výzvy v cestě:** id je klíč k úkolu. Vercel Analytics ho nedostane, `src/ai/vercelInsights.ts` ho z adresy nahradí (`/vlastni-vyzva/sdilena`). Vlastní úkol v adrese sám id nemá (`/ukol/vlastni`). V záznamech požadavků Vercelu je celá adresa vidět tak jako dřív.
+- **Staré odkazy** `?prohlidka`, `?jak-vznikl`, `?testovani`, `?admin` a `?vlastni-vyzva=<id>` fungují dál a po otevření se adresa přepíše na novou. Slack proto může odkazovat na `/?admin`, dokud ho autor nepřepíše na `/admin`.
+- **Uvítací stránka:** kdo poprvé otevře holý kořen `/` a nikdy neprošel první nápovědou domovské stránky, vidí celoobrazovkovou uvítací stránku (`src/home/WelcomeScreen.tsx`, pravidlo v `src/home/welcomeGate.ts`). Odchod z ní se ukládá stejnou značkou jako první nápověda (`role-lab:guide:home`), takže po ní nenásleduje druhé uvítání a stávající uživatelé ji nevidí. Odkaz na konkrétní stránku (`/role/…`, `/vyzva/…`) ji přeskočí. `?brana` ji vynutí pro vyzkoušení.
+- **Kontrola po vydání:** `npm run smoke` volá každou adresu zvlášť a ověřuje, že `/api/neexistuje`, `/robots.txt` a `/favicon.ico` zůstávají 404 a písmo s obrázkem soubory. Pravidlo ve `vercel.json` se lokálně vyzkoušet nedá, projeví se až na Vercelu. Kdyby selhalo, stačí vrátit změnu.

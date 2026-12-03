@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
-import { TabBar, panelId, tabId, type TabId } from "./TabBar";
+import { TabBar, panelId, tabId, tabLabels, type TabId } from "./TabBar";
 import { AiIcon } from "../components/AiIcon";
 import type { stepStates } from "./taskProgress";
 
 // The two ways the task screen lays out its four panels (split out of TaskScreen.tsx).
 type Panels = Record<TabId, ReactNode>;
+
+// The one panel of the left column on a wide screen: Zadání and Podklady take turns in it.
+const leftPanelId = "task-left-panel";
 
 /** Computer: brief and materials share the left column, the assistant and the submission are always visible. */
 export function WideTaskLayout({ panels, leftTab, onSelect }: { panels: Panels; leftTab: TabId; onSelect: (tab: TabId) => void }) {
@@ -16,8 +19,10 @@ export function WideTaskLayout({ panels, leftTab, onSelect }: { panels: Panels; 
           the submission card below. */}
       <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-6">
         <div className="soft-card min-w-0 p-6">
-          <TabBar tabs={["brief", "materials"]} activeTab={leftTab} onSelect={onSelect} />
-          <div role="tabpanel" id={panelId(leftTab)} aria-labelledby={tabId(leftTab)} className="pt-6">
+          <TabBar tabs={["brief", "materials"]} activeTab={leftTab} onSelect={onSelect} controls={leftPanelId} />
+          <div role="tabpanel" id={leftPanelId} aria-labelledby={tabId(leftTab)} className="pt-6">
+            {/* The headings of the panel (Situace, Podklady...) sit under this one, so the outline has no gap. */}
+            <h2 className="sr-only">{tabLabels[leftTab]}</h2>
             {panels[leftTab]}
           </div>
         </div>
@@ -63,6 +68,7 @@ export function PhoneTaskLayout({ panels, activeTab, onSelect, steps, slideFrom 
           hidden={tab !== activeTab}
           className={`soft-card p-4 mt-2 ${tab === activeTab && slideFrom ? `rl-slide-from-${slideFrom}` : ""}`}
         >
+          <h2 className="sr-only">{tabLabels[tab]}</h2>
           {panels[tab]}
         </div>
       ))}

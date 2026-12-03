@@ -85,7 +85,7 @@ export function DevelopmentChart() {
           height={height}
           viewBox={`0 0 ${width} ${height}`}
           role="img"
-          aria-label={`Průběh vývoje: ${formatHours(totalHours)} aktivní práce ve ${workingDays.length} dnech od 30. 9. do 20. 11. 2026. Funkční prototyp po 4,5 h, úplný prototyp po ${formatHours(cumulative[prototypeIndex])}, pak rozšiřování a ladění.`}
+          aria-label={`Průběh vývoje: ${formatHours(totalHours)} aktivní práce ve ${workingDays.length} dnech od ${dateLabel(0)} do ${dateLabel(lastIndex)} 2026. Funkční prototyp po 4,5 h, úplný prototyp po ${formatHours(cumulative[prototypeIndex])}, pak rozšiřování a ladění.`}
           className="block max-w-full overflow-visible"
         >
           <line x1={x(0)} x2={x(lastIndex)} y1={plotBottom} y2={plotBottom} strokeWidth={0.5} className="stroke-ink-muted" />

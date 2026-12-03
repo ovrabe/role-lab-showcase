@@ -3,6 +3,7 @@ import { z } from "zod";
 import { buildChallengePrompt } from "../src/challenges/challengePrompt.js";
 import { maxAnswerChars, minAnswerChars, validateChallengeReply, type ChallengeResult } from "../src/challenges/challengeResult.js";
 import { asClaudeError, mayTryAgain, parseJsonReply, type HandlerDeps } from "./handlers.js";
+import { replyAddressesFormally } from "../src/challenges/formalAddress.js";
 import { badRequest, json, limitReachedResponse, limitResponse, readJson } from "./http.js";
 import { handleClaudeFailure } from "./claudeFailure.js";
 import { cutOffEstimator, reserveBudget, settleAfter, worstCaseMicroUsd, type BudgetReservation } from "./spendBudget.js";
@@ -63,9 +64,12 @@ async function scoreChallenge(
   if (limited) return limited;
 
   // An unreadable reply (cut short, or broken JSON) gets one more try: it costs a fraction
-  // of a crown and the person never sees the hiccup.
+  // of a crown and the person never sees the hiccup. So does a reply that addresses the person
+  // with "vy" (the model slips now and then despite the instruction); if the second one does it
+  // too, the first is still better than nothing and is shown as it is.
   const call = measureCall(limiter.metrics, "challenge");
   let raw: unknown;
+  let formalReply: unknown;
   for (let attempt = 1; attempt <= 2 && raw === undefined && (attempt === 1 || (await mayTryAgain(deadline, budget))); attempt++) {
     try {
       raw = parseJsonReply(
@@ -74,13 +78,20 @@ async function scoreChallenge(
           onUsage: (model, usage) => (call.usage(model, usage), budget.record(model, usage)),
         }),
       );
+      if (replyAddressesFormally(raw)) {
+        call.add("challenge.formal_address");
+        formalReply ??= raw;
+        raw = undefined;
+      }
     } catch (error) {
       const failure = asClaudeError(error, deadline);
       await handleClaudeFailure({ limiter, issues }, "challenge", request, failure);
+      if (formalReply !== undefined) break;
       await call.finish(failure.code);
       return json({ kind: "error", code: failure.code, message: failure.message } satisfies ChallengeResponse);
     }
   }
+  raw ??= formalReply;
   if (raw === undefined) {
     await call.finish("invalid_json");
     return json({ kind: "invalid", problems: ["invalid_json"] } satisfies ChallengeResponse);

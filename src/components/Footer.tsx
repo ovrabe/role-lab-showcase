@@ -5,9 +5,10 @@ import { FeedbackDialog } from "./FeedbackDialog";
 
 // Author credit, in English on purpose (the author's choice). A visible LinkedIn link, so
 // people looking at the project find the right person; no e-mail or phone, the page is public.
-const linkedInUrl = "https://www.linkedin.com/in/ondrej-vrabel/";
+export const linkedInUrl = "https://www.linkedin.com/in/ondrej-vrabel/";
 
-const linkClass = "inline-flex items-center gap-1.5 hover:text-ink underline-offset-4 hover:underline";
+// min-h-6: a click target of at least 24 px (WCAG 2.2, 2.5.8).
+const linkClass = "inline-flex min-h-6 items-center gap-1.5 hover:text-ink underline-offset-4 hover:underline";
 
 type FooterProps = { page: string; onOpenReleaseNotes: () => void; onOpenMakingOf: () => void };
 

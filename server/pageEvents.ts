@@ -12,7 +12,7 @@ import type { MetricEntries } from "./metrics.js";
 
 // The screens of src/AppScreens.tsx; ids of tasks and challenges are never sent here.
 export const screenNames = [
-  "home", "methodology", "about", "makingOf", "customTask", "profile", "releaseNotes",
+  "home", "welcome", "methodology", "about", "makingOf", "customTask", "profile", "releaseNotes",
   "challenge", "challengeMap", "calibration", "samples", "tour", "testing", "role", "task",
 ] as const;
 export const taskSteps = ["first_message", "data_attached", "restarted"] as const;

@@ -86,7 +86,8 @@ function TourWalkthrough({ tour, onChooseTask, onTryChallenge }: TourProps & { t
     <article className={`mx-auto space-y-6 ${stage === 3 ? "" : "max-w-3xl"}`}>
       <header className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold text-ink-muted">Prohlídka · {tour.title}</p>
+          {/* The page's heading for screen readers; it looks like the quiet line above the steps. */}
+          <h1 className="text-sm font-semibold text-ink-muted">Prohlídka · {tour.title}</h1>
           {(stage > 0 || sentCount > 0) && (
             <button type="button" onClick={restart} className="flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink">
               <RotateCcw aria-hidden="true" size={14} /> Začít znovu
@@ -109,6 +110,7 @@ function TourWalkthrough({ tour, onChooseTask, onTryChallenge }: TourProps & { t
       {stage === 0 && (
         <>
           <Coach>{tour.coach.brief}</Coach>
+          <h2 className="sr-only">Zadání</h2>
           <BriefPanel role={tour.role} />
           <MaterialTable tour={tour} />
           <NextButton onClick={() => setStage(1)}>Začít rozhovor s asistentem</NextButton>

@@ -25,6 +25,8 @@ import { customTaskIdOf, isCustomTask } from "../customTask/customTaskRole";
 import { SharePanel } from "../customTask/SharePanel";
 import { useTaskGuide } from "../task/TaskGuide";
 import { useGuideOpener } from "../home/guideButton";
+import { useAddressPath } from "../useAddressPath";
+import { taskPath, taskResultSegment, taskSegmentOf, taskTabSegments } from "../screenUrl";
 
 type TaskScreenProps = {
   role: RoleConfig;
@@ -38,7 +40,11 @@ export function TaskScreen({ role, roleSweepPosition, aiStatus, backend }: TaskS
   const isWide = useIsWideScreen();
   // On a phone all four panels are tabs. On a wide screen only brief and
   // materials share the left column; assistant and submission are always visible.
-  const [activeTab, setActiveTab] = useState<TabId>("brief");
+  // The tab named in the address (/ukol/<id>/podklady) opens first; without one, the brief.
+  const [activeTab, setActiveTab] = useState<TabId>(() => {
+    const segment = taskSegmentOf(window.location.pathname);
+    return (Object.keys(taskTabSegments) as TabId[]).find((tab) => taskTabSegments[tab] === segment) ?? "brief";
+  });
   const leftTab: TabId = activeTab === "materials" ? "materials" : "brief";
 
   // Which side the newly shown tab slides in from on a phone (phoneLayout.css).
@@ -59,6 +65,8 @@ export function TaskScreen({ role, roleSweepPosition, aiStatus, backend }: TaskS
     }
   }
   const controls = useTaskSession(role);
+  // The address follows the tab, and after submitting shows the result (/ukol/<id>/vysledek).
+  useAddressPath(taskPath(role.id, controls.session.submittedAt ? taskResultSegment : taskTabSegments[activeTab]));
   const evaluation = useEvaluation(role, controls, backend);
   const guide = useTaskGuide();
   // The "?" in the header, while the task is still open (after submitting, the steps no longer apply).

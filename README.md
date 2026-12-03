@@ -2,6 +2,10 @@
 
 **Try it:** [role-lab-gamma.vercel.app](https://role-lab-gamma.vercel.app)
 
+<p align="center">
+  <img src="docs/jak-funguje.png" alt="Role Lab v kostce: dostaneš úkol z práce, pracuješ s AI asistentem, ověříš jeho výstup a hodnocení každé skóre doloží citací z tvého rozhovoru" width="800">
+</p>
+
 > **In English, briefly.** Role Lab assesses how a person *works with AI* on a realistic task from their role, not what they know about AI. You solve a work task (e.g. a Black Friday recommendation for a category manager) with an AI assistant; the page records the whole process. A second Claude call then scores it against a public rubric in five areas, every score backed by a quote from the transcript. The overall level is computed by code, not by the model, and a reviewer can adjust each score. Built AI-first: Claude Code wrote the code, tests and reviews; a human set the direction, reviewed quality and decided on risk and cost. How it was built, in numbers: [role-lab-gamma.vercel.app/?jak-vznikl](https://role-lab-gamma.vercel.app/?jak-vznikl). The UI is in Czech.
 
 ## Co to je
@@ -24,6 +28,12 @@ V podkladech jsou schované záludnosti, které asistent sám neprozradí. Kdo v
 4. Hodnotitel (Claude Opus) dostane celý záznam, rubriku a klíč se záludnostmi a vrátí skóre v pěti oblastech. Každé skóre musí doložit citací.
 5. Kód ověří, že citace v záznamu opravdu jsou, a celkovou úroveň spočítá podle pevných pravidel role. Model úroveň nevybírá.
 6. Výsledek ukáže skóre, citace, rozbor záludností a doporučené cvičení. Pokrok v pěti dovednostech a odznaky se ukládají jen v prohlížeči.
+
+Takhle vypadá výsledek (z prohlídky, data jsou vymyšlená). Klik na citaci posune záznam na dané místo:
+
+<p align="center">
+  <img src="docs/vysledek.png" alt="Výsledek hodnocení: celková úroveň 3 ze 4, průměr pěti oblastí a vysvětlení, na čem skóre stojí" width="800">
+</p>
 
 ## Architektura
 
@@ -71,6 +81,12 @@ npm run dev
 ```
 
 Na `http://localhost:5173` běží stránka v náhledu bez AI. Adresa `http://localhost:5173/?simulace` nahradí Clauda vymyšlenými odpověďmi, takže si projdeš celý postup bez klíče a bez útraty.
+
+Webovou verzi s vlastními serverovými funkcemi, jako na Vercelu, ale bez klíče a s vymyšlenými odpověďmi, spustíš takhle:
+
+```bash
+npm run dev:web:mock
+```
 
 ```bash
 npm test

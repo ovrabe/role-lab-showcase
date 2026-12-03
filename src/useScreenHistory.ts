@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type { Screen } from "./AppScreens";
 import { roleOfTask } from "./roles/taskRoles";
 import { isWebBuild } from "./buildFlags";
+import { screenToPath, searchWithoutScreenFlags, sharedTaskIdOf } from "./screenUrl";
+import { customTaskIdOf } from "./customTask/customTaskRole";
 
 // The screens the person came through, so the arrows in the header work like a browser's:
 // back returns where they really were (not always to the home page), forward undoes a back.
@@ -22,10 +24,37 @@ const isEntry = (value: unknown): value is Entry =>
   typeof value === "object" && value !== null && (value as Entry).roleLab === true;
 
 // After a reload straight into a task, back should still lead to that role's tasks.
-function startingScreens(first: Screen): Screen[] {
-  if (first.name === "home") return [home];
-  if (first.name === "task") return [home, { name: "role", roleId: roleOfTask(first.roleId) }, first];
+export function startingScreens(first: Screen): Screen[] {
+  if (first.name === "home" || first.name === "welcome") return [first];
+  if (first.name === "task") {
+    // A custom task has no role page, and its id (the key to its shared link) must not reach an
+    // address (/role/custom-<id>): back leads to the custom task page instead.
+    if (customTaskIdOf(first.roleId) !== null) return [home, { name: "customTask" }, first];
+    return [home, { name: "role", roleId: roleOfTask(first.roleId) }, first];
+  }
   return [home, first];
+}
+
+// The address a starting screen gets in the browser's history (docs/PRODUCTION.md, part 12).
+// The screen that was opened keeps its own address when it already has the right path (and with
+// it campaign labels like ?utm_source=...) and the sub-page the visitor came with (/ukol/<id>/podklady,
+// /vlastni-vyzva/<id>). Every other entry, and an old query link (?jak-vznikl, ?admin, the old
+// shared link ?vlastni-vyzva=<id>), gets the path of its screen.
+// `opened` is the address as the visitor came with it, read before the first entry rewrites it.
+export function startingUrl(screen: Screen, isOpened: boolean, opened: { pathname: string; search: string }): string {
+  const { pathname, search } = opened;
+  const path = screenToPath(screen);
+  if (!isOpened) return path;
+  // Campaign labels (?utm_source=...) of an old link stay when its screen name is replaced by the path.
+  const labels = searchWithoutScreenFlags(search);
+  // The old shared link carries the task's id in the query; the new one has it in the path.
+  if (screen.name === "customTask") {
+    const sharedId = sharedTaskIdOf(opened);
+    return sharedId ? `/vlastni-vyzva/${encodeURIComponent(sharedId)}${labels}` : path + labels;
+  }
+  // A task or the admin opened on a tab (/ukol/<id>/podklady) keeps it.
+  const isSubPage = pathname.startsWith(`${path}/`) && (screen.name === "task" || screen.name === "admin");
+  return pathname === path || isSubPage ? pathname + labels : path + labels;
 }
 
 export function useScreenHistory(initial: () => Screen) {
@@ -51,10 +80,12 @@ export function useScreenHistory(initial: () => Screen) {
       // Fresh visit: write the starting screens into the browser's history, so its back
       // button walks the same way as the arrow in the header.
       const screens = startingScreens(trail.current);
+      const opened = { pathname: window.location.pathname, search: window.location.search };
       screens.forEach((screen, index) => {
         const entry: Entry = { roleLab: true, screen, index };
-        if (index === 0) window.history.replaceState(entry, "");
-        else window.history.pushState(entry, "");
+        const url = startingUrl(screen, index === screens.length - 1, opened);
+        if (index === 0) window.history.replaceState(entry, "", url);
+        else window.history.pushState(entry, "", url);
       });
       indexRef.current = screens.length - 1;
       setBrowserIndex(screens.length - 1);
@@ -79,9 +110,10 @@ export function useScreenHistory(initial: () => Screen) {
     if (sameScreen(trail.current, next)) return;
     if (isWebBuild) {
       const index = browserIndex + 1;
-      // Without the query: ?vlastni-vyzva=<id> or ?admin belongs to the screen the link opened,
-      // not to every later one (Home and back to "Vlastní výzva" showed the shared task again).
-      window.history.pushState({ roleLab: true, screen: next, index } satisfies Entry, "", window.location.pathname);
+      // The address of the screen, without the old query: ?vlastni-vyzva=<id> or ?admin belongs to
+      // the screen the link opened, not to every later one (Home and back to "Vlastní výzva"
+      // showed the shared task again).
+      window.history.pushState({ roleLab: true, screen: next, index } satisfies Entry, "", screenToPath(next));
       indexRef.current = index;
       setBrowserIndex(index);
       setBrowserForward(0);

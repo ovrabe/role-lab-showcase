@@ -38,7 +38,7 @@ export function GeneratedPreview({ task, onStart }: { task: PublicGeneratedTask;
       </div>
       <p className="text-sm text-ink-muted">Celkem {plural(rows.length, "řádek", "řádky", "řádků")}.</p>
       <h3 className="font-semibold">{task.notes.title}</h3>
-      <Markdown text={task.notes.markdown} />
+      <Markdown text={task.notes.markdown} headingLevel={4} />
       <button type="button" onClick={onStart} className="rl-submit-sweep rounded-full px-6 py-2.5 font-semibold">
         Začít řešit
       </button>

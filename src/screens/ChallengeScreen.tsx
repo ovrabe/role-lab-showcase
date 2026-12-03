@@ -6,7 +6,7 @@ import { maxAnswerChars, minAnswerChars, type ChallengeOutcome } from "../challe
 import { ChallengeResultView } from "../challenges/ChallengeResultView";
 import { recordChallenge, recordFromResult } from "../challenges/challengeProgress";
 import { Markdown } from "../components/Markdown";
-import { skillNames } from "../roles/skillNames";
+import { skillGoals, skillNames } from "../roles/skillNames";
 import { track } from "../ai/track";
 
 type ChallengeScreenProps = {
@@ -59,16 +59,21 @@ export function ChallengeScreen({ challenge, aiStatus, backend, onBack }: Challe
           Krátká výzva · {skillNames[challenge.skill]} · asi {challenge.minutes} minut
         </p>
         <h1 className="mt-1">{challenge.title}</h1>
+        {/* The goal in plain words: the task itself is at the bottom, and a person who skims saw only a stranger's request and a weak answer. */}
+        <p className="mt-3 text-ink-muted">
+          Přečti si situaci a odpověď AI. Pak splň úkol níže. <span className="font-semibold text-ink">Procvičíš si, jak</span>{" "}
+          {skillGoals[challenge.skill]}
+        </p>
       </header>
 
       <section aria-labelledby="situation-heading" className="card space-y-3">
         <h2 id="situation-heading">Situace</h2>
-        <Markdown text={challenge.situation} />
+        <Markdown text={challenge.situation} headingLevel={3} />
       </section>
 
       <section aria-labelledby="ai-output-heading" className="card space-y-3 border-l-4 border-l-accent">
-        <h2 id="ai-output-heading">Výstup AI</h2>
-        <Markdown text={challenge.aiOutput} />
+        <h2 id="ai-output-heading">Co vrátila AI</h2>
+        <Markdown text={challenge.aiOutput} headingLevel={3} />
       </section>
 
       <section aria-labelledby="answer-heading" className="space-y-2">

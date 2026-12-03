@@ -30,6 +30,8 @@ type TabBarProps = {
   placement?: "top" | "bottom";
   // The phone bar also shows the task progress: a tick on done steps, a dot on the next one.
   stepStates?: Record<TabId, StepState>;
+  // When the tabs share one panel (a wide screen), the id of that panel; otherwise each tab has its own.
+  controls?: string;
 };
 
 /**
@@ -61,7 +63,7 @@ function useHideOnScrollDown(enabled: boolean) {
   }, [enabled]);
 }
 
-export function TabBar({ tabs, activeTab, onSelect, placement = "top", stepStates }: TabBarProps) {
+export function TabBar({ tabs, activeTab, onSelect, placement = "top", stepStates, controls }: TabBarProps) {
   useHideOnScrollDown(placement === "bottom");
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -100,7 +102,7 @@ export function TabBar({ tabs, activeTab, onSelect, placement = "top", stepState
           type="button"
           role="tab"
           aria-selected={tab === activeTab}
-          aria-controls={panelId(tab)}
+          aria-controls={controls ?? panelId(tab)}
           tabIndex={tab === activeTab ? 0 : -1}
           onClick={() => onSelect(tab)}
           onKeyDown={handleKeyDown}

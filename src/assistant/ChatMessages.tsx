@@ -96,7 +96,7 @@ function AssistantMessage({ content, canCopy = false }: { content: string; canCo
         Asistent
       </p>
       <div ref={textRef}>
-        <Markdown text={content} />
+        <Markdown text={content} headingLevel={3} />
       </div>
       {/* Copies the answer as it reads on screen (no ** or | from Markdown), ready to paste
           into the plain submission field. Only finished answers, not one still streaming. */}

@@ -2,6 +2,27 @@
 
 Přehled změn v každé verzi Role Lab. Formát vychází z Keep a Changelog, verze se číslují podle sémantického verzování: oprava zvýší poslední číslo, nová funkce prostřední, zásadní změna první.
 
+## 3.0.0 – 3. 12. 2026
+
+Nová úvodní stránka a vlastní adresa u každé stránky.
+
+### Přidáno
+
+- Úvodní stránka pro první návštěvu: jedna otázka „Co v práci děláš?“, výběr oboru a tlačítko Začít. Ukáže se jen při prvním otevření úvodu. Kdo přijde odkazem na konkrétní stránku nebo aplikaci už používal, ji neuvidí.
+- Každá stránka má vlastní adresu (`/o-projektu`, `/role/…`, `/ukol/…/podklady`, `/vyzva/…`, `/admin/…`). Dá se poslat odkaz na konkrétní místo a po obnovení stránky zůstaneš tam, kde jsi byl. Staré odkazy (`?prohlidka`, `?jak-vznikl`, `?testovani`, `?admin`, `?vlastni-vyzva=…`) fungují dál.
+- Pod nadpisem každé výzvy je věta, jakou dovednost si procvičuješ.
+
+### Změněno
+
+- Hlavní blok úvodní stránky nepřikazuje: „Vyzkoušíš si pracovní úkol s AI asistentem a uvidíš, co ti jde i co zlepšit.“
+- Blok „Výstup AI“ ve výzvě se jmenuje „Co vrátila AI“.
+- Hodnotitel výzev se při vykání ptá znovu, aby zůstal u tykání. Hodnocení výzvy Příprava školení je přesnější.
+- Zpětnou vazbu, i námět na chybějící roli, lze poslat z patičky. Odkaz „Chybí ti tvoje role?“ z úvodní stránky zmizel, protože otevíral totéž okno.
+
+### Opraveno
+
+- Přístupnost: viditelný zaměřovač klávesnice na úvodním banneru ve světlém motivu, pojmenované pole pro nahrání tabulky, správné úrovně nadpisů, záložky úkolu odpovídají svým panelům a odkazy v patičce jsou dost velké.
+
 ## 2.9.0 – 26. 11. 2026
 
 Přehled ochrany proti robotům v adminu.

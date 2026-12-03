@@ -37,7 +37,7 @@ export function DailyChallengeCard({ challenge, totalCount, onStart, onOpenMap }
       <button
         type="button"
         onClick={onOpenMap}
-        className="ml-auto sm:ml-0 inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink underline-offset-4 hover:underline"
+        className="ml-auto sm:ml-0 inline-flex min-h-6 items-center gap-1 text-sm text-ink-muted hover:text-ink underline-offset-4 hover:underline"
       >
         Všechny výzvy ({totalCount})
         <span aria-hidden="true">›</span>

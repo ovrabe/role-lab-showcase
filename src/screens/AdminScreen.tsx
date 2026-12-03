@@ -5,6 +5,8 @@ import { TasksTab } from "../admin/TasksTab";
 import { ModelsTab } from "../admin/ModelsTab";
 import { ApprovalsTab } from "../admin/ApprovalsTab";
 import { FeedbackTab } from "../admin/FeedbackTab";
+import { useAddressPath } from "../useAddressPath";
+import { adminSegmentOf, adminTabSegments } from "../screenUrl";
 
 // The author's admin page (?admin, web version only, docs/PRODUCTION.md part 11). Without the
 // token it shows only the sign-in; everything else comes from /api/admin after it.
@@ -23,7 +25,12 @@ export function AdminScreen() {
   const [token, setToken] = useState(loadToken);
   const [typed, setTyped] = useState("");
   const [days, setDays] = useState(30);
-  const [tab, setTab] = useState<TabId>("overview");
+  // The tab named in the address (/admin/ukoly) opens first.
+  const [tab, setTab] = useState<TabId>(() => {
+    const segment = adminSegmentOf(window.location.pathname);
+    return tabs.find((item) => adminTabSegments[item.id] === segment)?.id ?? "overview";
+  });
+  useAddressPath(`/admin/${adminTabSegments[tab]}`);
   const [data, setData] = useState<AdminOverview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);

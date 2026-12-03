@@ -106,3 +106,37 @@ describe("POST /api/challenge with a broken reply", () => {
     expect(calls).toBe(2);
   });
 });
+
+describe("POST /api/challenge with a reply in vykání", () => {
+  const withRationale = (prompt: string, rationale: string) => JSON.stringify({ ...(mockChallengeReply(prompt) as object), rationale });
+
+  it("asks once more and shows the second reply when it addresses the person informally", async () => {
+    let calls = 0;
+    const claude: ClaudeClient = {
+      chat: async () => ({ truncated: false }),
+      evaluate: async () => "",
+      async evaluateChallenge(prompt) {
+        calls += 1;
+        return withRationale(prompt, calls === 1 ? "Doplňte první krok o cíle." : "Doplň první krok o cíle.");
+      },
+    };
+    const body = (await (await handleChallenge(post({ challengeId: challenge.id, answer }), deps(claude))).json()) as ChallengeResponse;
+    expect(calls).toBe(2);
+    expect(body.kind === "ok" && body.result.rationale).toBe("Doplň první krok o cíle.");
+  });
+
+  it("shows the first reply when the second one is no better, and stops at two calls", async () => {
+    let calls = 0;
+    const claude: ClaudeClient = {
+      chat: async () => ({ truncated: false }),
+      evaluate: async () => "",
+      async evaluateChallenge(prompt) {
+        calls += 1;
+        return withRationale(prompt, `Doplňte krok ${calls}.`);
+      },
+    };
+    const body = (await (await handleChallenge(post({ challengeId: challenge.id, answer }), deps(claude))).json()) as ChallengeResponse;
+    expect(calls).toBe(2);
+    expect(body.kind === "ok" && body.result.rationale).toBe("Doplňte krok 1.");
+  });
+});

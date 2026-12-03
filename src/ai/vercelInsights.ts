@@ -10,8 +10,9 @@ import { isWebBuild } from "../buildFlags";
  */
 
 /**
- * The address Vercel gets: query values are dropped (?vlastni-vyzva=<id> would hand over the
- * link to someone's task), only the names stay, so ?testovani or ?jak-vznikl are still visible.
+ * The address Vercel gets: query values are dropped (the old link ?vlastni-vyzva=<id> would hand
+ * over someone's task), only the names stay, so ?utm_source is still visible. The id in the path
+ * of the new shared link /vlastni-vyzva/<id> is replaced the same way.
  * UTM values stay, they are the campaign labels the author puts into links on purpose.
  */
 export function sanitizeUrl(url: string): string {
@@ -21,6 +22,17 @@ export function sanitizeUrl(url: string): string {
       name.startsWith("utm_") && /^[\w.-]{1,40}$/.test(value) ? `${encodeURIComponent(name)}=${value}` : encodeURIComponent(name),
     );
     parsed.search = kept.length > 0 ? `?${kept.join("&")}` : "";
+    // The id of a custom task is the key to the task (its shared link /vlastni-vyzva/<id>, or its
+    // own id in /role/custom-<id>), Vercel gets none. Looked at decoded, with doubled slashes
+    // allowed, so a hand-made address (//vlastni-vyzva/<id>, /vlastni-vyzva%2F<id>) cannot get by.
+    let readable = parsed.pathname;
+    try {
+      readable = decodeURIComponent(readable);
+    } catch {
+      // A broken escape: the raw path is checked as it is.
+    }
+    if (/^\/+vlastni-vyzva\/+[^/]/i.test(readable)) parsed.pathname = "/vlastni-vyzva/sdilena";
+    else if (/^\/+(role|ukol)\/+custom-/i.test(readable)) parsed.pathname = "/ukol/vlastni";
     parsed.hash = "";
     return parsed.toString();
   } catch {

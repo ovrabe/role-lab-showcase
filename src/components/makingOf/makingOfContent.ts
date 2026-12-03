@@ -3,7 +3,7 @@
 // statusDate, figures, commitsPerDay. No money amounts on purpose (the author's decision):
 // they make the project read as a hobby; mechanisms like limits and budgets stay.
 
-export const statusDate = "26. 11. 2026";
+export const statusDate = "3. 12. 2026";
 
 export const sourceCodeUrl = "https://github.com/ovrabe/role-lab-showcase";
 
@@ -18,10 +18,10 @@ export const benefits = [
 export const figures = [
   { value: "9 / 22 / 15", label: "rolí, úkolů a výzev" },
   { value: "< 1 min", label: "trvá hodnocení" },
-  { value: "36", label: "releasů za 13 dní" },
+  { value: "37", label: "releasů za 20 dní" },
   { value: "3", label: "Claude modely podle úlohy" },
   { value: "11", label: "kontrol webu po každém releasu" },
-  { value: "985", label: "automatických testů" },
+  { value: "1047", label: "automatických testů" },
 ];
 
 /**
@@ -48,6 +48,8 @@ export const workingDays: { month: number; day: number; commits: number; hours: 
   { month: 11, day: 24, commits: 16, hours: 1.53 },
   { month: 11, day: 25, commits: 27, hours: 4.63 },
   { month: 11, day: 26, commits: 4, hours: 0.36 },
+  { month: 12, day: 2, commits: 24, hours: 3.76 },
+  { month: 12, day: 3, commits: 1, hours: 0.25 },
 ];
 
 /** The prototype phase, highlighted in the chart: up to the full prototype (3. 10.). */
