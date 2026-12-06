@@ -18,7 +18,8 @@ export type StatsEvent =
   | "client_error"
   | "attempt"
   | "review_change"
-  | "tour_completed";
+  | "tour_completed"
+  | "welcome_exit";
 
 type Extra = Record<string, string | number>;
 

@@ -1,7 +1,7 @@
 import { sweepPositionFor } from "./components/RoleBadge";
 import { HomeScreen } from "./screens/HomeScreen";
 import { WelcomeScreen } from "./home/WelcomeScreen";
-import { markWelcomeSeen, shouldShowWelcome } from "./home/welcomeGate";
+import { leaveWelcome, shouldShowWelcome } from "./home/welcomeGate";
 import { hasSeenGuide } from "./home/FirstVisitGuide";
 import { guideKey } from "./home/homeGuide";
 import { MethodologyScreen } from "./screens/MethodologyScreen";
@@ -134,9 +134,9 @@ export function ScreenContent({ screen, setScreen, aiStatus, backend }: ScreenCo
       {isWebBuild && screen.name === "welcome" && (
         <WelcomeScreen
           roles={groups.map((group) => group.role)}
-          onEnter={() => (markWelcomeSeen(), setScreen({ name: "home" }))}
-          onPickRole={(roleId) => (markWelcomeSeen(), setScreen({ name: "role", roleId }))}
-          onOpenMakingOf={() => (markWelcomeSeen(), setScreen({ name: "makingOf" }))}
+          onEnter={() => (leaveWelcome("start"), setScreen({ name: "home" }))}
+          onPickRole={(roleId) => (leaveWelcome("role"), setScreen({ name: "role", roleId }))}
+          onOpenMakingOf={() => (leaveWelcome("about"), setScreen({ name: "makingOf" }))}
         />
       )}
       {screen.name === "home" && (

@@ -1,4 +1,5 @@
 import { writeItem } from "../session/sessionStorage";
+import { track } from "../ai/track";
 import { guideKey } from "./homeGuide";
 
 /**
@@ -13,7 +14,11 @@ export function shouldShowWelcome({ pathname, isWebBuild, guideSeen }: { pathnam
   return isWebBuild && isRoot && !guideSeen;
 }
 
-/** Called when the person leaves the welcome page, whichever way. */
-export function markWelcomeSeen(): void {
+/**
+ * Called when the person leaves the welcome page, whichever way: remembers it and counts where they
+ * went ("start", "role" or "about"), anonymously, for the admin page.
+ */
+export function leaveWelcome(exit: "start" | "role" | "about"): void {
   writeItem(guideKey, "seen");
+  track("welcome_exit", exit);
 }

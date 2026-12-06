@@ -37,7 +37,7 @@ export function WelcomeScreen({ roles, onEnter, onPickRole, onOpenMakingOf }: We
 
         <div>
           <p id="welcome-ask" className="font-bold mb-3 [@media(max-height:700px)]:mb-2">
-            Co v práci děláš?
+            Co v práci děláš?
           </p>
           <div role="group" aria-labelledby="welcome-ask" className="flex flex-wrap gap-2">
             {roles.map((role) => (

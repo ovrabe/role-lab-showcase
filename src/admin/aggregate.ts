@@ -148,6 +148,27 @@ export function activeTasks(total: MetricEntries): string[] {
   return [...activity.entries()].sort((a, b) => b[1] - a[1]).map(([task]) => task);
 }
 
+// Where people went from the welcome page (src/home/WelcomeScreen.tsx). left: views that had no
+// exit counted: closed the tab, went back in the browser, or still looking (never below 0: a
+// reload shows the page again without a second exit, and exits are not counted before 3.0.1 (6. 12. 2026)).
+export type WelcomeStats = { views: number; start: number; role: number; about: number; left: number };
+
+/** Whether any exit from the welcome page has been counted (they exist only since 3.0.1). */
+export function hasWelcomeExits(total: MetricEntries): boolean {
+  const exits = group(total, "welcome.exit.");
+  return (exits.start ?? 0) + (exits.role ?? 0) + (exits.about ?? 0) > 0;
+}
+
+/** The welcome page: how often it was shown and where people went from it. */
+export function welcomeStats(total: MetricEntries): WelcomeStats {
+  const exits = group(total, "welcome.exit.");
+  const start = exits.start ?? 0;
+  const role = exits.role ?? 0;
+  const about = exits.about ?? 0;
+  const views = total["screen.welcome"] ?? 0;
+  return { views, start, role, about, left: Math.max(0, views - start - role - about) };
+}
+
 // knownBots: known good bots by name (server/botCheck.ts), most frequent first.
 export type BotStats = { checked: number; human: number; bot: number; verifiedBot: number; unknown: number; skipped: number; problems: number; knownBots: [string, number][] };
 

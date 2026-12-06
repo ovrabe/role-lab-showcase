@@ -80,6 +80,7 @@ describe("anonymous statistics", () => {
         { event: "review_change", id: task.id, dimension: "verification", direction: "down" },
         { event: "client_error", id: "render" },
         { event: "tour_completed", id: "tour" },
+        { event: "welcome_exit", id: "role" },
       ]) expect((await handleStats(post(body), deps)).status).toBe(200);
       expect(await metrics.readDay(day)).toEqual({
         "screen.home": 1,
@@ -90,6 +91,7 @@ describe("anonymous statistics", () => {
         [`review.${task.id}.verification.down`]: 1,
         "client_error.render": 1,
         "tour.completed": 1,
+        "welcome.exit.role": 1,
       });
     });
 
@@ -101,6 +103,8 @@ describe("anonymous statistics", () => {
         { event: "task_step", id: task.id, step: "napsal Jan Novák" },
         { event: "attempt", id: task.id, attempt: 2, levelChange: 9 },
         { event: "review_change", id: task.id, dimension: "nic", direction: "up" },
+        { event: "welcome_exit", id: "Jan Novák" },
+        { event: "welcome_exit", id: "tour" },
       ]) expect((await handleStats(post(body), deps)).status).toBe(400);
     });
 

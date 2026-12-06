@@ -2,6 +2,14 @@
 
 Přehled změn v každé verzi Role Lab. Formát vychází z Keep a Changelog, verze se číslují podle sémantického verzování: oprava zvýší poslední číslo, nová funkce prostřední, zásadní změna první.
 
+## 3.0.1 – 6. 12. 2026
+
+Měření úvodní brány.
+
+### Přidáno
+
+- V adminu je v Přehledu karta Úvodní brána: kolikrát se brána ukázala a kam lidé šli dál (Začít, výběr oboru, O projektu). Počítají se jen anonymní součty se třemi pevnými hodnotami, bez textu a bez adresy. Podíly se ukážou od pěti zobrazení. Čísla jsou i v podkladech pro shrnutí od Clauda.
+
 ## 3.0.0 – 3. 12. 2026
 
 Nová úvodní stránka a vlastní adresa u každé stránky.
@@ -9,7 +17,7 @@ Nová úvodní stránka a vlastní adresa u každé stránky.
 ### Přidáno
 
 - Úvodní stránka pro první návštěvu: jedna otázka „Co v práci děláš?“, výběr oboru a tlačítko Začít. Ukáže se jen při prvním otevření úvodu. Kdo přijde odkazem na konkrétní stránku nebo aplikaci už používal, ji neuvidí.
-- Každá stránka má vlastní adresu (`/o-projektu`, `/role/…`, `/ukol/…/podklady`, `/vyzva/…`, `/admin/…`). Dá se poslat odkaz na konkrétní místo a po obnovení stránky zůstaneš tam, kde jsi byl. Staré odkazy (`?prohlidka`, `?jak-vznikl`, `?testovani`, `?admin`, `?vlastni-vyzva=…`) fungují dál.
+- Každá stránka má vlastní adresu (`/o-projektu`, `/role/…`, `/ukol/…/podklady`, `/vyzva/…`, `/admin/…`). Dá se poslat odkaz na konkrétní místo a po obnovení stránky zůstaneš na stejném místě. Staré odkazy (`?prohlidka`, `?jak-vznikl`, `?testovani`, `?admin`, `?vlastni-vyzva=…`) fungují dál.
 - Pod nadpisem každé výzvy je věta, jakou dovednost si procvičuješ.
 
 ### Změněno

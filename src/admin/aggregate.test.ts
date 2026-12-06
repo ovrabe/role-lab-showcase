@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeTasks, botHealth, botStats, endpointStats, group, latencyPercentile, modelStats, series, spendOfDay, sumDays, taskStats, type DayMetrics } from "./aggregate";
+import { activeTasks, botHealth, botStats, endpointStats, hasWelcomeExits, welcomeStats, group, latencyPercentile, modelStats, series, spendOfDay, sumDays, taskStats, type DayMetrics } from "./aggregate";
 
 const days: DayMetrics[] = [
   { day: "2026-11-23", visitors: 3, metrics: { "screen.home": 3, "call.chat.ok": 2, "latency.chat.le2": 1, "latency.chat.le5": 1, "latency.chat.total_ms": 5000, "spend.chat.claude-sonnet-5-5": 1_500_000 } },
@@ -59,5 +59,25 @@ describe("botStats", () => {
     expect(botHealth(botStats({ "botid.human": 5, "botid.skipped": 5 }))).toBe("critical");
     expect(botHealth(botStats({ "botid.unknown": 6, "botid.human": 4 }))).toBe("critical");
     expect(botHealth(botStats({}))).toBe("idle");
+  });
+});
+
+describe("welcomeStats", () => {
+  it("counts views and exits, and what is left is the views without an exit", () => {
+    expect(welcomeStats({ "screen.welcome": 20, "welcome.exit.start": 9, "welcome.exit.role": 6, "welcome.exit.about": 2, "screen.home": 40 })).toEqual({ views: 20, start: 9, role: 6, about: 2, left: 3 });
+  });
+
+  it("never goes below zero and is empty without data", () => {
+    expect(welcomeStats({ "screen.welcome": 2, "welcome.exit.start": 3 }).left).toBe(0);
+    expect(welcomeStats({})).toEqual({ views: 0, start: 0, role: 0, about: 0, left: 0 });
+  });
+});
+
+describe("welcome page in the summary's digest", () => {
+  it("is null until an exit was counted, so a period before 3.0.1 is not compared as 100 % left", async () => {
+    const { digest } = await import("./digest");
+    expect(hasWelcomeExits({ "screen.welcome": 30 })).toBe(false);
+    expect(digest([{ day: "2026-12-01", visitors: 5, metrics: { "screen.welcome": 30 } }]).welcome).toBeNull();
+    expect(digest([{ day: "2026-12-07", visitors: 5, metrics: { "screen.welcome": 10, "welcome.exit.start": 6 } }]).welcome).toEqual({ views: 10, start: 6, role: 0, about: 0, left: 4 });
   });
 });

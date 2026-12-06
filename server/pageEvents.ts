@@ -15,6 +15,8 @@ export const screenNames = [
   "home", "welcome", "methodology", "about", "makingOf", "customTask", "profile", "releaseNotes",
   "challenge", "challengeMap", "calibration", "samples", "tour", "testing", "role", "task",
 ] as const;
+// Where a person went from the welcome page (src/home/WelcomeScreen.tsx): "Začít", an area chip or "O projektu".
+export const welcomeExits = ["start", "role", "about"] as const;
 export const taskSteps = ["first_message", "data_attached", "restarted"] as const;
 
 const TaskId = z.string().max(80);
@@ -29,6 +31,7 @@ export const PageEvent = z.discriminatedUnion("event", [
   // A score changed by hand on the result screen (docs/SPEC.md, section 4.5).
   z.object({ event: z.literal("review_change"), id: TaskId, dimension: z.enum(dimensionIds), direction: z.enum(["up", "down"]) }),
   z.object({ event: z.literal("tour_completed"), id: z.literal("tour") }),
+  z.object({ event: z.literal("welcome_exit"), id: z.enum(welcomeExits) }),
 ]);
 export type PageEvent = z.infer<typeof PageEvent>;
 
@@ -53,6 +56,8 @@ export function pageEventMetrics(event: PageEvent, taskKey: string): MetricEntri
       return { [`review.${taskKey}.${event.dimension}.${event.direction}`]: 1 };
     case "tour_completed":
       return { "tour.completed": 1 };
+    case "welcome_exit":
+      return { [`welcome.exit.${event.id}`]: 1 };
   }
 }
 

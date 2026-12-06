@@ -1,12 +1,13 @@
 import changelog from "../../CHANGELOG.md?raw";
 import { appVersion } from "../buildFlags";
-import { activeTasks, botHealth, botStats, endpointStats, sumDays, taskStats } from "./aggregate";
+import { activeTasks, botHealth, botStats, endpointStats, sumDays, taskStats, welcomeStats } from "./aggregate";
 import { change, digest } from "./digest";
 import { count, usd } from "./AdminParts";
 import { adminEndpoints, attentionItems, endpointNames, type AttentionItem } from "./attention";
 import { AttentionBox } from "./AttentionBox";
 import { SummaryCard } from "./SummaryCard";
 import { AskDataCard } from "./AskDataCard";
+import { WelcomeCard } from "./WelcomeCard";
 import { cardClass, HealthRow, KpiCard, SweepBar, type Health } from "./OverviewParts";
 import type { AdminOverview } from "./adminApi";
 
@@ -106,6 +107,8 @@ export function OverviewTab({ data, token, onOpenTab }: { data: AdminOverview; t
           </div>
         ))}
       </section>
+
+      <WelcomeCard stats={welcomeStats(total)} />
 
       <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
         <section aria-labelledby="skills-heading" className={`${cardClass} space-y-3`}>
