@@ -10,7 +10,11 @@ import { useAiAvailability } from "./runtime/useAiAvailability";
 import { loadSession, saveLastRoleId } from "./session/sessionStorage";
 import { roleStatus, taskProgress } from "./task/taskProgress";
 import { initialScreen, ScreenContent } from "./AppScreens";
+import { homeScreen } from "./homeScreen";
 import { useScreenHistory } from "./useScreenHistory";
+import { getLocale, t } from "./i18n";
+import { betaLocales } from "./i18n/locale";
+import { BetaPill } from "./components/BetaPill";
 
 export default function App() {
   const { screen, open: setScreen, back, forward, canGoBack, canGoForward } = useScreenHistory(initialScreen);
@@ -30,6 +34,9 @@ export default function App() {
   }
   const { status, backend, isSimulation } = useAiAvailability();
   const avatar = useAvatar();
+  const text = t().header;
+  // A translated page has only the role's tasks: no profile, no other pages (docs/LOKALIZACE.md).
+  const isCzech = getLocale() === "cs";
 
   useEffect(() => {
     saveLastRoleId(screen.name === "task" ? screen.roleId : null);
@@ -58,26 +65,27 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-4 py-3 grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-3">
           {/* An arrow shows only when there is somewhere to go, so the home page stays clean.
               The nav itself stays, so the name keeps its place in the middle. */}
-          <nav aria-label="Historie" className="flex items-center gap-1 min-h-10">
+          <nav aria-label={text.history} className="flex items-center gap-1 min-h-10">
             {canGoBack && (
-              <HistoryButton label="Zpět" onClick={goBack}>
+              <HistoryButton label={text.back} onClick={goBack}>
                 <ChevronLeft aria-hidden="true" size={22} />
               </HistoryButton>
             )}
             {canGoForward && (
-              <HistoryButton label="Vpřed" onClick={forward}>
+              <HistoryButton label={text.forward} onClick={forward}>
                 <ChevronRight aria-hidden="true" size={22} />
               </HistoryButton>
             )}
           </nav>
           <button
             type="button"
-            onClick={() => setScreen({ name: "home" })}
+            onClick={() => setScreen(homeScreen())}
             className="justify-self-center text-lg font-semibold text-ink whitespace-nowrap"
           >
             Role Lab
           </button>
           <div className="justify-self-end flex items-center gap-4 sm:gap-6">
+            {betaLocales.includes(getLocale()) && <BetaPill />}
             {status === "preview" && <PreviewPill />}
             {/* Help where people look for it: the guide of this screen (home page, unfinished task). */}
             <GuideButton />
@@ -86,13 +94,13 @@ export default function App() {
             {screen.name === "home" && <ThemeToggle />}
             {/* Profile in the header, as in phone apps; not inside a task, where the row is for leaving it.
                 Just the avatar: the label appears on hover and is read out by screen readers. */}
-            {screen.name !== "task" && (
+            {isCzech && screen.name !== "task" && (
               <button
                 type="button"
                 onClick={() => setScreen({ name: "profile" })}
                 aria-current={screen.name === "profile" ? "page" : undefined}
-                aria-label="Můj profil"
-                title="Můj profil"
+                aria-label={text.profile}
+                title={text.profile}
                 className="group rounded-full"
               >
                 <span className="block rounded-full ring-offset-2 ring-offset-[var(--color-paper)] group-hover:ring-2 group-hover:ring-line group-aria-[current=page]:ring-2 group-aria-[current=page]:ring-[var(--color-progress)]">
@@ -120,7 +128,7 @@ export default function App() {
           role="status"
           className="rl-rise fixed z-40 left-1/2 -translate-x-1/2 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] glass border rounded-full px-5 py-2.5 text-sm font-medium shadow-[var(--shadow-floating)] whitespace-nowrap"
         >
-          Rozpracovaný úkol zůstal uložený
+          {text.savedNote}
         </p>
       )}
 

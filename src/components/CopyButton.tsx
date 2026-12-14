@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { t } from "../i18n";
 
 type CopyButtonProps = { getText: () => string; label: string };
 
@@ -30,7 +31,7 @@ export function CopyButton({ getText, label }: CopyButtonProps) {
       className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs text-ink-muted hover:bg-paper hover:text-ink"
     >
       {state === "copied" ? <Check aria-hidden="true" size={14} /> : <Copy aria-hidden="true" size={14} />}
-      <span aria-live="polite">{state === "copied" ? "Zkopírováno" : state === "failed" ? "Kopírování se nepovedlo" : label}</span>
+      <span aria-live="polite">{state === "copied" ? t().files.copied : state === "failed" ? t().files.copyFailed : label}</span>
     </button>
   );
 }

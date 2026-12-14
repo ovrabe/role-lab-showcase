@@ -3,7 +3,7 @@
 // statusDate, figures, commitsPerDay. No money amounts on purpose (the author's decision):
 // they make the project read as a hobby; mechanisms like limits and budgets stay.
 
-export const statusDate = "6. 12. 2026";
+export const statusDate = "14. 12. 2026";
 
 export const sourceCodeUrl = "https://github.com/ovrabe/role-lab-showcase";
 
@@ -18,10 +18,10 @@ export const benefits = [
 export const figures = [
   { value: "9 / 22 / 15", label: "rolí, úkolů a výzev" },
   { value: "< 1 min", label: "trvá hodnocení" },
-  { value: "38", label: "releasů za 23 dní" },
+  { value: "39", label: "releasů za 31 dní" },
   { value: "3", label: "Claude modely podle úlohy" },
   { value: "11", label: "kontrol webu po každém releasu" },
-  { value: "1054", label: "automatických testů" },
+  { value: "1103", label: "automatických testů" },
 ];
 
 /**
@@ -50,7 +50,8 @@ export const workingDays: { month: number; day: number; commits: number; hours: 
   { month: 11, day: 26, commits: 4, hours: 0.36 },
   { month: 12, day: 2, commits: 24, hours: 3.76 },
   { month: 12, day: 3, commits: 2, hours: 0.26 },
-  { month: 12, day: 6, commits: 4, hours: 0.5 },
+  { month: 12, day: 6, commits: 8, hours: 0.83 },
+  { month: 12, day: 14, commits: 14, hours: 1.6 },
 ];
 
 /** The prototype phase, highlighted in the chart: up to the full prototype (3. 10.). */
@@ -156,7 +157,7 @@ export const decisions = [
 export const pipeline = [
   { title: "Specifikace", detail: "SPEC.md · PROMPTS.md", icon: "spec" },
   { title: "Kód a revize", detail: "Claude Code · 4 revizní agenti", icon: "code" },
-  { title: "Testy a kalibrace", detail: "985 testů · 22 úkolů", icon: "tests" },
+  { title: "Testy a kalibrace", detail: "1103 testů · 22 úkolů", icon: "tests" },
   { title: "Sestavení", detail: "kontrola tajných dat · CSP", icon: "build" },
   { title: "Release", detail: "semver · changelog", icon: "release" },
   { title: "Produkce", detail: "Vercel · 11 kontrol", icon: "production" },

@@ -12,11 +12,11 @@ export type SampleErrorHandling = {
   offerRetry: boolean;
 };
 
-const blockedMessage =
-  "Tahle stránka nemá povolené volat Clauda, takže asistent nemůže odpovídat. Úkol můžeš dokončit i bez něj.";
+import { t } from "../i18n/index.js";
 
 export function handleSampleError(error: unknown): SampleErrorHandling {
   const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "upstream_error";
+  const messages = t().sampleErrors;
 
   switch (code) {
     case "cancelled":
@@ -25,8 +25,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "not_granted":
       return {
         kind: "blocked",
-        message:
-          "Volání Clauda nebylo povoleno, takže asistent teď nemůže odpovídat. Úkol můžeš dokončit i bez něj.",
+        message: messages.notGranted,
         keepPartial: false,
         offerRetry: false,
       };
@@ -34,33 +33,33 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "not_declared":
     case "capability_disabled":
     case "capability_removed":
-      return { kind: "blocked", message: blockedMessage, keepPartial: false, offerRetry: false };
+      return { kind: "blocked", message: messages.blocked, keepPartial: false, offerRetry: false };
 
     case "rate_limited":
       return {
         kind: "notice",
-        message: "Claude je teď vytížený nebo je vyčerpaný limit. Zkus to za chvíli.",
+        message: messages.rateLimited,
         keepPartial: true,
         offerRetry: true,
       };
     case "session_expired":
       return {
         kind: "notice",
-        message: "Přihlášení do claude.ai vypršelo. Přihlas se znovu a obnov stránku. Rozpracovaný úkol zůstane uložený.",
+        message: messages.sessionExpired,
         keepPartial: true,
         offerRetry: false,
       };
     case "refused":
       return {
         kind: "notice",
-        message: "Claude na tuhle zprávu odmítl odpovědět. Zkus ji položit jinak.",
+        message: messages.refused,
         keepPartial: false,
         offerRetry: false,
       };
     case "empty_completion":
       return {
         kind: "notice",
-        message: "Claude nevrátil žádnou odpověď. Zkus zprávu zkrátit nebo zjednodušit.",
+        message: messages.emptyCompletion,
         keepPartial: false,
         offerRetry: false,
       };
@@ -69,7 +68,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "unavailable":
       return {
         kind: "blocked",
-        message: "Asistent je teď nedostupný, server ještě není nastavený. Úkol můžeš dokončit i bez něj.",
+        message: messages.unavailable,
         keepPartial: false,
         offerRetry: false,
       };
@@ -79,7 +78,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "ai_unavailable":
       return {
         kind: "notice",
-        message: "AI je teď dočasně nedostupná. Autor už o tom ví. Zkus to prosím později, rozpracovaný úkol zůstane uložený a pokus se ti nepočítá.",
+        message: messages.aiUnavailable,
         keepPartial: true,
         offerRetry: false,
       };
@@ -88,7 +87,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "service_unavailable":
       return {
         kind: "notice",
-        message: "Role Lab má teď potíže. Zkus to prosím za pár minut, rozpracovaná práce zůstane uložená.",
+        message: messages.serviceUnavailable,
         keepPartial: true,
         offerRetry: true,
       };
@@ -98,7 +97,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
         kind: "notice",
         // One message for every action, so no number: chat, evaluation and challenges have
         // different limits (server/rateLimit.ts).
-        message: "Tvůj dnešní limit pro tuhle část je vyčerpaný. Zkus to zítra, rozpracovaná práce zůstane uložená.",
+        message: messages.limitPerson,
         keepPartial: false,
         offerRetry: false,
       };
@@ -107,7 +106,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "timeout":
       return {
         kind: "notice",
-        message: "Claude odpovídal příliš dlouho, a tak se volání ukončilo. Do denního limitu se ale započítalo. Zkus to prosím znovu, rozpracovaná práce zůstane uložená.",
+        message: messages.timeout,
         keepPartial: true,
         offerRetry: true,
       };
@@ -115,14 +114,14 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "budget_busy":
       return {
         kind: "notice",
-        message: "Role Lab teď zpracovává hodně požadavků najednou. Zkus to prosím za minutu, rozpracovaná práce zůstane uložená.",
+        message: messages.budgetBusy,
         keepPartial: false,
         offerRetry: true,
       };
     case "limit_daily":
       return {
         kind: "notice",
-        message: "Role Lab dnes vyčerpal denní limit pro všechny. Zkus to zítra, rozpracovaný úkol zůstane uložený.",
+        message: messages.limitDaily,
         keepPartial: false,
         offerRetry: false,
       };
@@ -130,7 +129,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "too_large":
       return {
         kind: "notice",
-        message: "Zpráva i s přiloženými podklady je na asistenta příliš dlouhá. Zkrať ji nebo přilož méně podkladů.",
+        message: messages.tooLarge,
         keepPartial: false,
         offerRetry: false,
       };
@@ -138,7 +137,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "invalid_json":
       return {
         kind: "notice",
-        message: "Hodnotitel vrátil odpověď v nečekaném tvaru. Zkus hodnocení spustit znovu.",
+        message: messages.invalidJson,
         keepPartial: false,
         offerRetry: true,
       };
@@ -148,7 +147,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     case "prompt_too_large":
       return {
         kind: "notice",
-        message: "Záznam práce je na odeslání příliš dlouhý. Rozpracovaný úkol zůstává uložený. Dej prosím vědět autorovi.",
+        message: messages.promptTooLarge,
         keepPartial: true,
         offerRetry: false,
       };
@@ -160,7 +159,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
       console.error("sample() rejected because of the page:", error);
       return {
         kind: "bug",
-        message: "Něco se pokazilo na straně stránky, zpráva se neodeslala. Zkus to znovu. Když to nepomůže, dej vědět autorovi.",
+        message: messages.pageBug,
         keepPartial: true,
         offerRetry: true,
       };
@@ -169,7 +168,7 @@ export function handleSampleError(error: unknown): SampleErrorHandling {
     default:
       return {
         kind: "notice",
-        message: "Spojení s Claudem se přerušilo. Co stihl napsat, zůstává. Můžeš to zkusit znovu.",
+        message: messages.connectionLost,
         keepPartial: true,
         offerRetry: true,
       };

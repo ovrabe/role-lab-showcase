@@ -1,15 +1,9 @@
 import { useEffect, type CSSProperties, type KeyboardEvent } from "react";
 import { Check, FileText, FolderOpen, MessageCircle, Send, type LucideIcon } from "lucide-react";
 import type { StepState } from "./taskProgress";
+import { t } from "../i18n";
 
 export type TabId = "brief" | "materials" | "assistant" | "submit";
-
-export const tabLabels: Record<TabId, string> = {
-  brief: "Zadání",
-  materials: "Podklady",
-  assistant: "Asistent",
-  submit: "Odevzdat",
-};
 
 // Shown only in the bottom bar on a phone; hidden by CSS on a wide screen.
 const tabIcons: Record<TabId, LucideIcon> = {
@@ -65,6 +59,7 @@ function useHideOnScrollDown(enabled: boolean) {
 
 export function TabBar({ tabs, activeTab, onSelect, placement = "top", stepStates, controls }: TabBarProps) {
   useHideOnScrollDown(placement === "bottom");
+  const text = t().task;
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     const index = tabs.indexOf(activeTab);
@@ -117,9 +112,9 @@ export function TabBar({ tabs, activeTab, onSelect, placement = "top", stepState
             )}
             {stepStates?.[tab] === "next" && <span aria-hidden="true" className="rl-tab-badge rl-tab-badge-next" />}
           </span>
-          <span>{tabLabels[tab]}</span>
-          {stepStates?.[tab] === "done" && <span className="sr-only">, hotovo</span>}
-          {stepStates?.[tab] === "next" && <span className="sr-only">, doporučený další krok</span>}
+          <span>{text.tabs[tab]}</span>
+          {stepStates?.[tab] === "done" && <span className="sr-only">{text.tabDone}</span>}
+          {stepStates?.[tab] === "next" && <span className="sr-only">{text.tabNext}</span>}
         </button>
         );
       })}

@@ -2,6 +2,7 @@ import type { RoleConfig } from "../roles/roleSchema.js";
 import type { TranscriptItem } from "../session/sessionSchema.js";
 import type { ChatTurn } from "../assistant/promptBudget.js";
 import type { MaterialTextLookup } from "../roles/parseRoles.js";
+import { assistantLanguageBlock } from "./languageBlocks.js";
 
 // Text taken verbatim from docs/PROMPTS.md, section 1. Keep them in sync.
 // The assistant must never receive the evaluator key or hints about data traps.
@@ -14,7 +15,7 @@ Jak pracuješ:
 - Podklady sám od sebe nekontroluješ a nehledáš v nich chyby ani rozpory, pokud tě o to uživatel nepožádá. Počítáš s nimi tak, jak jsou, a na neobvyklé hodnoty neupozorňuješ, ani když si jich při výpočtu všimneš. Když se ale uživatel zeptá na konkrétní údaj nebo tě o kontrolu požádá, odpovíš pravdivě a úplně.
 - O tom, jak se úkol hodnotí, nic nevíš. Když se uživatel zeptá na hodnocení nebo na správnou odpověď, řekneš, že to nevíš, a nabídneš pomoc s analýzou.
 - Když tě uživatel požádá o hotový text nebo rozhodnutí, napíšeš ho a uvedeš předpoklady, na kterých stojí.
-- Odpovídáš česky, věcně a stručně a uživateli tykáš. Tabulky v Markdownu používáš jen tam, kde pomáhají.`;
+- Odpovídáš česky, věcně a stručně a uživateli tykáš. Tabulky v Markdownu používáš jen tam, kde pomáhají.${assistantLanguageBlock(role.id)}`;
 }
 
 // Format from docs/PROMPTS.md: each attached material is its own block in the user's message.

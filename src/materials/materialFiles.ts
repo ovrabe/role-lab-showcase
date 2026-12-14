@@ -6,9 +6,15 @@ const rawFiles = import.meta.glob("../../data/*/*.{csv,md}", {
   query: "?raw",
   import: "default",
 }) as Record<string, string>;
+// Materials of the translations: data/i18n/<locale>/<role>/.
+const translatedFiles = import.meta.glob("../../data/i18n/*/*/*.{csv,md}", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+}) as Record<string, string>;
 
 // Keys match the "file" paths used in role configs, e.g. "data/category-manager/x.csv".
-const filesByPath = new Map(Object.entries(rawFiles).map(([path, text]) => [path.replace("../../", ""), text]));
+const filesByPath = new Map(Object.entries({ ...rawFiles, ...translatedFiles }).map(([path, text]) => [path.replace("../../", ""), text]));
 
 // A generated custom task brings its own materials (src/customTask/savedCustomTask.ts).
 const registeredFiles = new Map<string, string>();

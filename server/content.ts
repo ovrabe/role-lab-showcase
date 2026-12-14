@@ -6,6 +6,7 @@ import { findChallengeKey, parseChallenges, type LoadedChallenges } from "../src
 import type { ChallengeKey } from "../src/challenges/challengeSchema.js";
 import type { RoleDefinition } from "../src/roles/roleSchema.js";
 import { parseCustomRole } from "../src/customTask/customTaskRole.js";
+import { baseTaskId, taskLocaleOf, translatedLocales } from "../src/i18n/locale.js";
 
 /**
  * The web server's view of the role content (docs/SPEC.md, section 13): the same role
@@ -49,28 +50,51 @@ export function loadServerContent(root: string = process.cwd()): ServerContent {
       materialTexts.set(relative(root, path).split("\\").join("/"), readFileSync(path, "utf8"));
     }
   }
+  // Translations (docs/LOKALIZACE.md): data/i18n/<locale>/<role>/*.csv|md.
+  for (const locale of translatedLocales) {
+    const localeDir = join(dataDir, "i18n", locale);
+    if (!existsSync(localeDir)) continue;
+    for (const roleDir of readdirSync(localeDir, { withFileTypes: true })) {
+      if (!roleDir.isDirectory() || roleDir.name === "roles" || roleDir.name === "tasks") continue;
+      for (const name of readdirSync(join(localeDir, roleDir.name))) {
+        if (!/\.(csv|md)$/.test(name)) continue;
+        const path = join(localeDir, roleDir.name, name);
+        materialTexts.set(relative(root, path).split("\\").join("/"), readFileSync(path, "utf8"));
+      }
+    }
+  }
   const getMaterialText = (file: string) => materialTexts.get(file);
 
   // Role configs are keyed by their path relative to the root, as error messages show it.
-  const roleFiles = Object.fromEntries(
-    Object.entries(readJsonFiles(join(dataDir, "roles"), ".json")).map(([path, content]) => [
-      relative(root, path).split("\\").join("/"),
-      content,
-    ]),
-  );
-  const taskFiles = Object.fromEntries(
-    Object.entries(readJsonFiles(join(dataDir, "tasks"), ".json")).map(([path, content]) => [
-      relative(root, path).split("\\").join("/"),
-      content,
-    ]),
-  );
+  const configsIn = (directory: string) =>
+    Object.fromEntries(
+      Object.entries(readJsonFiles(directory, ".json")).map(([path, content]) => [relative(root, path).split("\\").join("/"), content]),
+    );
   const keyFiles = readJsonFiles(join(root, "evaluator-data"), ".key.json");
+
+  // Czech first, then every translation with its own task ids ("ro-recruiter-shortlist"):
+  // the server serves all languages at once and tells them apart by the id.
+  const roles = parseRoles(configsIn(join(dataDir, "roles")), configsIn(join(dataDir, "tasks")), getMaterialText);
+  const translatedKeys = new Map<string, Record<string, unknown>>();
+  for (const locale of translatedLocales) {
+    const localeDir = join(dataDir, "i18n", locale);
+    if (!existsSync(localeDir)) continue;
+    const translated = parseRoles(configsIn(join(localeDir, "roles")), configsIn(join(localeDir, "tasks")), getMaterialText, locale);
+    roles.activeRoles.push(...translated.activeRoles);
+    roles.errors.push(...translated.errors);
+    translatedKeys.set(locale, readJsonFiles(join(root, "evaluator-data", "i18n", locale), ".key.json"));
+  }
+  const getEvaluatorKey = (roleId: string) => {
+    const locale = taskLocaleOf(roleId);
+    if (locale === "cs") return findEvaluatorKey(keyFiles, roleId);
+    return findEvaluatorKey(translatedKeys.get(locale) ?? {}, baseTaskId(roleId));
+  };
   const challengeKeyFiles = readJsonFiles(join(root, "evaluator-data", "challenges"), ".key.json");
 
   return {
-    roles: parseRoles(roleFiles, taskFiles, getMaterialText),
+    roles,
     getMaterialText,
-    getEvaluatorKey: (roleId) => findEvaluatorKey(keyFiles, roleId),
+    getEvaluatorKey,
     challenges: parseChallenges(readJsonFiles(join(dataDir, "challenges"), ".json")),
     getChallengeKey: (challengeId) => findChallengeKey(challengeKeyFiles, challengeId),
     customRole: parseCustomRole(JSON.parse(readFileSync(join(dataDir, "custom-task", "role.json"), "utf8"))),

@@ -5,6 +5,8 @@ import type { StoredEvaluation } from "../evaluation/evaluationSchema";
 import { attemptIndex, changesAt } from "./progress";
 import { badgesAt } from "./badges";
 import { loadProgress } from "./progressStorage";
+import { t } from "../i18n";
+import { taskLocaleOf } from "../i18n/locale";
 
 type ResultProgressProps = { role: RoleConfig; evaluation: StoredEvaluation };
 
@@ -19,19 +21,21 @@ export function ResultProgress({ role, evaluation }: ResultProgressProps) {
   if (index < 0) return null;
 
   const changes = changesAt(attempts, index);
-  const badges = badgesAt(attempts, index);
+  // Badges are named in Czech only (src/progress/badges.ts); a translated task shows the skills alone.
+  const badges = taskLocaleOf(role.id) === "cs" ? badgesAt(attempts, index) : [];
   const nameOf = (id: string) => role.rubric.find((dimension) => dimension.id === id)?.name ?? id;
+  const text = t().result.progress;
 
   return (
     <section aria-labelledby="progress-heading">
       <h2 id="progress-heading" className="mb-3">
-        Co se změnilo
+        {text.heading}
       </h2>
       <div className="card space-y-4">
         {index === 0 ? (
-          <p>Tohle je tvoje první hodnocení. Od příštího pokusu tu uvidíš, jak se tvoje dovednosti posunuly.</p>
+          <p>{text.first}</p>
         ) : changes.length === 0 ? (
-          <p>Úrovně dovedností zůstaly stejné jako minule.</p>
+          <p>{text.unchanged}</p>
         ) : (
           <ul className="flex flex-wrap gap-2">
             {changes.map((change) => {
@@ -45,7 +49,7 @@ export function ResultProgress({ role, evaluation }: ResultProgressProps) {
                 >
                   {up ? <ArrowUpRight aria-hidden="true" size={16} /> : <ArrowDownRight aria-hidden="true" size={16} />}
                   {nameOf(change.dimension)} {change.from} → {change.to}
-                  <span className="sr-only">{up ? "(zlepšení)" : "(pokles)"}</span>
+                  <span className="sr-only">{up ? text.up : text.down}</span>
                 </li>
               );
             })}
@@ -56,7 +60,7 @@ export function ResultProgress({ role, evaluation }: ResultProgressProps) {
           <div key={badge.id} className="flex items-start gap-3">
             <BadgeIcon id={badge.id} />
             <span>
-              <span className="block font-semibold">Nový odznak: {badge.title}</span>
+              <span className="block font-semibold">{text.newBadge(badge.title)}</span>
               <span className="block text-sm text-ink-muted">{badge.description}</span>
             </span>
           </div>

@@ -3,6 +3,7 @@ import type { StoredEvaluation } from "../evaluation/evaluationSchema";
 import type { Citation } from "./citations";
 import { CitationQuote } from "./CitationQuote";
 import { WhyScore, type WhyControls } from "./WhyScore";
+import { t } from "../i18n";
 
 type DetailsProps = {
   role: RoleConfig;
@@ -34,10 +35,11 @@ export function DimensionList({
   why,
 }: DetailsProps & ReviewProps) {
   const { output } = evaluation;
+  const text = t().result;
   return (
     <section aria-labelledby="dimensions-heading" className="space-y-4">
       <h2 id="dimensions-heading">
-        Pět oblastí
+        {text.dimensionsHeading}
       </h2>
       <DimensionOverview role={role} evaluation={evaluation} reviewScores={reviewScores} />
       {output.dimensions.map((dimension) => {
@@ -54,7 +56,7 @@ export function DimensionList({
               </h3>
               {isReviewerMode ? (
                 <label className="flex items-center gap-2 text-sm">
-                  <span className="text-ink-muted">AI navrhla {dimension.score}, skóre:</span>
+                  <span className="text-ink-muted">{text.aiProposed(dimension.score)}</span>
                   <select
                     value={score}
                     onChange={(event) => onScoreChange(dimension.id, Number(event.target.value))}
@@ -73,7 +75,7 @@ export function DimensionList({
             </div>
             {isChanged && (
               <p className="text-sm font-semibold text-accent">
-                Upraveno hodnotitelem: AI navrhla {dimension.score}, hodnotitel {score}.
+                {text.changedByReviewer(dimension.score, score)}
               </p>
             )}
             {rubric && (
@@ -83,7 +85,7 @@ export function DimensionList({
               </p>
             )}
             <p>{dimension.rationale}</p>
-            {noEvidence && <p className="text-sm text-ink-muted">Nedostatek podkladů pro jisté hodnocení.</p>}
+            {noEvidence && <p className="text-sm text-ink-muted">{text.insufficientEvidence}</p>}
             <ul className="space-y-1">
               {ownCitations.map((citation) => (
                 <li key={citation.id}>
@@ -126,7 +128,7 @@ function DimensionOverview({
               </span>
               <span className="text-sm font-semibold tabular-nums text-right">
                 {score}
-                <span className="sr-only"> ze 4</span>
+                <span className="sr-only"> {t().result.ofTotal(4)}</span>
               </span>
             </li>
           );
@@ -138,7 +140,7 @@ function DimensionOverview({
 
 function ScoreMarks({ score }: { score: number }) {
   return (
-    <span className="flex items-center gap-2 text-sm" aria-label={`Skóre ${score} ze 4`}>
+    <span className="flex items-center gap-2 text-sm" aria-label={t().result.scoreLabel(score)}>
       <span className="flex gap-1" aria-hidden="true">
         {[1, 2, 3, 4].map((step) => (
           <span key={step} className={`size-2 rounded-full ${step <= score ? "bg-progress" : "bg-track"}`} />

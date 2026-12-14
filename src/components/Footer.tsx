@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, MessageSquare } from "lucide-react";
 import { appVersion, isWebBuild } from "../buildFlags";
 import { FeedbackDialog } from "./FeedbackDialog";
+import { getLocale, t } from "../i18n";
 
 // Author credit, in English on purpose (the author's choice). A visible LinkedIn link, so
 // people looking at the project find the right person; no e-mail or phone, the page is public.
@@ -14,6 +15,9 @@ type FooterProps = { page: string; onOpenReleaseNotes: () => void; onOpenMakingO
 
 export function Footer({ page, onOpenReleaseNotes, onOpenMakingOf }: FooterProps) {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const text = t().footer;
+  // The making-of page and the release notes are in Czech only: a translated page names them without a link.
+  const isCzech = getLocale() === "cs";
   return (
     <footer className="mx-auto w-full max-w-7xl px-4 pb-8 pt-2 text-sm text-ink-muted">
       <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
@@ -23,30 +27,35 @@ export function Footer({ page, onOpenReleaseNotes, onOpenMakingOf }: FooterProps
           <LinkedInLogo />
           LinkedIn
           <ArrowUpRight aria-hidden="true" size={14} />
-          <span className="sr-only">(otevře se v nové kartě)</span>
+          <span className="sr-only">{text.newTab}</span>
         </a>
         <span aria-hidden="true">·</span>
         {/* The making-of page exists only in the web version, like the About page. */}
-        {isWebBuild ? (
+        {isWebBuild && isCzech ? (
           <button type="button" onClick={onOpenMakingOf} className={linkClass}>
-            Built with Claude Code
-            <span className="sr-only">: jak projekt vznikl</span>
+            {/* An English phrase, not a name: a screen reader should not read it as Czech or Romanian. */}
+            <span lang="en">Built with Claude Code</span>
+            <span className="sr-only">{text.makingOf}</span>
           </button>
         ) : (
-          <span>Built with Claude Code</span>
+          <span lang="en">Built with Claude Code</span>
         )}
         <span aria-hidden="true">·</span>
-        <button type="button" onClick={onOpenReleaseNotes} className={linkClass}>
-          v{appVersion}
-          <span className="sr-only">: co je nového</span>
-        </button>
+        {isCzech ? (
+          <button type="button" onClick={onOpenReleaseNotes} className={linkClass}>
+            v{appVersion}
+            <span className="sr-only">{text.releaseNotes}</span>
+          </button>
+        ) : (
+          <span>v{appVersion}</span>
+        )}
         {/* Feedback needs the project's server, which only the web version has. */}
         {isWebBuild && (
           <>
             <span aria-hidden="true">·</span>
             <button type="button" onClick={() => setIsFeedbackOpen(true)} className={linkClass}>
               <MessageSquare aria-hidden="true" size={14} />
-              Poslat zpětnou vazbu
+              {text.feedback}
             </button>
           </>
         )}

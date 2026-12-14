@@ -9,6 +9,13 @@ describe("charLimitFromDeliverable", () => {
     expect(charLimitFromDeliverable("Návrh, nejvýš 2 500 znaků.")).toBe(2500);
   });
 
+  it("reads the Romanian way of stating it, with or without a thousands dot", () => {
+    expect(charLimitFromDeliverable("Un e-mail scurt pentru hiring manager, cel mult 800 de caractere.")).toBe(800);
+    expect(charLimitFromDeliverable("Propunere, cel mult 2500 de caractere: de ce")).toBe(2500);
+    expect(charLimitFromDeliverable("Propunere, cel mult 2.500 de caractere.")).toBe(2500);
+    expect(charLimitFromDeliverable("Propunere, cel mult 100 caractere.")).toBe(100);
+  });
+
   it("falls back to the general limit without a stated one", () => {
     expect(charLimitFromDeliverable("Krátký e-mail pro vedoucí.")).toBe(submissionCharLimit);
     expect(charLimitFromDeliverable("")).toBe(submissionCharLimit);
@@ -23,5 +30,11 @@ describe("charLimitFromDeliverable", () => {
   it.each(activeRoles.map((task) => [task.id, task.brief.deliverable] as const))("%s states a readable limit", (_id, deliverable) => {
     expect(deliverable).toMatch(/nejvýš\s+[\d\s]+\s+znaků/);
     expect([800, 2500]).toContain(charLimitFromDeliverable(deliverable));
+  });
+
+  // The same for the Romanian tasks, with the limits of their Czech originals.
+  it.each(loadRoles("ro").activeRoles.map((task) => [task.id, task.brief.deliverable] as const))("%s states a readable limit", (id, deliverable) => {
+    const original = activeRoles.find((task) => `ro-${task.id}` === id);
+    expect(charLimitFromDeliverable(deliverable)).toBe(charLimitFromDeliverable(original?.brief.deliverable ?? ""));
   });
 });

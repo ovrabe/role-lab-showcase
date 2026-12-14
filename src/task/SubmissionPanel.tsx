@@ -1,22 +1,26 @@
 import { useState, type FocusEvent } from "react";
 import type { TaskSessionControls } from "../session/useTaskSession";
+import { t } from "../i18n";
 
 // The upper limit for every task (docs/SPEC.md, section 4). Going over is allowed while
 // writing, so a pasted draft is never cut off; only submitting is blocked.
 export const submissionCharLimit = 2500;
 
 /**
- * The limit the task's brief states ("nejvýš 800 znaků"), so the counter agrees with the brief.
+ * The limit the task's brief states ("nejvýš 800 znaků", in Romanian "cel mult 800 de caractere"),
+ * so the counter agrees with the brief.
  * Every task states one (src/task/charLimit.test.ts); without it the general limit applies.
  */
 export function charLimitFromDeliverable(deliverable: string): number {
   // The number starts with a digit, so a long run of spaces cannot be split many ways.
-  const match = deliverable.match(/nejvýš\s+(\d[\d\s]*?)\s*znaků/i);
-  const stated = match ? Number(match[1].replace(/\s/g, "")) : NaN;
+  const match =
+    deliverable.match(/nejvýš\s+(\d[\d\s]*?)\s*znaků/i) ?? deliverable.match(/cel mult\s+(\d[\d.\s]*?)\s*(?:de\s+)?caractere/i);
+  // Romanian writes thousands with a dot ("2.500"), Czech with a space.
+  const stated = match ? Number(match[1].replace(/[\s.]/g, "")) : NaN;
   return Number.isFinite(stated) && stated > 0 ? Math.min(stated, submissionCharLimit) : submissionCharLimit;
 }
 
-const formatNumber = (value: number) => value.toLocaleString("cs-CZ");
+const formatNumber = (value: number) => value.toLocaleString(t().locale);
 
 // On a phone the keyboard covers the lower half of the screen and the phone scrolls only far
 // enough to show the caret. Once the keyboard is up, move the whole field to the top (its label
@@ -33,13 +37,14 @@ export function SubmissionPanel({ controls, charLimit, onSubmit }: SubmissionPan
   const { session } = controls;
   const length = session.submission.length;
   const overLimit = length - charLimit;
+  const text = t().task.submission;
 
   return (
     <div className="space-y-5 max-w-3xl">
       <div>
         <label htmlFor="submission" className="block font-semibold mb-1">
           {/* Generic on purpose: what exactly is handed in is described in each role's brief. */}
-          Tvůj výsledek
+          {text.label}
         </label>
         <textarea
           id="submission"
@@ -62,12 +67,11 @@ export function SubmissionPanel({ controls, charLimit, onSubmit }: SubmissionPan
         <p id="submission-counter" aria-live="polite" className="text-sm mt-1.5 tabular-nums">
           {overLimit > 0 ? (
             <span className="font-semibold text-accent">
-              {formatNumber(length)} / {formatNumber(charLimit)} znaků, o {formatNumber(overLimit)} víc,
-              než je limit ze zadání. Před odevzdáním text zkrať.
+              {text.overLimit(formatNumber(length), formatNumber(charLimit), formatNumber(overLimit))}
             </span>
           ) : (
             <span className="text-ink-muted">
-              {formatNumber(length)} / {formatNumber(charLimit)} znaků
+              {text.counter(formatNumber(length), formatNumber(charLimit))}
             </span>
           )}
         </p>
@@ -75,7 +79,7 @@ export function SubmissionPanel({ controls, charLimit, onSubmit }: SubmissionPan
 
       <div>
         <label htmlFor="reflection" className="block font-semibold mb-1">
-          Komentář k postupu <span className="font-normal text-ink-muted">(nepovinné)</span>
+          {text.reflection} <span className="font-normal text-ink-muted">{t().common.optional}</span>
         </label>
         <textarea
           id="reflection"
@@ -89,17 +93,16 @@ export function SubmissionPanel({ controls, charLimit, onSubmit }: SubmissionPan
 
       {!controls.isStored && (
         <p role="alert" className="bg-notice text-notice-ink rounded-control p-3">
-          Prohlížeč nedovolil průběh uložit. Můžeš pracovat dál, ale po obnovení stránky se text ztratí. Pro jistotu si
-          ho průběžně kopíruj jinam.
+          {text.notStored}
         </p>
       )}
 
       <SubmitControl
         blockedReason={
           session.submission.trim() === ""
-            ? "Napiš svůj výsledek, pak ho můžeš odevzdat."
+            ? text.empty
             : overLimit > 0
-              ? "Text je delší než limit ze zadání. Zkrať ho, pak ho můžeš odevzdat."
+              ? text.tooLong
               : null
         }
         onSubmit={onSubmit}
@@ -110,11 +113,12 @@ export function SubmissionPanel({ controls, charLimit, onSubmit }: SubmissionPan
 
 function SubmitControl({ blockedReason, onSubmit }: { blockedReason: string | null; onSubmit: () => void }) {
   const [isConfirming, setIsConfirming] = useState(false);
+  const text = t().task.submission;
 
   if (isConfirming && !blockedReason) {
     return (
-      <div role="alertdialog" aria-label="Odevzdat výsledek" className="rl-submit-bar pt-2 space-y-3">
-        <p>Po odevzdání už text nepůjde upravit. Pak se spustí hodnocení, které obvykle trvá do minuty. Odevzdat?</p>
+      <div role="alertdialog" aria-label={text.confirmLabel} className="rl-submit-bar pt-2 space-y-3">
+        <p>{text.confirmQuestion}</p>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -124,10 +128,10 @@ function SubmitControl({ blockedReason, onSubmit }: { blockedReason: string | nu
             }}
             className="rl-submit-sweep rounded-full px-6 py-2.5 font-semibold"
           >
-            Odevzdat a vyhodnotit
+            {text.confirm}
           </button>
           <button type="button" autoFocus onClick={() => setIsConfirming(false)} className="rounded-full border border-line px-5 py-2">
-            Ještě upravit
+            {text.keepEditing}
           </button>
         </div>
       </div>
@@ -143,7 +147,7 @@ function SubmitControl({ blockedReason, onSubmit }: { blockedReason: string | nu
         aria-describedby={blockedReason ? "submit-blocked-reason" : undefined}
         className="rl-submit-sweep rounded-full px-6 py-2.5 font-semibold disabled:opacity-50"
       >
-        Odevzdat výsledek
+        {text.submit}
       </button>
       {blockedReason && (
         <p id="submit-blocked-reason" className="text-ink-muted mt-2">

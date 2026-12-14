@@ -1,0 +1,30 @@
+{
+  "_note": "Překlad data/tips.json do rumunštiny (docs/LOKALIZACE.md, krok 2). Stejné klíče, stejný počet ukázek.",
+  "framing": [
+    "Lucrez ca [rol] în [companie/domeniu]. Rezultatul este pentru [cine] și am nevoie de el până la [când]. Înainte să începi, întreabă-mă tot ce îți lipsește.",
+    "Iată materialele: [atașamente]. Scopul este [decizia]. De ce va depinde cel mai mult rezultatul?",
+    "Rezumă cu cuvintele tale ce îți cer. Abia apoi începe."
+  ],
+  "decomposition": [
+    "Înainte să treci la rezolvare, propune o succesiune de pași. O parcurgem împreună și apoi mergem pas cu pas.",
+    "Ce trebuie aflat înainte să pot decide? Ordonează de la cel mai important.",
+    "Începe doar cu primul pas: [pasul]. Despre următorul te întreb după ce văd rezultatul."
+  ],
+  "verification": [
+    "Înainte să calculezi, uită-te prin date și spune-mi ce nu se potrivește sau ce lipsește.",
+    "La fiecare număr din rezultat scrie din ce rând sau material provine.",
+    "Recalculează [numărul] în alt mod și compară dacă iese la fel.",
+    "Din ce ai scris, ce este o estimare și ce rezultă direct din date?"
+  ],
+  "iteration": [
+    "Asta nu se potrivește: [ce]. Corectează și explică ce s-a schimbat.",
+    "Rezultatul este prea general. Rescrie-l pentru [destinatarul concret] și în cel mult [lungime].",
+    "Care este punctul cel mai slab al propunerii tale? Propune cum să-l îmbunătățim."
+  ],
+  "judgment": [
+    "Care sunt două-trei variante și ce argumente sunt pentru și împotriva fiecăreia?",
+    "Ce ar trebui să se întâmple ca recomandarea mea să fie greșită?",
+    "La ce să atrag atenția, ca [destinatarul] să nu înțeleagă altfel?",
+    "Decizia este a mea: [decizia]. Ajută-mă s-o scriu clar și cu argumente."
+  ]
+}

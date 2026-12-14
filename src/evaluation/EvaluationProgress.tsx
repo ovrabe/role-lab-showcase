@@ -1,27 +1,24 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check } from "lucide-react";
-import tips from "../../data/tips.json";
+import { tipsFor } from "../i18n/tips";
+import { t } from "../i18n";
 
 /**
  * What the evaluator works through while the person waits, so the wait does not look stuck.
  * The page cannot see inside the evaluator: the steps follow the usual timing (about 35 s on
  * the web), and the last one stays until the result arrives. Below them one prompt tip.
+ * The steps and their timing are in src/i18n.
  */
-const steps = [
-  { from: 0, text: "Čtu záznam práce a odevzdání" },
-  { from: 8, text: "Porovnávám postup s rubrikou a s tím, co bylo v datech" },
-  { from: 20, text: "Ověřuji citace v záznamu" },
-  { from: 32, text: "Píšu shrnutí a kroky na příště" },
-];
-
-const allTips = Object.entries(tips)
-  .filter(([key]) => key !== "_note")
-  .flatMap(([, list]) => list as string[]);
 
 export function EvaluationProgress() {
   const [seconds, setSeconds] = useState(0);
+  const text = t().evaluation;
+  const steps = text.progressSteps;
   // One tip per wait, chosen once so it does not jump while reading.
-  const tip = useMemo(() => allTips[Math.floor(Math.random() * allTips.length)], []);
+  const tip = useMemo(() => {
+    const allTips = Object.values(tipsFor()).flat();
+    return allTips[Math.floor(Math.random() * allTips.length)];
+  }, []);
 
   useEffect(() => {
     const started = Date.now();
@@ -32,7 +29,7 @@ export function EvaluationProgress() {
   const current = steps.filter((step) => seconds >= step.from).length - 1;
   return (
     <div className="space-y-3">
-      <ol className="space-y-1.5" aria-label="Průběh hodnocení">
+      <ol className="space-y-1.5" aria-label={text.progressLabel}>
         {steps.map((step, index) => (
           <li
             key={step.text}
@@ -54,7 +51,7 @@ export function EvaluationProgress() {
         ))}
       </ol>
       <p className="rounded-control bg-paper p-3 text-sm">
-        <span className="font-semibold">Tip na příště: </span>
+        <span className="font-semibold">{text.tip}</span>
         {tip}
       </p>
     </div>

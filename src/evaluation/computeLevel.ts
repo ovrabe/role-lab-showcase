@@ -1,4 +1,5 @@
 import type { DimensionId, RoleConfig } from "../roles/roleSchema";
+import { t } from "../i18n/index.js";
 
 export type LevelResult = {
   average: number;
@@ -43,7 +44,7 @@ export function computeLevel(role: RoleConfig, scores: Record<DimensionId, numbe
     levelBeforeCap: byAverage.level,
     capApplied,
     capReason: capApplied
-      ? `${cappingDimensions.map((dimension) => dimension.name).join(" a ")} na úrovni ${capRule.ifScoreAtMost}. ${capRule.description}`
+      ? t().evaluation.capReason(cappingDimensions.map((dimension) => dimension.name), capRule.ifScoreAtMost, capRule.description)
       : null,
   };
 }

@@ -4,16 +4,12 @@ import type { StoredEvaluation } from "../evaluation/evaluationSchema";
 import { computeLevel } from "../evaluation/computeLevel";
 import { readItem, writeItem } from "../session/sessionStorage";
 import { apiHeaders } from "../ai/apiHeaders";
+import { t } from "../i18n";
 
 type Rating = "yes" | "rather_yes" | "rather_no" | "no";
 type SendState = "idle" | "sending" | "sent" | "limit" | "error";
 
-const ratings: { value: Rating; label: string }[] = [
-  { value: "yes", label: "Ano" },
-  { value: "rather_yes", label: "Spíš ano" },
-  { value: "rather_no", label: "Spíš ne" },
-  { value: "no", label: "Ne" },
-];
+const ratings: Rating[] = ["yes", "rather_yes", "rather_no", "no"];
 
 type EvaluationFeedbackProps = { role: RoleConfig; evaluation: StoredEvaluation };
 
@@ -28,16 +24,17 @@ export function EvaluationFeedback({ role, evaluation }: EvaluationFeedbackProps
   const [disagree, setDisagree] = useState<DimensionId[]>([]);
   const [comment, setComment] = useState("");
   const [state, setState] = useState<SendState>(() => (readItem(sentKey) ? "sent" : "idle"));
+  const text = t().result.feedback;
 
   // After sending, say plainly what happens with the answer, so it does not vanish into nowhere.
   if (state === "sent") {
     return (
       <section aria-labelledby="evaluation-feedback-heading" className="card space-y-3">
-        <h2 id="evaluation-feedback-heading">Díky, odpověď je uložená</h2>
+        <h2 id="evaluation-feedback-heading">{text.sentTitle}</h2>
         <ul className="list-disc pl-5 space-y-1">
-          <li>Přečte si ji autor Role Lab.</li>
-          <li>Když se nesouhlas u stejné oblasti opakuje, upraví pravidla hodnotitele a znovu je vyzkouší na vzorových pokusech.</li>
-          <li>Tvoje hodnocení ani úrovně dovedností se tím nemění.</li>
+          {text.sentItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
       </section>
     );
@@ -80,34 +77,32 @@ export function EvaluationFeedback({ role, evaluation }: EvaluationFeedbackProps
     <section aria-labelledby="evaluation-feedback-heading" className="card space-y-4">
       <div>
         <h2 id="evaluation-feedback-heading" className="mb-1">
-          Odpovídá hodnocení tvé práci?
+          {text.question}
         </h2>
         <p className="text-ink-muted">
-          Hodnocení navrhla AI a může se splést. Když podle tebe něco přehlédla nebo špatně pochopila, dej vědět. Tvoje
-          výsledky se tím nezmění, odpověď slouží ke zlepšení hodnotitele.
+          {text.intro}
         </p>
       </div>
 
-      <div role="group" aria-label="Odpovídá hodnocení tvé práci?" className="flex flex-wrap gap-2">
+      <div role="group" aria-label={text.question} className="flex flex-wrap gap-2">
         {ratings.map((option) => (
           <button
-            key={option.value}
+            key={option}
             type="button"
-            aria-pressed={rating === option.value}
-            onClick={() => setRating(option.value)}
+            aria-pressed={rating === option}
+            onClick={() => setRating(option)}
             className="rounded-full border border-line bg-surface px-4 py-2 aria-pressed:bg-action aria-pressed:text-action-contrast aria-pressed:border-transparent"
           >
-            {option.label}
+            {text.ratings[option]}
           </button>
         ))}
       </div>
 
       {rating && rating !== "yes" && (
         <fieldset>
-          <legend className="font-medium mb-1">Ve které oblasti se hodnotitel podle tebe spletl? (nepovinné)</legend>
+          <legend className="font-medium mb-1">{text.whichArea}</legend>
           <p className="text-sm text-ink-muted mb-2">
-            Projdi zdůvodnění u oblastí výš. Dobrý důvod k nesouhlasu je, když v záznamu práce je něco, co hodnotitel
-            nezmínil.
+            {text.whichAreaHint}
           </p>
           <div className="flex flex-wrap gap-2">
             {role.rubric.map((dimension) => (
@@ -117,7 +112,7 @@ export function EvaluationFeedback({ role, evaluation }: EvaluationFeedbackProps
               >
                 <input type="checkbox" checked={disagree.includes(dimension.id)} onChange={() => toggleArea(dimension.id)} />
                 {dimension.name}
-                <span className="text-ink-muted tabular-nums">{scores[dimension.id]} ze 4</span>
+                <span className="text-ink-muted tabular-nums">{t().outOfFour(scores[dimension.id])}</span>
               </label>
             ))}
           </div>
@@ -128,26 +123,26 @@ export function EvaluationFeedback({ role, evaluation }: EvaluationFeedbackProps
         <>
           <label className="block">
             <span className="block font-medium mb-1">
-              {rating === "yes" ? "Chceš něco dodat? (nepovinné)" : "Co hodnotitel přehlédl nebo posoudil špatně? (nepovinné)"}
+              {rating === "yes" ? text.addSomething : text.whatMissed}
             </span>
             <textarea
               value={comment}
-              placeholder={rating === "yes" ? "" : "Například: v kroku 12 je ověření dat, které hodnotitel nezmínil."}
+              placeholder={rating === "yes" ? "" : text.placeholder}
               onChange={(event) => setComment(event.target.value)}
               maxLength={2000}
               rows={3}
               className="w-full rounded-control border border-line bg-surface p-3 text-base"
             />
           </label>
-          <p className="text-sm text-ink-muted">Uloží se jen tvoje odpověď a skóre, ne záznam práce.</p>
+          <p className="text-sm text-ink-muted">{text.privacy}</p>
           {state === "limit" && (
             <p role="alert" className="bg-notice text-notice-ink rounded-control p-3">
-              Dnešní limit zpráv je vyčerpaný. Zkus to prosím zítra.
+              {t().common.dailyMessageLimit}
             </p>
           )}
           {state === "error" && (
             <p role="alert" className="bg-notice text-notice-ink rounded-control p-3">
-              Odpověď se nepodařilo odeslat. Zkus to prosím znovu.
+              {text.sendFailed}
             </p>
           )}
           <button
@@ -156,7 +151,7 @@ export function EvaluationFeedback({ role, evaluation }: EvaluationFeedbackProps
             disabled={state === "sending"}
             className="rounded-full bg-action text-action-contrast px-5 py-2 font-semibold disabled:opacity-50"
           >
-            {state === "sending" ? "Odesílám…" : "Odeslat"}
+            {state === "sending" ? t().common.sending : t().common.send}
           </button>
         </>
       )}

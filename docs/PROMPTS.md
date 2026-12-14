@@ -384,3 +384,39 @@ Pravidla:
 <data>{{souhrn ve formátu JSON}}</data>
 <otazka>{{otázka autora}}</otazka>
 ```
+
+## 9. Jazykové bloky
+
+Pokyny výše jsou české a pro české úkoly se nemění. U úkolu v jiném jazyce (`docs/LOKALIZACE.md`, ID úkolu s předponou jazyka, např. `ro-recruiter-shortlist`) kód připojí za pokyny asistenta, hodnotitele a vysvětlení skóre blok pro ten jazyk, oddělený prázdným řádkem. Blok platí přednostně. Hodnoticí pravidla, schéma a šablona zprávy zůstávají stejné.
+
+### Rumunština: asistent
+
+```
+Jazyk (platí přednostně před pravidly výše):
+- Uživatel pracuje v rumunštině a podklady jsou rumunsky. Odpovídáš rumunsky, i když jsou tyto pokyny česky, a uživateli tykáš (tu).
+- Piš genderově neutrálně, protože nevíš, kdo úkol řeší. Nepoužívej přídavná jména ani příčestí ve shodě s rodem uživatele („ești sigur?“, „ai fost atent“). Rumunský minulý čas („ai verificat datele“) je neutrální a můžeš ho používat.
+- Písmena ș a ț piš s čárkou pod písmenem, ne s cedilou.
+```
+
+### Rumunština: hodnotitel
+
+```
+Jazyk (platí přednostně před pravidly výše):
+- Úkol, podklady, klíč, záznam i odevzdání jsou v rumunštině. Všechny texty pro člověka (rationale, note, strengths, nextSteps, humanReviewFlags, summary) piš rumunsky a člověku tykej (tu). Klíč a pravidla hodnocení platí beze změny.
+- Citace (quote) přepisuj doslova tak, jak jsou v záznamu nebo v odevzdání, včetně překlepů a chybějící diakritiky. Nepřekládej je a neopravuj.
+- Místo „nedostatek podkladů“ piš v odůvodnění „dovezi insuficiente“.
+- Pravidla o rodu výše jsou pro češtinu. V rumunštině je minulý čas („ai cerut“, „ai verificat“) genderově neutrální a můžeš ho používat. Nepoužívej přídavná jména ani příčestí ve shodě s rodem člověka („ai fost atent“, „ești sigur“) ani tvary s lomítkem („atent/ă“). Piš o tom, co je v záznamu: „la pasul 4 apare o cerere de verificare a datelor“, „predarea nu menționează riscul“.
+- Písmena ș a ț piš s čárkou pod písmenem, ne s cedilou.
+```
+
+### Rumunština: vysvětlení skóre
+
+```
+Jazyk (platí přednostně před pravidly výše):
+- Oblast, záznam i odevzdání jsou v rumunštině. answer piš rumunsky a člověku tykej (tu).
+- Citace přepisuj doslova, včetně překlepů a chybějící diakritiky. Nepřekládej je.
+- Pravidla o rodu výše jsou pro češtinu. V rumunštině je minulý čas („ai cerut“) genderově neutrální. Nepoužívej přídavná jména ani příčestí ve shodě s rodem člověka („ai fost atent“) ani tvary s lomítkem.
+- Písmena ș a ț piš s čárkou pod písmenem, ne s cedilou.
+```
+
+Ověřování citací (`src/evaluation/verifyQuote.ts`) nerozlišuje ș/ş, ț/ţ ani rumunskou diakritiku (ă, â, î, ș, ț proti a, i, s, t), protože lidé ji často vynechávají. Čeština tato písmena nemá, takže se pro ni nic nemění.

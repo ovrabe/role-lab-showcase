@@ -5,6 +5,8 @@ import { loadPreviewSamples } from "../evaluation/previewFixture";
 import { apiHeaders } from "../ai/apiHeaders";
 import { strongExampleFrom, type StrongExample } from "./strongExample";
 import type { StoredEvaluation } from "../evaluation/evaluationSchema";
+import { describeEvidencePlace } from "../evaluation/evaluationSchema";
+import { t } from "../i18n";
 
 /** Where the strong sample comes from: the page itself (claude.ai demo) or the project's server (web). */
 // "needsEvaluation": the server gives the sample only with the token from an evaluation of this
@@ -40,6 +42,7 @@ type State = { kind: "closed" } | { kind: "loading" } | { kind: "shown"; example
 export function StrongExampleSection({ role, evaluation }: { role: RoleConfig; evaluation: StoredEvaluation }) {
   const [state, setState] = useState<State>({ kind: "closed" });
   const areaName = (id: string) => role.rubric.find((dimension) => dimension.id === id)?.name ?? id;
+  const text = t().result.strong;
 
   async function open() {
     setState({ kind: "loading" });
@@ -54,40 +57,40 @@ export function StrongExampleSection({ role, evaluation }: { role: RoleConfig; e
   return (
     <section aria-labelledby="strong-heading" className="card space-y-4">
       <div>
-        <h2 id="strong-heading">Jak to řešil silný pokus</h2>
-        <p className="text-ink-muted">Vymyšlený silný pokus o stejný úkol. Porovnej si ho se svým postupem.</p>
+        <h2 id="strong-heading">{text.heading}</h2>
+        <p className="text-ink-muted">{text.intro}</p>
       </div>
       {/* A live region that stays on the page: loading, errors and the sample are read out. */}
       <div aria-live="polite" className="space-y-4">
         {state.kind === "closed" && (
           <button type="button" onClick={() => void open()} className="rounded-full border border-line px-4 py-2 hover:border-accent">
-            Ukázat silný pokus
+            {text.show}
           </button>
         )}
         {state.kind === "loading" && (
-          <p className="text-ink-muted">Načítám…</p>
+          <p className="text-ink-muted">{t().common.loading}</p>
         )}
-        {state.kind === "none" && <p className="text-ink-muted">Pro tenhle úkol zatím silný pokus není.</p>}
+        {state.kind === "none" && <p className="text-ink-muted">{text.none}</p>}
         {state.kind === "needsEvaluation" && (
-          <p className="text-ink-muted">U staršího výsledku se silný pokus ukázat nedá. Uvidíš ho u dalšího hodnocení tohohle úkolu.</p>
+          <p className="text-ink-muted">{text.needsEvaluation}</p>
         )}
         {state.kind === "error" && (
           <p className="text-ink-muted">
-            Silný pokus se nepodařilo načíst.{" "}
+            {text.loadFailed}{" "}
             <button type="button" onClick={() => void open()} className="underline underline-offset-4">
-              Zkusit znovu
+              {t().common.retry}
             </button>
           </p>
         )}
         {state.kind === "shown" && (
           // Focus stays on the page; the heading tells a screen reader the sample is there.
-          <div className="space-y-5" aria-label="Silný pokus">
+          <div className="space-y-5" aria-label={text.label}>
             <div className="space-y-2">
-              <h3>Zprávy asistentovi</h3>
+              <h3>{text.messages}</h3>
               <ol className="space-y-2">
                 {state.example.messages.map((message) => (
                   <li key={message.turn} className="rounded-control bg-paper p-3 whitespace-pre-wrap">
-                    <span className="text-sm text-ink-muted">Krok {message.turn}</span>
+                    <span className="text-sm text-ink-muted">{text.step(message.turn)}</span>
                     <br />
                     {message.text}
                   </li>
@@ -95,20 +98,20 @@ export function StrongExampleSection({ role, evaluation }: { role: RoleConfig; e
               </ol>
             </div>
             <div className="space-y-2">
-              <h3>Odevzdaný výsledek</h3>
+              <h3>{text.submission}</h3>
               <p className="rounded-control bg-paper p-3 whitespace-pre-wrap">{state.example.submission}</p>
             </div>
             <div className="space-y-3">
-              <h3>Co na něm hodnotitel ocenil</h3>
+              <h3>{text.praised}</h3>
               {state.example.dimensions.map((dimension) => (
                 <div key={dimension.id} className="space-y-1">
                   <p className="font-semibold">
-                    {areaName(dimension.id)}: {dimension.score} ze 4
+                    {areaName(dimension.id)}: {t().outOfFour(dimension.score)}
                   </p>
                   <ul className="space-y-1 text-ink-muted">
                     {dimension.quotes.map((quote) => (
                       <li key={`${quote.place}-${quote.quote}`}>
-                        „{quote.quote}“ ({quote.place === "submission" ? "odevzdání" : `krok ${quote.place}`})
+                        „{quote.quote}“ ({describeEvidencePlace(quote.place)})
                       </li>
                     ))}
                   </ul>

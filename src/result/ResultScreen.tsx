@@ -20,6 +20,7 @@ import { ResultProgress } from "../progress/ResultProgress";
 import { EvaluationFeedback } from "./EvaluationFeedback";
 import { isWebBuild } from "../buildFlags";
 import type { WhyControls } from "./WhyScore";
+import { t } from "../i18n";
 
 type ResultScreenProps = {
   role: RoleConfig;
@@ -72,6 +73,7 @@ export function ResultScreen({ role, session, onReviewChange, why }: ResultScree
   }
 
   const detailsProps = { role, evaluation, citations, onSelectCitation: selectCitation };
+  const text = t().result;
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -106,7 +108,7 @@ export function ResultScreen({ role, session, onReviewChange, why }: ResultScree
         {/* Footer of the result (docs/SPEC.md, section 4.4): export and reviewer mode. */}
         <div className="flex flex-wrap gap-3 items-start">
           <SaveFileButton
-            label="Stáhnout výsledek (JSON)"
+            label={text.downloadJson}
             filename={exportFilename(role, session)}
             getContent={() => buildExport(role, session, review)}
             className="rounded-full bg-action text-action-contrast px-[1.1rem] py-2 font-medium disabled:opacity-50"
@@ -118,17 +120,17 @@ export function ResultScreen({ role, session, onReviewChange, why }: ResultScree
             aria-pressed={isReviewerMode}
             className="rounded-full border border-line bg-surface px-[1.1rem] py-2 aria-pressed:border-[var(--color-control-border)]"
           >
-            {isReviewerMode ? "Zavřít režim hodnotitele" : "Otevřít v režimu hodnotitele"}
+            {isReviewerMode ? text.closeReviewer : text.openReviewer}
           </button>
         </div>
       </div>
       <aside aria-labelledby="record-heading" className="min-w-0">
         <div className="card lg:sticky lg:top-4">
           <h2 id="record-heading" className="mb-1">
-            Záznam práce
+            {text.recordHeading}
           </h2>
           <p className="text-sm text-ink-muted mb-3">
-            Zvýrazněná místa hodnotitel citoval. Kliknutím na citaci vlevo se sem záznam posune.
+            {text.recordIntro}
           </p>
           <div className="lg:max-h-[80vh] lg:overflow-y-auto lg:pr-2">
             <TranscriptView

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DimensionId } from "../roles/roleSchema.js";
+import { t } from "../i18n/index.js";
 
 // Output schema from docs/PROMPTS.md, section 2. Tolerant where the model's
 // wording varies harmlessly (a turn number sent as "3"), strict on what the
@@ -18,9 +19,10 @@ export type EvidencePlace = number | "submission" | "reflection";
 
 /** Where a quote is from, in words for the person: "krok 3", "odevzdání", "komentář k postupu". */
 export function describeEvidencePlace(place: EvidencePlace): string {
-  if (place === "submission") return "odevzdání";
-  if (place === "reflection") return "komentář k postupu";
-  return `krok ${place}`;
+  const words = t().place;
+  if (place === "submission") return words.submission;
+  if (place === "reflection") return words.reflection;
+  return words.step(place);
 }
 
 export const Evidence = z.object({

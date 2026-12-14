@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { saveTextFile } from "../runtime/fileSaver";
+import { t } from "../i18n";
 
 type SaveFileButtonProps = {
   label: string;
@@ -25,7 +26,7 @@ export function SaveFileButton({ label, filename, getContent, onSaved, className
       setStatus({ kind: "idle" });
       onSaved?.();
     } else if (outcome.kind === "declined") {
-      setStatus({ kind: "notice", message: "Stažení bylo zrušeno." });
+      setStatus({ kind: "notice", message: t().files.downloadCancelled });
     } else if (outcome.kind === "error") {
       setStatus({ kind: "notice", message: outcome.message });
     } else {
@@ -50,7 +51,7 @@ export function SaveFileButton({ label, filename, getContent, onSaved, className
       )}
       {status.kind === "fallback" && (
         <div role="status" className="space-y-1">
-          <p>Stahování tu není dostupné. Označ text níže a zkopíruj si ho.</p>
+          <p>{t().files.fallback}</p>
           <textarea
             readOnly
             value={status.content}

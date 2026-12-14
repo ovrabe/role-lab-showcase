@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Screen } from "./AppScreens";
+import { homeScreen } from "./homeScreen";
 import { roleOfTask } from "./roles/taskRoles";
 import { isWebBuild } from "./buildFlags";
 import { screenToPath, searchWithoutScreenFlags, sharedTaskIdOf } from "./screenUrl";
@@ -18,21 +19,23 @@ type Trail = { past: Screen[]; current: Screen; future: Screen[] };
 // What each browser history entry carries: the screen and its place in the trail.
 type Entry = { roleLab: true; screen: Screen; index: number };
 
-const home: Screen = { name: "home" };
 const sameScreen = (a: Screen, b: Screen) => JSON.stringify(a) === JSON.stringify(b);
 const isEntry = (value: unknown): value is Entry =>
   typeof value === "object" && value !== null && (value as Entry).roleLab === true;
 
 // After a reload straight into a task, back should still lead to that role's tasks.
 export function startingScreens(first: Screen): Screen[] {
+  const home = homeScreen();
   if (first.name === "home" || first.name === "welcome") return [first];
+  let screens: Screen[];
   if (first.name === "task") {
     // A custom task has no role page, and its id (the key to its shared link) must not reach an
     // address (/role/custom-<id>): back leads to the custom task page instead.
-    if (customTaskIdOf(first.roleId) !== null) return [home, { name: "customTask" }, first];
-    return [home, { name: "role", roleId: roleOfTask(first.roleId) }, first];
-  }
-  return [home, first];
+    if (customTaskIdOf(first.roleId) !== null) screens = [home, { name: "customTask" }, first];
+    else screens = [home, { name: "role", roleId: roleOfTask(first.roleId) }, first];
+  } else screens = [home, first];
+  // On a translated page home is the role itself: the same screen twice would be a dead step back.
+  return screens.filter((screen, index) => index === 0 || !sameScreen(screen, screens[index - 1]));
 }
 
 // The address a starting screen gets in the browser's history (docs/PRODUCTION.md, part 12).
@@ -73,7 +76,7 @@ export function useScreenHistory(initial: () => Screen) {
     // A reload keeps the browser's entry: continue from it instead of starting over.
     if (isEntry(window.history.state)) {
       const entry = window.history.state;
-      setTrail({ past: entry.index > 0 ? [home] : [], current: entry.screen, future: [] });
+      setTrail({ past: entry.index > 0 ? [homeScreen()] : [], current: entry.screen, future: [] });
       indexRef.current = entry.index;
       setBrowserIndex(entry.index);
     } else {
@@ -98,7 +101,7 @@ export function useScreenHistory(initial: () => Screen) {
       indexRef.current = entry.index;
       setBrowserIndex(entry.index);
       setBrowserForward((forward) => Math.max(0, forward + step));
-      setTrail({ past: entry.index > 0 ? [home] : [], current: entry.screen, future: [] });
+      setTrail({ past: entry.index > 0 ? [homeScreen()] : [], current: entry.screen, future: [] });
     }
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -117,7 +120,7 @@ export function useScreenHistory(initial: () => Screen) {
       indexRef.current = index;
       setBrowserIndex(index);
       setBrowserForward(0);
-      setTrail({ past: [home], current: next, future: [] });
+      setTrail({ past: [homeScreen()], current: next, future: [] });
       return;
     }
     setTrail((now) => {

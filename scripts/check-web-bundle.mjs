@@ -40,6 +40,14 @@ const firstLine = evaluatorBlock.split("\n").find((line) => line.trim().length >
 if (!firstLine) problems.push("Could not read the evaluator instructions from docs/PROMPTS.md");
 else if (page.includes(firstLine)) problems.push("Evaluator instructions found in the page");
 
+// The evaluator's language blocks (docs/PROMPTS.md, section 9), checked by their first rule.
+for (const heading of ["### Rumunština: hodnotitel"]) {
+  const languageBlock = promptsDoc.slice(promptsDoc.indexOf(heading)).match(/```[a-z]*\n([\s\S]*?)\n```/)?.[1] ?? "";
+  const rulesLine = languageBlock.split("\n").find((line) => line.startsWith("- ") && line.length > 30)?.trim();
+  if (!promptsDoc.includes(heading) || !rulesLine) problems.push(`Could not read "${heading}" from docs/PROMPTS.md`);
+  else if (page.includes(rulesLine)) problems.push(`Evaluator language block found in the page (${heading})`);
+}
+
 // The challenge evaluator's instructions (docs/PROMPTS.md, section 4), built only on the server.
 const challengeBlock = promptsDoc.slice(promptsDoc.indexOf("### Pokyny hodnotitele výzev")).match(/```[a-z]*\n([\s\S]*?)\n```/)?.[1] ?? "";
 const challengeLine = challengeBlock.split("\n").find((line) => line.trim().length > 30)?.trim();

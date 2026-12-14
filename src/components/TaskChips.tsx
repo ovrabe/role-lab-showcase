@@ -1,4 +1,5 @@
 import type { RoleStatus } from "../task/taskProgress";
+import { t } from "../i18n";
 
 // Tells the person that unfinished work is waiting, so leaving a task never feels like losing it.
 export function StatusChip({ status }: { status: RoleStatus }) {
@@ -6,7 +7,7 @@ export function StatusChip({ status }: { status: RoleStatus }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--color-accent)_12%,transparent)] px-3 py-1 text-sm font-semibold text-accent">
       <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-      {status === "inProgress" ? "Rozpracováno" : "Odevzdáno"}
+      {status === "inProgress" ? t().status.inProgress : t().status.submitted}
     </span>
   );
 }

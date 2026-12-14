@@ -5,6 +5,7 @@ import type { TranscriptItem } from "../session/sessionSchema.js";
 import { maxPromptBytes } from "../assistant/promptBudget.js";
 import { maxEventChars } from "../assistant/limits.js";
 import { withoutInvisible } from "../text/invisibleCharacters.js";
+import { evaluatorLanguageBlock } from "./languageBlocks.js";
 
 // Instructions and output schema taken verbatim from docs/PROMPTS.md, section 2. Keep them in sync.
 const evaluatorInstructions = `Jsi pečlivý a férový hodnotitel praktických dovedností práce s AI. Hodnotíš, jak člověk pracoval s AI asistentem na pracovním úkolu a jak kvalitní je jeho výsledek. Tvoje hodnocení uvidí ten člověk i jeho vedoucí a může ovlivnit jeho další rozvoj. Buď proto přesný a opírej se jen o důkazy.
@@ -126,7 +127,7 @@ ${transcriptPlaceholder}
 <podklady>${role.materials.map((material) => `${material.title} (${material.file})`).join("; ")}</podklady>
 <metadata>Čas v úkolu: ${minutes} min. Přiložené podklady: ${attachedTitles.length > 0 ? attachedTitles.join("; ") : "žádné"}. Počet zpráv uživatele: ${userMessages}.</metadata>`;
 
-  const frame = `${evaluatorInstructions}\n\nVýstupní schéma:\n${outputSchema}\n\n${message}`;
+  const frame = `${evaluatorInstructions}${evaluatorLanguageBlock(role.id)}\n\nVýstupní schéma:\n${outputSchema}\n\n${message}`;
   // The transcript goes in last, shortened if needed so the whole prompt fits the budget.
   const room = maxPromptBytes - bytesOf(frame.replace(transcriptPlaceholder, ""));
   return frame.replace(transcriptPlaceholder, () => fitTranscript(session.transcript, room));

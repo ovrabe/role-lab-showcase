@@ -5,6 +5,7 @@ import { deleteSession, isAheadOf, loadSession, saveSession, sessionKey } from "
 import type { StoredEvaluation } from "../evaluation/evaluationSchema";
 import { track } from "../ai/track";
 import type { StoredWhy } from "../evaluation/whyAnswer";
+import { t } from "../i18n";
 
 function createSession(roleId: string): TaskSession {
   const now = new Date().toISOString();
@@ -12,7 +13,7 @@ function createSession(roleId: string): TaskSession {
     version: 1,
     roleId,
     startedAt: now,
-    transcript: [{ turn: 1, kind: "event", event: "task_opened", content: "Úkol otevřen", ts: now }],
+    transcript: [{ turn: 1, kind: "event", event: "task_opened", content: t().events.taskOpened, ts: now }],
     submission: "",
     reflection: "",
     lastSavedSubmission: "",
@@ -44,7 +45,7 @@ export function withUserMessage(
   let updated = session;
   for (const materialId of materialIds) {
     const title = role.materials.find((material) => material.id === materialId)?.title ?? materialId;
-    updated = withEvent(updated, "data_attached", `Přiložen podklad: ${title}`, materialId);
+    updated = withEvent(updated, "data_attached", t().events.dataAttached(title), materialId);
   }
   const message = { turn: updated.transcript.length + 1, kind: "user" as const, content: text, ts: new Date().toISOString() };
   return { ...updated, transcript: [...updated.transcript, message] };
@@ -56,7 +57,7 @@ export function withUserMessage(
  */
 export function withSubmission(session: TaskSession): TaskSession {
   if (session.submittedAt) return session;
-  const submitted = withEvent(session, "submitted", `Odevzdáno (${session.submission.length} znaků)`);
+  const submitted = withEvent(session, "submitted", t().events.submitted(session.submission.length));
   return { ...submitted, lastSavedSubmission: session.submission, submittedAt: new Date().toISOString() };
 }
 
@@ -104,7 +105,7 @@ export function useTaskSession(role: RoleConfig) {
           (item) => item.event === "material_viewed" && item.materialId === materialId,
         );
         if (alreadyViewed) return current;
-        return withEvent(current, "material_viewed", `Podklad zobrazen: ${title}`, materialId);
+        return withEvent(current, "material_viewed", t().events.materialViewed(title), materialId);
       });
     },
     [role],
@@ -117,7 +118,7 @@ export function useTaskSession(role: RoleConfig) {
 
     markMaterialDownloaded(materialId: string) {
       setSession((current) =>
-        withEvent(current, "material_downloaded", `Podklad stažen: ${materialTitle(materialId)}`, materialId),
+        withEvent(current, "material_downloaded", t().events.materialDownloaded(materialTitle(materialId)), materialId),
       );
     },
 
@@ -150,7 +151,7 @@ export function useTaskSession(role: RoleConfig) {
         const saved = withEvent(
           current,
           "submission_saved",
-          `Odevzdání uloženo (${current.submission.length} znaků)`,
+          t().events.submissionSaved(current.submission.length),
         );
         return { ...saved, lastSavedSubmission: current.submission };
       });

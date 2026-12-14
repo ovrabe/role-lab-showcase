@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { CircleHelp } from "lucide-react";
+import { t } from "../i18n";
 
 /**
  * The "?" in the header (src/App.tsx) opens the guide of the screen you are on: the home page
@@ -34,8 +35,8 @@ export function GuideButton() {
     <button
       type="button"
       onClick={() => openCurrentGuide?.()}
-      aria-label="Nápověda: jak na to"
-      title="Nápověda"
+      aria-label={t().header.helpLabel}
+      title={t().header.help}
       className="grid place-items-center size-10 rounded-full text-ink-muted hover:text-ink hover:bg-surface"
     >
       <CircleHelp aria-hidden="true" size={18} strokeWidth={2} />

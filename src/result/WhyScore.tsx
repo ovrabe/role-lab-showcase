@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { HelpCircle } from "lucide-react";
 import type { StoredWhy, WhyOutcome } from "../evaluation/whyAnswer";
+import { describeEvidencePlace } from "../evaluation/evaluationSchema";
+import { t } from "../i18n";
 
 export type WhyControls = {
   answers: Record<string, StoredWhy>;
@@ -24,11 +26,12 @@ export function WhyScore(props: { dimensionId: string; why: WhyControls }) {
 function WhyScoreContent({ dimensionId, why }: { dimensionId: string; why: WhyControls }) {
   const [state, setState] = useState<{ kind: "idle" } | { kind: "asking" } | { kind: "error"; message: string }>({ kind: "idle" });
   const answer = why.answers[dimensionId];
+  const text = t().result.why;
 
   async function ask() {
     setState({ kind: "asking" });
     const outcome = await why.ask(dimensionId);
-    setState(outcome.kind === "ok" ? { kind: "idle" } : { kind: "error", message: outcome.message || "Vysvětlení se nepodařilo. Zkus to znovu." });
+    setState(outcome.kind === "ok" ? { kind: "idle" } : { kind: "error", message: outcome.message || text.failed });
   }
 
   if (answer) {
@@ -36,15 +39,15 @@ function WhyScoreContent({ dimensionId, why }: { dimensionId: string; why: WhyCo
       <div className="rounded-control bg-paper p-3 space-y-2">
         <p className="font-semibold flex items-center gap-2">
           <HelpCircle aria-hidden="true" size={16} className="text-progress" />
-          Proč tohle skóre
+          {text.heading}
         </p>
         <p>{answer.answer}</p>
         {answer.quotes.length > 0 && (
           <ul className="space-y-1 text-sm text-ink-muted">
             {answer.quotes.map((quote) => (
               <li key={`${quote.place}-${quote.quote}`}>
-                „{quote.quote}“ ({quote.place === "submission" ? "odevzdání" : `krok ${quote.place}`})
-                {!quote.verified && <span className="ml-1 font-semibold">· citace se v záznamu nenašla</span>}
+                „{quote.quote}“ ({describeEvidencePlace(quote.place)})
+                {!quote.verified && <span className="ml-1 font-semibold">{text.notFound}</span>}
               </li>
             ))}
           </ul>
@@ -62,7 +65,7 @@ function WhyScoreContent({ dimensionId, why }: { dimensionId: string; why: WhyCo
         className="inline-flex items-center gap-1.5 text-sm text-accent underline-offset-4 hover:underline disabled:opacity-60"
       >
         <HelpCircle aria-hidden="true" size={16} />
-        {state.kind === "asking" ? "Ptám se hodnotitele…" : "Proč tohle skóre?"}
+        {state.kind === "asking" ? text.asking : text.ask}
       </button>
       {state.kind === "error" && (
         <p role="status" className="text-sm text-ink-muted">

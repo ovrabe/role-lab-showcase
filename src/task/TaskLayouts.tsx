@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { TabBar, panelId, tabId, tabLabels, type TabId } from "./TabBar";
+import { TabBar, panelId, tabId, type TabId } from "./TabBar";
 import { AiIcon } from "../components/AiIcon";
 import type { stepStates } from "./taskProgress";
+import { t } from "../i18n";
 
 // The two ways the task screen lays out its four panels (split out of TaskScreen.tsx).
 type Panels = Record<TabId, ReactNode>;
@@ -11,6 +12,7 @@ const leftPanelId = "task-left-panel";
 
 /** Computer: brief and materials share the left column, the assistant and the submission are always visible. */
 export function WideTaskLayout({ panels, leftTab, onSelect }: { panels: Panels; leftTab: TabId; onSelect: (tab: TabId) => void }) {
+  const text = t().task;
   return (
     // Reading surfaces are solid white cards on the pastel page (docs/SPEC.md, section 9).
     <div className="space-y-6">
@@ -22,22 +24,22 @@ export function WideTaskLayout({ panels, leftTab, onSelect }: { panels: Panels; 
           <TabBar tabs={["brief", "materials"]} activeTab={leftTab} onSelect={onSelect} controls={leftPanelId} />
           <div role="tabpanel" id={leftPanelId} aria-labelledby={tabId(leftTab)} className="pt-6">
             {/* The headings of the panel (Situace, Podklady...) sit under this one, so the outline has no gap. */}
-            <h2 className="sr-only">{tabLabels[leftTab]}</h2>
+            <h2 className="sr-only">{text.tabs[leftTab]}</h2>
             {panels[leftTab]}
           </div>
         </div>
         {/* Sticky beside the brief and materials, so the chat stays in view while reading;
             its height fills the window (the chat in AssistantPanel is sized to match). */}
-        <aside aria-label="Asistent" data-guide="task-assistant" className="soft-card min-w-0 p-6 self-start sticky top-4">
+        <aside aria-label={text.assistantHeading} data-guide="task-assistant" className="soft-card min-w-0 p-6 self-start sticky top-4">
           <h2 className="mb-3 flex items-center gap-2">
             <AiIcon size={20} />
-            Asistent
+            {text.assistantHeading}
           </h2>
           {panels.assistant}
         </aside>
       </div>
       <div className="soft-card p-6" data-guide="task-submit">
-        <h2 className="mb-3">Odevzdání</h2>
+        <h2 className="mb-3">{text.submissionHeading}</h2>
         {panels.submit}
       </div>
     </div>
@@ -54,6 +56,7 @@ type PhoneLayoutProps = {
 
 /** Phone: every panel is a tab, with the tab bar at the bottom. */
 export function PhoneTaskLayout({ panels, activeTab, onSelect, steps, slideFrom }: PhoneLayoutProps) {
+  const tabLabels = t().task.tabs;
   return (
     <div className="rl-phone-tabs">
       <TabBar tabs={["brief", "materials", "assistant", "submit"]} activeTab={activeTab} onSelect={onSelect} placement="bottom" stepStates={steps} />

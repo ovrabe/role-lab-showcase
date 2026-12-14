@@ -1,4 +1,5 @@
 import { composeTask, RoleDefinition, TaskDefinition, type RoleConfig } from "./roleSchema.js";
+import { localizedTaskId, type Locale } from "../i18n/locale.js";
 
 // Text of a material file by its path, e.g. "data/category-manager/x.csv". The page reads
 // files inlined by Vite, the web server reads them from disk; both feed the same parsing.
@@ -18,6 +19,11 @@ const activeRoleIds = [
   "controller",
 ];
 
+// The roles that have a translation in data/i18n/<locale>/ (docs/LOKALIZACE.md). A language shows only these.
+const translatedRoleIds: Record<Exclude<Locale, "cs">, string[]> = {
+  ro: ["recruiter"],
+};
+
 
 export type RoleLoadError = { file: string; problems: string[] };
 
@@ -33,12 +39,17 @@ function describeIssues(issues: { path: PropertyKey[]; message: string }[]): str
   return issues.map((issue) => `${issue.path.map(String).join(".") || "(celý soubor)"}: ${issue.message}`);
 }
 
-/** Validates role and task configs and puts each task together with its role. No file access here. */
+/**
+ * Validates role and task configs and puts each task together with its role. No file access here.
+ * For a translation (data/i18n/<locale>/) the tasks get the language in their id ("ro-recruiter-shortlist").
+ */
 export function parseRoles(
   roleFiles: Record<string, unknown>,
   taskFiles: Record<string, unknown>,
   getMaterialText: MaterialTextLookup,
+  locale: Locale = "cs",
 ): LoadedRoles {
+  const expectedRoleIds = locale === "cs" ? activeRoleIds : translatedRoleIds[locale];
   const roles = new Map<string, RoleDefinition>();
   const errors: RoleLoadError[] = [];
 
@@ -57,6 +68,7 @@ export function parseRoles(
       continue;
     }
     const role = roles.get(result.data.roleId);
+    result.data.id = localizedTaskId(result.data.id, locale);
     if (!role) {
       errors.push({ file, problems: [`roleId: role ${result.data.roleId} v data/roles/ neexistuje`] });
       continue;
@@ -68,7 +80,7 @@ export function parseRoles(
     else tasks.push(composeTask(role, result.data));
   }
 
-  for (const roleId of activeRoleIds) {
+  for (const roleId of expectedRoleIds) {
     if (!tasks.some((task) => task.roleId === roleId)) {
       errors.push({
         file: `data/roles/${roleId}.json`,
@@ -79,7 +91,7 @@ export function parseRoles(
 
   // Keep the order of activeRoleIds so the intro screen is stable; easier tasks first.
   const activeRoles = tasks
-    .filter((task) => activeRoleIds.includes(task.roleId))
+    .filter((task) => expectedRoleIds.includes(task.roleId))
     .sort((a, b) => activeRoleIds.indexOf(a.roleId) - activeRoleIds.indexOf(b.roleId) || a.difficulty - b.difficulty);
 
 

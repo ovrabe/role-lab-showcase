@@ -3,12 +3,13 @@ import { Lock } from "lucide-react";
 import type { RoleConfig } from "../roles/roleSchema";
 import { RoleBadge } from "../components/RoleBadge";
 import { ClockIcon, StatusChip } from "../components/TaskChips";
-import { difficultyNames, taskLock } from "../roles/unlocking";
+import { taskLock } from "../roles/unlocking";
 import { loadProgress } from "../progress/progressStorage";
 import { loadSession } from "../session/sessionStorage";
 import { roleStatus, taskProgress } from "../task/taskProgress";
 import { isParticipantBuild } from "../buildFlags";
 import { firstSentence } from "../roles/firstSentence";
+import { t } from "../i18n";
 
 type RoleTasksScreenProps = {
   tasks: RoleConfig[];
@@ -25,6 +26,7 @@ export function RoleTasksScreen({ tasks, sweepPosition, onSelectTask }: RoleTask
   const attempts = loadProgress().attempts;
   const role = tasks[0];
   if (!role) return null;
+  const text = t().roleTasks;
 
   return (
     <article className="max-w-2xl mx-auto space-y-6">
@@ -36,7 +38,7 @@ export function RoleTasksScreen({ tasks, sweepPosition, onSelectTask }: RoleTask
         </div>
       </header>
 
-      <h2>Vyber si úkol</h2>
+      <h2>{text.chooseTask}</h2>
       <ul className="space-y-3">
         {tasks.map((task) => {
           const lock = taskLock(task, tasks, attempts);
@@ -53,25 +55,25 @@ export function RoleTasksScreen({ tasks, sweepPosition, onSelectTask }: RoleTask
                 className="soft-card w-full text-left p-5 space-y-2 transition-transform enabled:hover:-translate-y-0.5 disabled:cursor-not-allowed"
               >
                 <span className="flex items-center gap-2 text-sm font-semibold text-accent">
-                  Obtížnost {task.difficulty} · {difficultyNames[task.difficulty]}
-                  {!lock.unlocked && <Lock aria-label="zamčeno" size={14} className="text-ink-muted" />}
+                  {text.difficulty(task.difficulty, text.difficultyNames[task.difficulty])}
+                  {!lock.unlocked && <Lock aria-label={text.locked} size={14} className="text-ink-muted" />}
                 </span>
                 <span className={`block font-semibold text-lg ${lock.unlocked ? "" : "text-ink-muted"}`}>{task.taskTitle}</span>
                 <span className="block text-ink-muted">{firstSentence(task.brief.task)}</span>
                 {!lock.unlocked && (
                   <span className="block text-sm text-ink-muted">
                     {lock.reason}
-                    {canOpen && " V ukázkové verzi jde otevřít i tak."}
+                    {canOpen && text.openAnyway}
                   </span>
                 )}
                 <span className="flex flex-wrap gap-2 pt-1">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-sm text-ink-muted">
                     <ClockIcon />
-                    Asi {task.timeLimitMinutes} minut
+                    {text.minutes(task.timeLimitMinutes)}
                   </span>
                   <StatusChip status={roleStatus(taskProgress(loadSession(task.id)))} />
                   {bestLabel && (
-                    <span className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">Nejlépe: {bestLabel}</span>
+                    <span className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">{text.best(bestLabel)}</span>
                   )}
                 </span>
               </button>

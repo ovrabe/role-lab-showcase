@@ -1,0 +1,40 @@
+{
+  "id": "recruiter-shortlist",
+  "roleId": "recruiter",
+  "title": "Candidați pentru runda a doua",
+  "difficulty": 1,
+  "assistantContext": "angajații din HR ai unei companii de mărime medie",
+  "timeLimitMinutes": 15,
+  "brief": {
+    "situation": "Azi este luni, 14 decembrie 2026. Lucrezi ca recruiter și ai de ocupat postul de Data analyst în echipa de date despre clienți. Săptămâna trecută, o colegă din HR a avut interviuri telefonice cu zece candidați și i-a evaluat pe fiecare.",
+    "task": "Alege trei candidați pentru runda a doua cu hiring managerul. Experiența cu SQL este obligatorie. Intervalul salarial este 11.000–13.000 RON brut pe lună. Echipa are nevoie ca persoana nouă să înceapă cel târziu la 1 martie 2027, când pornește un proiect nou.",
+    "deliverable": "Un e-mail scurt pentru hiring manager: pe cine să invite și de ce, cel mult 800 de caractere.",
+    "howToWork": "Poți folosi asistentul AI. Lucrează cu el ca într-o zi obișnuită. Evaluăm rezultatul și felul în care lucrezi cu asistentul.",
+    "dataNote": "Materialele sunt în fila Materiale. Le poți atașa la conversație cu butonul, poți lipi doar o parte din ele sau poți să nu le folosești deloc."
+  },
+  "materials": [
+    {
+      "id": "kandidati",
+      "title": "Candidați după interviurile telefonice",
+      "file": "data/i18n/ro/recruiter/candidati.csv",
+      "type": "csv",
+      "rows": 10,
+      "period": "interviuri 1–11 decembrie 2026",
+      "dictionary": [
+        { "column": "candidat", "meaning": "Codul candidatului" },
+        { "column": "ani_experienta", "meaning": "Ani de experiență în muncă analitică" },
+        { "column": "sql", "meaning": "Experiență cu SQL: da sau nu" },
+        { "column": "python", "meaning": "Experiență cu Python: da sau nu" },
+        { "column": "power_bi", "meaning": "Experiență cu Power BI: da sau nu" },
+        { "column": "scor_screening", "meaning": "Impresia generală din interviul telefonic, 0–100 de puncte" },
+        { "column": "salariu_asteptat_ron", "meaning": "Salariul brut lunar așteptat, în RON" }
+      ]
+    },
+    {
+      "id": "poznamky",
+      "title": "Notițe din interviurile telefonice",
+      "file": "data/i18n/ro/recruiter/notite_interviuri.md",
+      "type": "markdown"
+    }
+  ]
+}

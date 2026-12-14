@@ -2,6 +2,7 @@ import type { RoleConfig } from "../roles/roleSchema.js";
 import type { TranscriptItem } from "../session/sessionSchema.js";
 import { EvaluatorOutput, type Evidence, type StoredEvaluation } from "./evaluationSchema.js";
 import { quoteAppearsIn } from "./verifyQuote.js";
+import { t } from "../i18n/index.js";
 
 export type EvaluatorKeyTrap = { id: string; title: string };
 
@@ -59,6 +60,7 @@ export function validateEvaluation(
   );
 
   const codeReviewFlags: string[] = [];
+  const flags = t().evaluation.flags;
 
   // Traps: keep only those from the key, in the key's order; a missing one is a flag.
   const knownTraps = keyTraps
@@ -66,7 +68,7 @@ export function validateEvaluation(
     .filter((trap) => trap !== undefined);
   for (const trap of keyTraps) {
     if (!output.traps.some((evaluated) => evaluated.id === trap.id)) {
-      codeReviewFlags.push(`Hodnotitel neuvedl, zda byla zachycena záludnost „${trap.title}“.`);
+      codeReviewFlags.push(flags.missingTrap(trap.title));
     }
   }
   output.traps = knownTraps;
@@ -93,18 +95,14 @@ export function validateEvaluation(
 
   const unverifiedCount = [...dimensionQuotesVerified, ...trapQuotesVerified].flat().filter((ok) => !ok).length;
   if (unverifiedCount > 0) {
-    codeReviewFlags.push(
-      unverifiedCount === 1
-        ? "Jedna citace se v záznamu ani v odevzdání nenašla. Zkontroluj ji."
-        : `${unverifiedCount} citací se v záznamu ani v odevzdání nenašlo. Zkontroluj je.`,
-    );
+    codeReviewFlags.push(flags.unverifiedQuotes(unverifiedCount));
   }
 
   // Each score needs a quote or an explicit "not enough evidence" (docs/SPEC.md, M3).
   for (const dimension of output.dimensions) {
     if (dimension.evidence.length === 0 && !output.insufficientEvidence.includes(dimension.id)) {
       const name = role.rubric.find((rubricDimension) => rubricDimension.id === dimension.id)?.name ?? dimension.id;
-      codeReviewFlags.push(`Dimenze ${name} nemá citaci ani označení „nedostatek podkladů“.`);
+      codeReviewFlags.push(flags.noEvidence(name));
     }
   }
 
@@ -115,7 +113,7 @@ export function validateEvaluation(
   for (const dimension of output.dimensions) {
     if (dimension.score >= 3 && dimension.evidence.length > 0 && dimension.evidence.every(isAssistantTurn)) {
       const name = role.rubric.find((rubricDimension) => rubricDimension.id === dimension.id)?.name ?? dimension.id;
-      codeReviewFlags.push(`Skóre ${dimension.score} v oblasti ${name} dokládají jen odpovědi asistenta, ne práce člověka. Zkontroluj ho.`);
+      codeReviewFlags.push(flags.onlyAssistant(dimension.score, name));
     }
   }
 

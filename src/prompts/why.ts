@@ -3,6 +3,7 @@ import type { TaskSession } from "../session/sessionSchema.js";
 import { asOneStep, neutralizeTags } from "./evaluator.js";
 import { maxEventChars } from "../assistant/limits.js";
 import { maxPromptBytes } from "../assistant/promptBudget.js";
+import { whyLanguageBlock } from "./languageBlocks.js";
 
 // Instructions, schema and message for "Proč tohle skóre?", verbatim from docs/PROMPTS.md,
 // section 5 (src/prompts/why.test.ts keeps them in sync). Built in the page for claude.ai
@@ -61,7 +62,7 @@ export function buildWhyPrompt(role: RoleConfig, session: TaskSession, dimension
 ${lines.join("\n")}
 </zaznam>
 <odevzdani>${neutralizeTags(session.submission)}</odevzdani>`;
-    return `${whyInstructions}\n\nVýstupní schéma:\n${whySchema}\n\n${message}`;
+    return `${whyInstructions}${whyLanguageBlock(role.id)}\n\nVýstupní schéma:\n${whySchema}\n\n${message}`;
   };
   // Shorter steps until it fits the prompt budget, like the evaluator's record: a heavy but
   // honest attempt (25 long messages) was refused before (review of 25. 11. 2026). What still

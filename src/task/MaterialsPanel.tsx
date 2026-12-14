@@ -5,6 +5,7 @@ import { getMaterialText } from "../materials/materialFiles";
 import { SaveFileButton } from "../components/SaveFileButton";
 import { CsvTableView } from "./CsvTableView";
 import { Markdown } from "../components/Markdown";
+import { t } from "../i18n";
 
 type MaterialCallbacks = {
   onViewed: (materialId: string) => void;
@@ -32,9 +33,10 @@ function MaterialView({
   pendingAttachmentIds,
 }: { material: Material } & MaterialCallbacks) {
   const isAttached = pendingAttachmentIds.includes(material.id);
+  const messages = t().task.materials;
   // loadRoles already rejects roles with missing files, so this is only a guard.
   const text = getMaterialText(material.file) ?? "";
-  const facts = [material.period, material.rows ? `${material.rows} řádků` : undefined].filter(Boolean);
+  const facts = [material.period, material.rows ? messages.rows(material.rows) : undefined].filter(Boolean);
   const sectionRef = useRef<HTMLElement>(null);
 
   // A material counts as viewed once it actually appears on screen, not when the tab opens:
@@ -76,11 +78,11 @@ function MaterialView({
             className="inline-flex items-center gap-1.5 rounded-full bg-action text-action-contrast px-4 py-1.5 text-sm font-medium disabled:opacity-60"
           >
             {isAttached ? <Check aria-hidden="true" size={15} /> : <Paperclip aria-hidden="true" size={15} />}
-            {isAttached ? "Přiloženo k další zprávě" : "Přiložit do konverzace"}
+            {isAttached ? messages.attached : messages.attach}
           </button>
           {/* Counted as downloaded only when the viewer really saved it. */}
           <SaveFileButton
-            label="Stáhnout"
+            label={messages.download}
             filename={material.file.split("/").pop() ?? `${material.id}.txt`}
             getContent={() => text}
             onSaved={() => onDownloaded(material.id)}
@@ -91,7 +93,7 @@ function MaterialView({
       {material.dictionary && material.dictionary.length > 0 && (
         <details className="mb-3 text-sm">
           <summary className="cursor-pointer text-accent underline-offset-4 hover:underline">
-            Co znamenají sloupce
+            {messages.columns}
           </summary>
           <dl className="mt-2 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1">
             {material.dictionary.map((entry) => (

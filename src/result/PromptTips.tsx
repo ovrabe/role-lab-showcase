@@ -1,7 +1,9 @@
 import { MessageSquareQuote } from "lucide-react";
-import tips from "../../data/tips.json";
+import { tipsFor } from "../i18n/tips";
+import { taskLocaleOf } from "../i18n/locale";
 import type { RoleConfig } from "../roles/roleSchema";
 import type { StoredEvaluation } from "../evaluation/evaluationSchema";
+import { t } from "../i18n";
 
 type TipDimension = "framing" | "decomposition" | "verification" | "iteration" | "judgment";
 
@@ -27,11 +29,11 @@ export function PromptTips({ role, evaluation }: { role: RoleConfig; evaluation:
   return (
     <section aria-labelledby="tips-heading" className="card space-y-4">
       <div>
-        <h2 id="tips-heading">Tahák: jak zadávat AI v oblasti {name}</h2>
-        <p className="text-ink-muted">Ukázky formulací, které můžeš příště upravit a použít. Hranaté závorky nahraď svým obsahem.</p>
+        <h2 id="tips-heading">{t().result.tipsHeading(name)}</h2>
+        <p className="text-ink-muted">{t().result.tipsIntro}</p>
       </div>
       <ul className="space-y-2">
-        {tips[dimension].map((tip) => (
+        {tipsFor(taskLocaleOf(role.id))[dimension].map((tip) => (
           <li key={tip} className="rounded-control bg-paper p-3 flex gap-3">
             <MessageSquareQuote aria-hidden="true" size={18} className="shrink-0 mt-0.5 text-progress" />
             <span>{tip}</span>

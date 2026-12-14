@@ -5,6 +5,7 @@ import type { Citation } from "./citations";
 import type { EvidencePlace } from "../evaluation/evaluationSchema";
 import { AiIcon } from "../components/AiIcon";
 import { Markdown } from "../components/Markdown";
+import { t } from "../i18n";
 
 type TranscriptViewProps = {
   transcript: TranscriptItem[];
@@ -13,8 +14,6 @@ type TranscriptViewProps = {
   citations: Citation[];
   selection: { citation: Citation; clickNumber: number } | null;
 };
-
-const kindLabels: Record<TranscriptItem["kind"], string> = { user: "Ty", assistant: "Asistent", event: "Událost" };
 
 export const recordElementId = (turn: EvidencePlace) => `record-${turn}`;
 
@@ -26,6 +25,7 @@ export const recordElementId = (turn: EvidencePlace) => `record-${turn}`;
  */
 export function TranscriptView({ transcript, submission, reflection, citations, selection }: TranscriptViewProps) {
   const selectedCitation = selection?.citation ?? null;
+  const text = t().result;
 
   // Runs on every click, including a repeated click on the same quote.
   useEffect(() => {
@@ -41,14 +41,14 @@ export function TranscriptView({ transcript, submission, reflection, citations, 
   const entries: { turn: EvidencePlace; label: string; content: string; kind: EntryKind }[] = [
     ...transcript.map((item) => ({
       turn: item.turn,
-      label: kindLabels[item.kind],
+      label: text.recordLabels[item.kind],
       content: item.content,
       kind: item.kind,
     })),
-    { turn: "submission", label: "Odevzdání", content: submission, kind: "written" as const },
+    { turn: "submission", label: text.recordSubmission, content: submission, kind: "written" as const },
     // The optional process comment is part of the record too: the evaluator may cite it.
     ...(reflection.trim() !== ""
-      ? [{ turn: "reflection" as const, label: "Komentář k postupu", content: reflection, kind: "written" as const }]
+      ? [{ turn: "reflection" as const, label: text.recordReflection, content: reflection, kind: "written" as const }]
       : []),
   ];
 
@@ -74,7 +74,7 @@ export function TranscriptView({ transcript, submission, reflection, citations, 
               {entry.kind === "assistant" && <AiIcon size={12} />}
               {typeof entry.turn === "number" && <span className="tabular-nums font-normal">{entry.turn} ·</span>}
               {entry.label}
-              {marginLabels.length > 0 && <span className="font-normal text-progress"> · cituje: {marginLabels.join(", ")}</span>}
+              {marginLabels.length > 0 && <span className="font-normal text-progress">{text.cites(marginLabels.join(", "))}</span>}
             </p>
             {entry.kind === "assistant" && !hasHighlight(entry.content, cited) ? (
               // Nothing cited here, so it can look like the chat: tables, bold, lists.

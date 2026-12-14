@@ -1,5 +1,6 @@
 import type { RoleConfig } from "./roleSchema";
 import type { ProgressAttempt } from "../progress/progress";
+import { t } from "../i18n/index.js";
 
 /**
  * Which tasks are open (docs/PRODUCTION.md, part 10, phase 3). Difficulty 1 and 2 are always
@@ -20,10 +21,6 @@ export function taskLock(task: RoleConfig, tasksOfRole: RoleConfig[], attempts: 
   if (attempts.some((attempt) => gateIds.has(attempt.roleId) && attempt.level >= unlockingLevel)) return { unlocked: true };
 
   const levelLabel = task.levels.find((level) => level.level === unlockingLevel)?.label;
-  const level = levelLabel ? `úrovně ${unlockingLevel} (${levelLabel})` : `úrovně ${unlockingLevel}`;
-  const gateName = gates.length === 1 ? `v úkolu „${gates[0].taskTitle}“` : "v úkolu obtížnosti 2";
-  return { unlocked: false, reason: `Odemkne se, až ${gateName} dosáhneš ${level}.` };
+  const gateTitle = gates.length === 1 ? gates[0].taskTitle : null;
+  return { unlocked: false, reason: t().roleTasks.lockReason(gateTitle, unlockingLevel, levelLabel) };
 }
-
-/** Names for the three difficulties, shown on the task cards. */
-export const difficultyNames: Record<number, string> = { 1: "Základní", 2: "Střední", 3: "Pokročilá" };

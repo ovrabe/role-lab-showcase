@@ -1,3 +1,5 @@
+// First: the language decides which content the other modules load.
+import "./i18n/pageLocale";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";

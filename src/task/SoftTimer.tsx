@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { t } from "../i18n";
 
 const ringRadius = 16;
 const ringLength = 2 * Math.PI * ringRadius;
@@ -20,7 +21,7 @@ export function SoftTimer({ startedAt, limitMinutes }: { startedAt: string; limi
   if (remainingMinutes <= 0) {
     return (
       <p role="status" className="text-sm bg-notice text-notice-ink rounded-full px-3 py-1">
-        Doporučený čas {limitMinutes} minut uplynul. Můžeš pokračovat, nic se nezablokuje.
+        {t().task.timerOver(limitMinutes)}
       </p>
     );
   }
@@ -47,7 +48,7 @@ export function SoftTimer({ startedAt, limitMinutes }: { startedAt: string; limi
         </svg>
         <span className="text-xs font-semibold text-ink tabular-nums">{remainingMinutes}</span>
       </span>
-      Zbývá asi {remainingMinutes} min z {limitMinutes}
+      {t().task.timerLeft(remainingMinutes, limitMinutes)}
     </p>
   );
 }

@@ -1,23 +1,25 @@
 import type { ReactNode } from "react";
 import { Compass, FileCheck2, Lightbulb, Target, type LucideIcon } from "lucide-react";
 import type { RoleConfig } from "../roles/roleSchema";
+import { t } from "../i18n";
 
 // The brief as four tiles with an icon each, so the screen reads in blocks rather than as
 // one long text (docs/SPEC.md, section 9). The tint colours come from the AI colour sweep.
 export function BriefPanel({ role }: { role: RoleConfig }) {
   const { brief } = role;
+  const text = t().task.brief;
   return (
     <div className="grid gap-3">
-      <BriefTile icon={Compass} tint="#ff7a45" title="Situace">
+      <BriefTile icon={Compass} tint="#ff7a45" title={text.situation}>
         <p>{brief.situation}</p>
       </BriefTile>
-      <BriefTile icon={Target} tint="#e5489b" title="Úkol">
+      <BriefTile icon={Target} tint="#e5489b" title={text.task}>
         <p>{brief.task}</p>
       </BriefTile>
-      <BriefTile icon={FileCheck2} tint="#8a5cf6" title="Co odevzdáváš">
+      <BriefTile icon={FileCheck2} tint="#8a5cf6" title={text.deliverable}>
         <p>{brief.deliverable}</p>
       </BriefTile>
-      <BriefTile icon={Lightbulb} tint="#3d7bff" title="Jak pracovat">
+      <BriefTile icon={Lightbulb} tint="#3d7bff" title={text.howToWork}>
         <p className="mb-2">{brief.howToWork}</p>
         <p className="text-ink-muted">{brief.dataNote}</p>
       </BriefTile>

@@ -27,6 +27,7 @@ import { useTaskGuide } from "../task/TaskGuide";
 import { useGuideOpener } from "../home/guideButton";
 import { useAddressPath } from "../useAddressPath";
 import { taskPath, taskResultSegment, taskSegmentOf, taskTabSegments } from "../screenUrl";
+import { t } from "../i18n";
 
 type TaskScreenProps = {
   role: RoleConfig;
@@ -121,13 +122,14 @@ export function TaskScreen({ role, roleSweepPosition, aiStatus, backend }: TaskS
   }
 
   const steps = stepStates(taskProgress(controls.session));
+  const text = t().task;
 
   const panels: Record<TabId, ReactNode> = {
     brief: (
       <>
         <StepGuide states={steps} isWide={isWide} />
         <BriefPanel role={role} />
-        <NextStepButton label="Prohlédnout podklady" onClick={() => goToStep("materials")} />
+        <NextStepButton label={text.toMaterials} onClick={() => goToStep("materials")} />
       </>
     ),
     materials: (
@@ -141,7 +143,7 @@ export function TaskScreen({ role, roleSweepPosition, aiStatus, backend }: TaskS
           onAttach={attachMaterial}
           pendingAttachmentIds={pendingAttachmentIds}
         />
-        <NextStepButton label="Pracovat s asistentem" onClick={() => goToStep("assistant")} />
+        <NextStepButton label={text.toAssistant} onClick={() => goToStep("assistant")} />
       </>
     ),
     assistant: (
@@ -172,7 +174,7 @@ export function TaskScreen({ role, roleSweepPosition, aiStatus, backend }: TaskS
           <h1 className="mb-1">{role.taskTitle}</h1>
           <p className="text-ink-muted">
             {role.context}
-            {isCustomTask(role) && <span className="ml-2 rounded-full bg-paper px-2 py-0.5 text-sm">beta · nekalibrováno</span>}
+            {isCustomTask(role) && <span className="ml-2 rounded-full bg-paper px-2 py-0.5 text-sm">{text.customBadge}</span>}
           </p>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { Lightbulb, Sparkles } from "lucide-react";
 import type { RoleConfig } from "../roles/roleSchema";
 import type { StoredEvaluation } from "../evaluation/evaluationSchema";
+import { t } from "../i18n";
 
 const dimensionName = (role: RoleConfig, id: string) =>
   role.rubric.find((dimension) => dimension.id === id)?.name ?? id;
@@ -11,7 +12,7 @@ export function GrowthSection({ role, evaluation }: { role: RoleConfig; evaluati
   return (
     <section aria-labelledby="growth-heading" className="card space-y-4">
       <h2 id="growth-heading">
-        Co ti jde a co zkusit příště
+        {t().result.growthHeading}
       </h2>
       {strengths.length > 0 && (
         <ul className="space-y-2">
@@ -37,7 +38,7 @@ export function GrowthSection({ role, evaluation }: { role: RoleConfig; evaluati
             <p className="text-sm text-ink-muted">{dimensionName(role, step.dimension)}</p>
             <p>{step.why}</p>
             <p>
-              <span className="font-semibold">Cvičení: </span>
+              <span className="font-semibold">{t().result.exercise}</span>
               {step.exercise}
             </p>
           </div>

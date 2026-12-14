@@ -24,7 +24,8 @@ const page = loadRoles();
 describe("server content matches the page", () => {
   it("loads the same active roles without errors", () => {
     expect(server.roles.errors).toEqual([]);
-    expect(server.roles.activeRoles).toEqual(page.activeRoles);
+    // The server serves every language at once; the Romanian tasks follow the Czech ones.
+    expect(server.roles.activeRoles).toEqual([...page.activeRoles, ...loadRoles("ro").activeRoles]);
   });
 
   describe.each(page.activeRoles.map((role) => [role.id, role] as const))("%s", (_id, role) => {

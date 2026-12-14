@@ -1,4 +1,5 @@
 import { isSimulation } from "./useAiAvailability";
+import { t } from "../i18n";
 
 // Offering a file to the viewer works differently per place the page runs:
 // - inside claude.ai: only through the `downloads` capability (plain downloads are blocked),
@@ -70,7 +71,7 @@ export async function saveTextFile(filename: string, content: string): Promise<S
     const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "unavailable";
     if (code === "declined") return { kind: "declined" };
     if (code === "rate_limited") {
-      return { kind: "error", message: "Jedno stahování už čeká na potvrzení. Dokonči ho, pak to zkus znovu." };
+      return { kind: "error", message: t().files.downloadPending };
     }
     if (code === "bad_request" || code === "rejected_extension" || code === "transform_error") {
       console.error("downloads.save() rejected because of the page:", error);
@@ -95,14 +96,14 @@ export async function saveBlobFile(filename: string, blob: Blob): Promise<SaveOu
     return { kind: "saved" };
   }
   const downloads = await getDownloads();
-  if (!downloads) return { kind: "error", message: "Stahování obrázků tu není dostupné." };
+  if (!downloads) return { kind: "error", message: t().files.imagesUnavailable };
   try {
     await downloads.save({ filename, data: blob });
     return { kind: "saved" };
   } catch (error) {
     const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "unavailable";
     if (code === "declined") return { kind: "declined" };
-    if (code === "rate_limited") return { kind: "error", message: "Jedno stahování už čeká na potvrzení. Dokonči ho, pak to zkus znovu." };
-    return { kind: "error", message: "Stahování obrázků tu není dostupné." };
+    if (code === "rate_limited") return { kind: "error", message: t().files.downloadPending };
+    return { kind: "error", message: t().files.imagesUnavailable };
   }
 }

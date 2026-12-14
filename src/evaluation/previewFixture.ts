@@ -4,6 +4,7 @@ import { TranscriptItem, type TaskSession } from "../session/sessionSchema";
 import { getEvaluatorKey } from "./evaluatorKeys";
 import { validateEvaluation } from "./validateEvaluation";
 import { isParticipantBuild } from "../buildFlags";
+import { t } from "../i18n";
 
 // Sample runs per role (fixtures/<role>.preview*.json) shown in preview mode, where no
 // evaluator can run (docs/SPEC.md, section 8), and for demos (docs/DEMO.md: weak and strong).
@@ -55,7 +56,7 @@ export function loadPreviewSamples(role: RoleConfig): PreviewSample[] {
     }
     samples.push({
       id: fixture.sampleId ?? path,
-      label: fixture.label ?? "Ukázka",
+      label: fixture.label ?? t().result.samples.defaultLabel,
       session: {
         version: 1,
         roleId: role.id,

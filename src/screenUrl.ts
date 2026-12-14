@@ -1,5 +1,7 @@
 import type { Screen } from "./AppScreens";
 import { customTaskIdOf } from "./customTask/customTaskRole";
+import { getLocale } from "./i18n";
+import { baseTaskId, localeFromPath, localizedTaskId, pathWithLocale, pathWithoutLocale, taskLocaleOf, type Locale } from "./i18n/locale";
 
 /**
  * The web version's addresses: every screen has its own path, and so do the tabs inside a task
@@ -35,12 +37,18 @@ const customTaskSegment = "vlastni";
 
 /** The path to a task; with a tab or "vysledek" after it. A custom task never shows its id. */
 export function taskPath(taskId: string, segment?: string): string {
-  const base = customTaskIdOf(taskId) !== null ? `/ukol/${customTaskSegment}` : `/ukol/${encodeURIComponent(taskId)}`;
+  // A translated task lives under its language, with the original id: /ro/ukol/recruiter-shortlist.
+  const base =
+    customTaskIdOf(taskId) !== null
+      ? `/ukol/${customTaskSegment}`
+      : pathWithLocale(`/ukol/${encodeURIComponent(baseTaskId(taskId))}`, taskLocaleOf(taskId));
   return segment ? `${base}/${segment}` : base;
 }
 
 /** The path that belongs to a screen. */
 export function screenToPath(screen: Screen): string {
+  const locale = getLocale();
+  if (locale !== "cs") return translatedScreenPath(screen, locale);
   switch (screen.name) {
     case "home":
     case "welcome":
@@ -79,6 +87,28 @@ export function screenToPath(screen: Screen): string {
   }
 }
 
+// A translated page has only its roles and their tasks (docs/LOKALIZACE.md): /ro/recruiter,
+// /ro/ukol/<id>. Every other screen falls back to the language's start, /ro.
+function translatedScreenPath(screen: Screen, locale: Locale): string {
+  if (screen.name === "role") return `/${locale}/${encodeURIComponent(screen.roleId)}`;
+  if (screen.name === "task") return taskPath(screen.roleId);
+  return `/${locale}`;
+}
+
+function translatedPathToScreen(pathname: string, locale: Locale, content: KnownContent): Screen | null {
+  const parts = pathname.split("/").filter((part) => part !== "");
+  const id = parts[1] !== undefined ? decode(parts[1]) : null;
+  if (parts.length === 1) {
+    const roleId = decode(parts[0]);
+    return roleId && content.hasRole(roleId) ? { name: "role", roleId } : null;
+  }
+  if (parts[0]?.toLowerCase() !== "ukol" || !id || parts.length > 3) return null;
+  const sub = parts.length === 3 ? decode(parts[2])?.toLowerCase() : undefined;
+  if (parts.length === 3 && (!sub || (sub !== taskResultSegment && !isIn(taskTabSegments, sub)))) return null;
+  const taskId = localizedTaskId(id, locale);
+  return content.hasTask(taskId) ? { name: "task", roleId: taskId } : null;
+}
+
 const plainPages = new Map<string, Screen>([
   ["prohlidka", { name: "tour" }],
   ["o-projektu", { name: "makingOf" }],
@@ -109,6 +139,8 @@ const isIn = (values: Record<string, string>, segment: string) => Object.values(
  * in the page names; the ids are exact.
  */
 export function pathToScreen(pathname: string, content: KnownContent): Screen | null {
+  const locale = localeFromPath(pathname);
+  if (locale !== "cs") return translatedPathToScreen(pathWithoutLocale(pathname), locale, content);
   const parts = pathname.split("/").filter((part) => part !== "");
   if (parts.length === 0 || parts.length > 3) return null;
   const page = decode(parts[0])?.toLowerCase();
@@ -145,7 +177,7 @@ export function pathToScreen(pathname: string, content: KnownContent): Screen | 
 
 /** The tab named in a task's address (/ukol/<id>/podklady), or null. The caller maps it to its own tab. */
 export function taskSegmentOf(pathname: string): string | null {
-  const parts = pathname.split("/").filter((part) => part !== "");
+  const parts = pathWithoutLocale(pathname).split("/").filter((part) => part !== "");
   const segment = parts[0]?.toLowerCase() === "ukol" && parts.length === 3 ? decode(parts[2])?.toLowerCase() : undefined;
   return segment && (segment === taskResultSegment || isIn(taskTabSegments, segment)) ? segment : null;
 }

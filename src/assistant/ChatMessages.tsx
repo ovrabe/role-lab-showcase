@@ -5,6 +5,7 @@ import { Markdown } from "../components/Markdown";
 import { CopyButton } from "../components/CopyButton";
 import { AiIcon } from "../components/AiIcon";
 import { revealChatEnd } from "./revealChatEnd";
+import { t } from "../i18n";
 
 type ChatMessagesProps = {
   // User and assistant messages plus data_attached events.
@@ -38,7 +39,7 @@ export function ChatMessages({ items, streamingText }: ChatMessagesProps) {
     >
       {items.length === 0 && streamingText === null && (
         <p className="text-ink-muted">
-          Asistent ti pomůže s analýzou, výpočty nebo textem. Podklady mu můžeš přiložit, nebo mu část vložit do zprávy.
+          {t().assistant.empty}
         </p>
       )}
 
@@ -48,7 +49,7 @@ export function ChatMessages({ items, streamingText }: ChatMessagesProps) {
 
       {streamingText === "" && (
         <p className="rl-rise flex items-center gap-2 text-ink-muted">
-          <AiIcon /> Přemýšlím
+          <AiIcon /> {t().assistant.thinking}
           <span className="rl-dots" aria-hidden="true">
             <span>.</span>
             <span>.</span>
@@ -77,7 +78,7 @@ function ChatItem({ item }: { item: TranscriptItem }) {
     if (item.content.trim() === "") return null;
     return (
       <div className="rl-rise ml-auto w-fit max-w-[85%] rounded-card rounded-br-md bg-paper px-4 py-2.5">
-        <p className="sr-only">Ty:</p>
+        <p className="sr-only">{t().assistant.you}</p>
         <p className="whitespace-pre-wrap">{item.content}</p>
       </div>
     );
@@ -93,7 +94,7 @@ function AssistantMessage({ content, canCopy = false }: { content: string; canCo
     <div>
       <p className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted mb-1">
         <AiIcon size={14} />
-        Asistent
+        {t().assistant.name}
       </p>
       <div ref={textRef}>
         <Markdown text={content} headingLevel={3} />
@@ -102,7 +103,7 @@ function AssistantMessage({ content, canCopy = false }: { content: string; canCo
           into the plain submission field. Only finished answers, not one still streaming. */}
       {canCopy && (
         <div className="mt-1">
-          <CopyButton label="Kopírovat" getText={() => textRef.current?.innerText.trim() ?? content} />
+          <CopyButton label={t().assistant.copy} getText={() => textRef.current?.innerText.trim() ?? content} />
         </div>
       )}
     </div>

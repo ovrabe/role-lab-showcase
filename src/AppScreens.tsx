@@ -30,6 +30,8 @@ import { useMemo } from "react";
 import { loadCustomTask, savedCustomRole } from "./customTask/savedCustomTask";
 import { customTaskConfigId, isCustomTask } from "./customTask/customTaskRole";
 import { pathToScreen, type KnownContent } from "./screenUrl";
+import { getLocale } from "./i18n";
+import { homeScreen } from "./homeScreen";
 
 // Plain state instead of a router: the page runs inside claude.ai and from a
 // local file, where URL-based routing is unreliable.
@@ -78,6 +80,7 @@ const knownContent: KnownContent = {
 
 // After a reload, go straight back to the task that was open, if that role still exists.
 export function initialScreen(): Screen {
+  if (getLocale() !== "cs") return initialTranslatedScreen();
   // ?kalibrace opens the author's calibration panel (docs/SPEC.md, M3.5).
   const params = new URLSearchParams(window.location.search);
   // Neither exists in the page for people taking the task (src/buildFlags.ts).
@@ -107,6 +110,15 @@ export function initialScreen(): Screen {
   // Someone who opens the bare root for the first time starts at the welcome page.
   const welcome = shouldShowWelcome({ pathname: window.location.pathname, isWebBuild, guideSeen: hasSeenGuide(guideKey) });
   return welcome ? { name: "welcome" } : { name: "home" };
+}
+
+// A translated page opens its address, the task left open, or the role; no welcome, no query links.
+function initialTranslatedScreen(): Screen {
+  const fromPath = pathToScreen(window.location.pathname, knownContent);
+  if (fromPath) return fromPath;
+  const lastRoleId = loadLastRoleId();
+  if (lastRoleId && activeRoles.some((role) => role.id === lastRoleId)) return { name: "task", roleId: lastRoleId };
+  return homeScreen();
 }
 
 type ScreenContentProps = {

@@ -3,8 +3,7 @@ import { Eye } from "lucide-react";
 import type { RoleConfig } from "../roles/roleSchema";
 import type { LevelResult } from "../evaluation/computeLevel";
 import type { StoredEvaluation } from "../evaluation/evaluationSchema";
-
-const formatAverage = (average: number) => average.toFixed(1).replace(".", ",");
+import { t } from "../i18n";
 
 // The overall level as a ring in the data gradient (docs/SPEC.md, section 9). The gradient
 // is the same for every level, only the filled share changes: a scale, never a traffic light.
@@ -50,32 +49,33 @@ function LevelRing({ value, total }: { value: number; total: number }) {
 
 export function LevelSummary({ role, level, summary, aiLevel }: LevelSummaryProps) {
   const total = role.levels.length;
+  const { formatAverage, result: text } = t();
   return (
     <section aria-labelledby="level-heading" className="card space-y-4">
       <div className="flex items-center gap-5">
         <LevelRing value={level.level} total={total} />
         <div className="min-w-0">
-          <p className="text-sm text-ink-muted">Celková úroveň{aiLevel && ", upravená hodnotitelem"}</p>
-          <p className="flex items-baseline gap-1.5" aria-label={`Úroveň ${level.level} ze ${total}`}>
+          <p className="text-sm text-ink-muted">{text.overallLevel}{aiLevel && text.adjustedByReviewer}</p>
+          <p className="flex items-baseline gap-1.5" aria-label={text.levelOf(level.level, total)}>
             <span className="text-5xl font-bold tracking-[-0.03em] leading-none tabular-nums">{level.level}</span>
-            <span className="text-lg font-semibold text-ink-muted">ze {total}</span>
+            <span className="text-lg font-semibold text-ink-muted">{text.ofTotal(total)}</span>
           </p>
           <h2 id="level-heading" className="mt-1">
             {level.label}
           </h2>
-          <p className="text-sm text-ink-muted tabular-nums">Průměr pěti oblastí {formatAverage(level.average)}</p>
+          <p className="text-sm text-ink-muted tabular-nums">{text.average(formatAverage(level.average))}</p>
         </div>
       </div>
       <p className="text-ink-muted">{level.description}</p>
       {level.capApplied && (
         <p className="rounded-control bg-paper px-4 py-2.5 text-sm">
-          <span className="font-semibold">Platí strop.</span> Podle průměru by vyšla úroveň {level.levelBeforeCap}.{" "}
+          <span className="font-semibold">{text.capTitle}</span> {text.capBody(level.levelBeforeCap)}{" "}
           {level.capReason}
         </p>
       )}
       {aiLevel && (
         <p className="rounded-control bg-paper px-4 py-2.5 text-sm">
-          Návrh AI byl úroveň {aiLevel.level} „{aiLevel.label}“ (průměr {formatAverage(aiLevel.average)}).
+          {text.aiProposal(aiLevel.level, aiLevel.label, formatAverage(aiLevel.average))}
         </p>
       )}
       <p>{summary}</p>
@@ -83,16 +83,15 @@ export function LevelSummary({ role, level, summary, aiLevel }: LevelSummaryProp
   );
 }
 
-const confidenceLabels = { low: "nízká", medium: "střední", high: "vysoká" } as const;
-
 export function ReviewNotes({ evaluation }: { evaluation: StoredEvaluation }) {
   const flags = [...evaluation.codeReviewFlags, ...evaluation.output.humanReviewFlags];
+  const text = t().result;
   return (
     <section aria-labelledby="review-heading" className="card space-y-2">
       <h2 id="review-heading">
-        Co má zkontrolovat člověk
+        {text.reviewHeading}
       </h2>
-      <p>Jistota hodnocení: {confidenceLabels[evaluation.output.confidence]}.</p>
+      <p>{text.confidence(evaluation.output.confidence)}</p>
       {flags.length > 0 ? (
         <ul className="space-y-2">
           {flags.map((flag) => (
@@ -103,9 +102,9 @@ export function ReviewNotes({ evaluation }: { evaluation: StoredEvaluation }) {
           ))}
         </ul>
       ) : (
-        <p className="text-ink-muted">Hodnotitel nic zvláštního ke kontrole neuvedl.</p>
+        <p className="text-ink-muted">{text.nothingToReview}</p>
       )}
-      <p className="pt-2">Hodnocení navrhla AI. Konečné slovo má člověk.</p>
+      <p className="pt-2">{text.humanDecides}</p>
     </section>
   );
 }

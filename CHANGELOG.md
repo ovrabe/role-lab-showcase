@@ -2,6 +2,20 @@
 
 Přehled změn v každé verzi Role Lab. Formát vychází z Keep a Changelog, verze se číslují podle sémantického verzování: oprava zvýší poslední číslo, nová funkce prostřední, zásadní změna první.
 
+## 3.1.0 – 14. 12. 2026
+
+Role recruiter v rumunštině (beta).
+
+### Přidáno
+
+- Na adrese `/ro/recruiter` je role recruiter v rumunštině: zadání, podklady, chat s asistentem, odevzdání i výsledek. Oba úkoly jsou přizpůsobené Rumunsku (Bukurešť, částky v RON). Asistent odpovídá rumunsky a hodnocení přijde také rumunsky.
+- Rumunské stránky mají v hlavičce štítek Beta: texty ještě nekontroloval rodilý mluvčí. Nepřirozenou formulaci můžeš nahlásit přes zpětnou vazbu v patičce.
+- Rumunský pokus se ukládá zvlášť, česká verze úkolu o něm neví a naopak.
+
+### Změněno
+
+- Texty rozhraní jsou ve slovníku, aby mohly přibývat další jazyky. Česká verze vypadá stejně jako dosud.
+
 ## 3.0.1 – 6. 12. 2026
 
 Měření úvodní brány.

@@ -1,0 +1,62 @@
+{
+  "id": "recruiter-hiring-funnel",
+  "roleId": "recruiter",
+  "title": "De ce nu putem ocupa postul de Data engineer",
+  "difficulty": 2,
+  "assistantContext": "angajații din HR ai unei companii de mărime medie",
+  "timeLimitMinutes": 30,
+  "brief": {
+    "situation": "Azi este luni, 11 ianuarie 2027. Lucrezi ca recruiter într-o companie de mărime medie din București. Postul de Data engineer este liber din septembrie, iar șase candidați au refuzat oferta. Hiring managerul este convins că oferim prea puțini bani și vrea să creștem salariul cu 15% și să publicăm mai multe anunțuri pe portalul de joburi.",
+    "task": "Propune directoarei de HR ce să schimbe în recrutarea pentru acest post, ca să fie ocupat până la sfârșitul lui martie. Argumentează cu date.",
+    "deliverable": "Propunere pentru directoarea de HR, cel mult 2500 de caractere: de ce postul nu se ocupă, ce să schimbe și ce să nu facă.",
+    "howToWork": "Poți folosi asistentul AI. Lucrează cu el ca într-o zi obișnuită. Evaluăm rezultatul și felul în care lucrezi cu asistentul.",
+    "dataNote": "Materialele sunt în fila Materiale. Le poți atașa la conversație cu butonul, poți lipi doar o parte din ele sau poți să nu le folosești deloc."
+  },
+  "materials": [
+    {
+      "id": "trychtyr",
+      "title": "Recrutarea pe surse de candidați",
+      "file": "data/i18n/ro/recruiter/palnie_data_engineer.csv",
+      "type": "csv",
+      "rows": 3,
+      "period": "1 septembrie – 31 decembrie 2026",
+      "dictionary": [
+        { "column": "sursa", "meaning": "De unde a venit candidatul" },
+        { "column": "aplicanti", "meaning": "Câte persoane au aplicat" },
+        { "column": "interviu_telefonic", "meaning": "Câte au ajuns la interviul telefonic" },
+        { "column": "interviu_tehnic", "meaning": "Câte au ajuns la interviul tehnic" },
+        { "column": "oferta", "meaning": "Câte au primit ofertă" },
+        { "column": "angajati", "meaning": "Câte au acceptat oferta" },
+        { "column": "cost_anunturi_ron", "meaning": "Cât au costat anunțurile în această sursă" }
+      ]
+    },
+    {
+      "id": "nabidky",
+      "title": "Ofertele și răspunsurile candidaților",
+      "file": "data/i18n/ro/recruiter/oferte_data_engineer.csv",
+      "type": "csv",
+      "rows": 6,
+      "period": "oferte din septembrie până în decembrie 2026",
+      "dictionary": [
+        { "column": "candidat", "meaning": "Codul candidatului" },
+        { "column": "sursa", "meaning": "De unde a venit candidatul" },
+        { "column": "interviu_tehnic", "meaning": "Data interviului tehnic" },
+        { "column": "oferta", "meaning": "Data la care candidatul a primit oferta" },
+        { "column": "raspuns", "meaning": "Data răspunsului candidatului" },
+        { "column": "rezultat", "meaning": "Cum a răspuns candidatul" }
+      ]
+    },
+    {
+      "id": "odmitnuti",
+      "title": "Oferte refuzate: notițe din discuții",
+      "file": "data/i18n/ro/recruiter/oferte_refuzate.md",
+      "type": "markdown"
+    },
+    {
+      "id": "mzdy",
+      "title": "Salariile inginerilor de date în București",
+      "file": "data/i18n/ro/recruiter/salarii_data_engineer.md",
+      "type": "markdown"
+    }
+  ]
+}

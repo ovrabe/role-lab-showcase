@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { readItem, writeItem } from "../session/sessionStorage";
+import { t } from "../i18n";
 
 /**
  * A few bubbles that point at what to click first, shown once on the first visit of a screen.
@@ -110,6 +111,7 @@ export function FirstVisitGuide({ steps, storageKey, onClose }: { steps: GuideSt
   const isLast = index === visible.length - 1;
   const width = Math.min(bubbleWidth, window.innerWidth - 2 * gutter);
   const arrow = placement ? arrowStyle(placement, width) : null;
+  const text = t().guide;
 
   return (
     <>
@@ -152,14 +154,14 @@ export function FirstVisitGuide({ steps, storageKey, onClose }: { steps: GuideSt
         </p>
         <div className="flex items-center justify-between gap-2 pt-1">
           <button type="button" onClick={close} className="text-sm text-ink-muted underline-offset-4 hover:underline">
-            Přeskočit
+            {text.skip}
           </button>
           <button
             type="button"
             onClick={() => (isLast ? close() : setIndex(index + 1))}
             className="rounded-full bg-action text-action-contrast px-4 py-2 text-sm font-semibold"
           >
-            {isLast ? "Rozumím" : "Další"}
+            {isLast ? text.done : text.next}
           </button>
         </div>
       </div>

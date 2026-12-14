@@ -3,6 +3,7 @@ import type { StoredEvaluation } from "../evaluation/evaluationSchema";
 import type { EvaluatorKey } from "../evaluation/evaluatorKeys";
 import type { Citation } from "./citations";
 import { CitationQuote } from "./CitationQuote";
+import { t } from "../i18n";
 
 // What was hidden in the data, shown on the result screen after submission (split out of
 // ResultDetails.tsx to keep files short).
@@ -13,12 +14,6 @@ type TrapReviewProps = {
   onSelectCitation: (citation: Citation) => void;
 };
 
-const trapStatusLabels = {
-  caught: "Zachyceno",
-  partial: "Zaznělo, ale dál se s tím nepracovalo",
-  missed: "Nezachyceno",
-} as const;
-
 // Caught gets the data violet; partial and missed stay grey and neutral, never a warning colour.
 const trapStatusIcons = { caught: CircleCheck, partial: CircleDashed, missed: CircleAlert } as const;
 
@@ -26,14 +21,15 @@ const trapStatusIcons = { caught: CircleCheck, partial: CircleDashed, missed: Ci
 export function TrapReview({ evaluation, keyData, citations, onSelectCitation }: TrapReviewProps) {
   const { output } = evaluation;
   if (output.traps.length === 0) return null;
+  const text = t().result;
   return (
     <section aria-labelledby="traps-heading" className="space-y-5">
       <div>
         <h2 id="traps-heading">
-          Co bylo v datech
+          {text.trapsHeading}
         </h2>
         <p className="text-ink-muted">
-          Podklady obsahovaly místa, která svádí k chybnému závěru. Tady je vidět, co v nich bylo.
+          {text.trapsIntro}
         </p>
       </div>
       {output.traps.map((trap) => {
@@ -46,12 +42,12 @@ export function TrapReview({ evaluation, keyData, citations, onSelectCitation }:
               <div className="min-w-0">
                 <h3>{keyTrap?.title ?? trap.id}</h3>
                 <p className="mt-1 inline-flex rounded-full bg-paper px-3 py-0.5 text-sm font-semibold text-ink-muted">
-                  {trapStatusLabels[trap.status]}
+                  {text.trapStatus[trap.status]}
                 </p>
               </div>
             </div>
             {keyTrap && <p>{keyTrap.whatIsWrong}</p>}
-            {naiveEffect && <p className="text-ink-muted">Proč na tom záleží: {naiveEffect}</p>}
+            {naiveEffect && <p className="text-ink-muted">{text.whyItMatters(naiveEffect)}</p>}
             {trap.note && <p>{trap.note}</p>}
             <ul className="space-y-1">
               {citations

@@ -1,5 +1,6 @@
 import type { Citation } from "./citations";
 import { describeEvidencePlace } from "../evaluation/evaluationSchema";
+import { t } from "../i18n";
 
 // A quote in the result. Clicking it moves the transcript to the cited turn.
 export function CitationQuote({ citation, onSelect }: { citation: Citation; onSelect: (citation: Citation) => void }) {
@@ -9,7 +10,7 @@ export function CitationQuote({ citation, onSelect }: { citation: Citation; onSe
       type="button"
       onClick={() => onSelect(citation)}
       className="text-left group"
-      aria-label={`Citace z místa ${place}: ${citation.quote}. Ukázat v záznamu.`}
+      aria-label={t().result.citation(place, citation.quote)}
     >
       {citation.verified ? (
         <span className="marker">„{citation.quote}“</span>
@@ -18,7 +19,7 @@ export function CitationQuote({ citation, onSelect }: { citation: Citation; onSe
       )}{" "}
       <span className="text-xs text-ink-muted whitespace-nowrap group-hover:underline">
         {place}
-        {!citation.verified && ", neověřená citace"}
+        {!citation.verified && t().result.unverifiedCitation}
       </span>
     </button>
   );

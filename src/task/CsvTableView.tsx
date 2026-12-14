@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { parseCsv } from "../materials/parseCsv";
+import { t } from "../i18n";
 
 const numberPattern = /^-?\d+(\.\d+)?$/;
 
@@ -9,6 +10,7 @@ const maxPinnedShare = 0.6;
 
 export function CsvTableView({ text, caption }: { text: string; caption: string }) {
   const table = useMemo(() => parseCsv(text), [text]);
+  const messages = t().task.materials;
   const boxRef = useRef<HTMLDivElement>(null);
   const headerCellRefs = useRef<(HTMLTableCellElement | null)[]>([]);
   // Left offset of each pinned column; first column is always pinned.
@@ -42,7 +44,7 @@ export function CsvTableView({ text, caption }: { text: string; caption: string 
   }, [table]);
 
   if (table.header.length === 0) {
-    return <p className="text-ink-muted">Soubor je prázdný.</p>;
+    return <p className="text-ink-muted">{messages.emptyFile}</p>;
   }
 
   const isPinned = (columnIndex: number) => columnIndex < pinnedOffsets.length;
@@ -58,7 +60,7 @@ export function CsvTableView({ text, caption }: { text: string; caption: string 
     <div
       ref={boxRef}
       role="region"
-      aria-label={`Tabulka: ${caption}`}
+      aria-label={messages.table(caption)}
       className="rl-scroll-box max-h-[70vh] overflow-auto border border-line rounded-control bg-surface"
       tabIndex={0}
     >
@@ -99,7 +101,7 @@ export function CsvTableView({ text, caption }: { text: string; caption: string 
           ))}
         </tbody>
       </table>
-      <p className="sr-only">{table.rows.length} řádků</p>
+      <p className="sr-only">{messages.rows(table.rows.length)}</p>
     </div>
   );
 }

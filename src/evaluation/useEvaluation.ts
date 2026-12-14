@@ -7,20 +7,13 @@ import { attemptFromEvaluation } from "../progress/progress";
 import { loadProgress, recordAttempt } from "../progress/progressStorage";
 import { isCustomTask } from "../customTask/customTaskRole";
 import { track } from "../ai/track";
+import { t } from "../i18n";
 
 export type EvaluationRun =
   | { status: "idle" }
   | { status: "running" }
   | { status: "failed"; message: string; canRetry: boolean }
   | { status: "cancelled" };
-
-const invalidReplyMessage = "Hodnotitel vrátil neúplnou odpověď. Pokus se nepočítá, zkus hodnocení spustit znovu.";
-// The server finished the evaluation, but this page cannot read the result (an older version).
-const unreadableResultMessage = "Hodnocení proběhlo, ale tahle verze stránky neumí výsledek přečíst. Načti stránku znovu a spusť hodnocení ještě jednou. Tenhle pokus se do denního limitu už započítal.";
-// The web server gives an attempt back after such a reply once a day (server/rateLimit.ts).
-const invalidCountedMessage = "Hodnotitel vrátil neúplnou odpověď. Tentokrát se pokus započítal do denního limitu, protože nepovedený pokus se vrací jen jednou denně. Jestli ti ještě nějaký zbývá, zkus hodnocení spustit znovu.";
-const blockedMessage =
-  "Volání Clauda není pro tuhle stránku povolené, takže hodnocení nemůže proběhnout. Odevzdaný text zůstává uložený.";
 
 /**
  * Runs the evaluator once per explicit action (submit or "Zkusit znovu"),
@@ -49,6 +42,7 @@ export function useEvaluation(role: RoleConfig, controls: TaskSessionControls, b
     setRun({ status: "running" });
     const outcome = await backend.evaluate(role, session, controller.signal);
     abortRef.current = null;
+    const text = t().evaluation;
 
     if (outcome.kind === "ok") {
       controls.saveEvaluation(outcome.evaluation);
@@ -65,19 +59,21 @@ export function useEvaluation(role: RoleConfig, controls: TaskSessionControls, b
       track("task_evaluated", role.id);
       setRun({ status: "idle" });
     } else if (outcome.kind === "missing_key") {
-      setRun({ status: "failed", message: "Pro tuhle roli chybí klíč hodnotitele. Dej vědět autorovi.", canRetry: false });
+      setRun({ status: "failed", message: text.missingKey, canRetry: false });
     } else if (outcome.kind === "invalid") {
+      // unreadableResult: the server finished the evaluation, but this page (an older version) cannot read it.
+      // invalidCounted: the web server gives an attempt back after such a reply only once a day (server/rateLimit.ts).
       const message = outcome.problems.includes("unexpected_shape")
-        ? unreadableResultMessage
+        ? text.unreadableResult
         : outcome.attemptReturned === false
-          ? invalidCountedMessage
-          : invalidReplyMessage;
+          ? text.invalidCounted
+          : text.invalidReply;
       // Retrying on this old page would fail the same way and use up another attempt.
       setRun({ status: "failed", message, canRetry: !outcome.problems.includes("unexpected_shape") });
     } else if (outcome.handling.kind === "silent") {
       setRun({ status: "cancelled" });
     } else if (outcome.handling.kind === "blocked") {
-      setRun({ status: "failed", message: blockedMessage, canRetry: false });
+      setRun({ status: "failed", message: text.blocked, canRetry: false });
     } else {
       setRun({ status: "failed", message: outcome.handling.message, canRetry: outcome.handling.offerRetry });
     }

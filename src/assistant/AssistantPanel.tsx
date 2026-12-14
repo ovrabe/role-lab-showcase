@@ -11,17 +11,7 @@ import { handleSampleError, partialTextOf } from "./sampleErrors";
 import { ChatMessages } from "./ChatMessages";
 import { ChatComposer } from "./ChatComposer";
 import { maxMessageChars, maxUserMessages } from "./limits";
-
-
-const previewReply =
-  "V náhledu bez AI asistent neodpovídá. Otevři publikovanou stránku v claude.ai, tam odpovídá Claude.";
-const stoppedNote = "\n\n_(Odpověď byla zastavena.)_";
-const interruptedNote = "\n\n_(Odpověď se přerušila.)_";
-const truncatedNote = "\n\n_(Odpověď byla zkrácena, protože byla příliš dlouhá.)_";
-const tooLargeMessage =
-  "Zpráva i s přiloženými podklady je na asistenta příliš dlouhá. Zkrať ji nebo přilož méně podkladů.";
-const tooLongTextMessage =
-  "Zpráva je moc dlouhá, víc než 20\u00a0000 znaků. Podklady přilož raději tlačítkem, nebo vlož jen jejich část. Text ti zůstal v poli.";
+import { t } from "../i18n";
 
 type Notice = { message: string; offerRetry: boolean };
 
@@ -45,6 +35,7 @@ export function AssistantPanel(props: AssistantPanelProps) {
   const [isBlocked, setIsBlocked] = useState(false);
   const [droppedTurns, setDroppedTurns] = useState(0);
   const abortRef = useRef<AbortController | null>(null);
+  const text = t().assistant;
 
   // Leaving the task screen stops a running answer instead of letting it finish unseen.
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -70,14 +61,14 @@ export function AssistantPanel(props: AssistantPanelProps) {
     try {
       const result = await backend.chat(role, conversation, {
         signal: controller.signal,
-        onText: (text) => setStreamingText(text),
+        onText: (answerSoFar) => setStreamingText(answerSoFar),
       });
-      controls.addAssistantMessage(result.truncated ? result.text + truncatedNote : result.text);
+      controls.addAssistantMessage(result.truncated ? result.text + text.truncatedNote : result.text);
     } catch (error) {
       const handling = handleSampleError(error);
       const partial = partialTextOf(error);
       if (handling.keepPartial && partial.trim() !== "") {
-        controls.addAssistantMessage(partial + (handling.kind === "silent" ? stoppedNote : interruptedNote));
+        controls.addAssistantMessage(partial + (handling.kind === "silent" ? text.stoppedNote : text.interruptedNote));
       }
       if (handling.kind === "blocked") setIsBlocked(true);
       if (handling.kind !== "silent") setNotice({ message: handling.message, offerRetry: handling.offerRetry });
@@ -89,22 +80,22 @@ export function AssistantPanel(props: AssistantPanelProps) {
 
   // Checks the size before anything is recorded, so a message that cannot be sent leaves no trace.
   // Returns false when nothing was sent, so the draft and attachments stay for editing.
-  function sendMessage(text: string, materialIds: string[]): boolean {
+  function sendMessage(message: string, materialIds: string[]): boolean {
     if (isPending || remainingMessages === 0) return false;
-    if (text === "" && materialIds.length === 0) return false;
-    if (text.length > maxMessageChars) {
-      setNotice({ message: tooLongTextMessage, offerRetry: false });
+    if (message === "" && materialIds.length === 0) return false;
+    if (message.length > maxMessageChars) {
+      setNotice({ message: text.tooLongText, offerRetry: false });
       return false;
     }
-    const updated = withUserMessage(controls.session, role, text, materialIds);
+    const updated = withUserMessage(controls.session, role, message, materialIds);
     const fitted = fitTurnsToBudget(buildAssistantTurns(role, updated.transcript, getMaterialText));
     if (!fitted) {
-      setNotice({ message: tooLargeMessage, offerRetry: false });
+      setNotice({ message: text.tooLarge, offerRetry: false });
       return false;
     }
-    controls.addUserMessage(text, materialIds);
+    controls.addUserMessage(message, materialIds);
     if (aiStatus !== "available") {
-      controls.addAssistantMessage(previewReply);
+      controls.addAssistantMessage(text.previewReply);
       return true;
     }
     setDroppedTurns(fitted.droppedTurns);
@@ -141,7 +132,7 @@ export function AssistantPanel(props: AssistantPanelProps) {
       <span className="flex-1 min-w-48">{notice.message}</span>
       {notice.offerRetry && !isBlocked && (
         <button type="button" onClick={retry} className="rounded-full border border-current px-4 py-1">
-          Zkusit znovu
+          {t().common.retry}
         </button>
       )}
     </div>
@@ -156,16 +147,16 @@ export function AssistantPanel(props: AssistantPanelProps) {
       <div className="rl-composer-bar">
       {droppedTurns > 0 && (
         <p className="text-sm text-ink-muted mt-2">
-          Konverzace je dlouhá, nejstarší část se asistentovi už neposílá.
+          {text.droppedTurns}
         </p>
       )}
       {noticeBox}
 
       {isBlocked ? null : remainingMessages === 0 && !isPending ? (
         <div className="mt-3 border-t border-line pt-3">
-          <p className="mb-2">Všech {maxUserMessages} zpráv pro asistenta je vyčerpaných. Teď už jen dokonči a odevzdej svůj výsledek.</p>
+          <p className="mb-2">{text.allUsed(maxUserMessages)}</p>
           <button type="button" onClick={props.onGoToSubmission} className="rounded-full bg-action text-action-contrast px-5 py-2 font-medium">
-            Přejít k odevzdání
+            {text.toSubmission}
           </button>
         </div>
       ) : (

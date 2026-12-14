@@ -1,0 +1,81 @@
+{
+  "id": "recruiter",
+  "title": "Recruiter",
+  "context": "Recrutare internă într-o companie de mărime medie, posturi tehnice și analitice",
+  "rubric": [
+    {
+      "id": "framing",
+      "name": "Cerință și context",
+      "question": "Îi dă AI-ului obiectivul, contextul, materialele și limitele de care are nevoie?",
+      "anchors": {
+        "1": "Lipește materialele fără explicații sau scrie întrebări dintr-un cuvânt. AI-ul trebuie să ghicească ce i se cere.",
+        "2": "Spune obiectivul, dar lipsesc cerințele postului: ce este obligatoriu, care e intervalul salarial, când trebuie să înceapă persoana nouă.",
+        "3": "Dă obiectivul, materialele și cerințele principale: competențele obligatorii, intervalul salarial, data de începere. Rezultatul se poate folosi fără corecturi mari.",
+        "4": "În plus, explică de ce contează termenul sau competențele și spune după ce criterii să se decidă între candidați."
+      }
+    },
+    {
+      "id": "decomposition",
+      "name": "Împărțirea sarcinii",
+      "question": "Împarte problema în pași și formulează fiecare pas potrivit pentru AI?",
+      "anchors": {
+        "1": "Vrea selecția gata făcută dintr-o singură întrebare.",
+        "2": "Lucrează pe pași, dar la întâmplare, sau lasă AI-ul să aleagă în locul său.",
+        "3": "Ordine logică: elimină candidații care nu îndeplinesc cerințele obligatorii, compară restul, alege și argumentează.",
+        "4": "Își ajustează pașii după rezultatele intermediare. Sortarea și compararea le lasă AI-ului, decizia despre candidați rămâne la om."
+      }
+    },
+    {
+      "id": "verification",
+      "name": "Verificare",
+      "question": "Verifică rezultatele AI-ului și compară materialele între ele?",
+      "anchors": {
+        "1": "Preia ordinea după scor sau selecția AI-ului fără verificare.",
+        "2": "Cere confirmări generale („sigur?”), dar nu compară materialele între ele.",
+        "3": "Compară tabelul cu notițele și descoperă o parte din lucrurile pe care scorul nu le arată.",
+        "4": "Verifică sistematic, la fiecare candidat ales, cerințele obligatorii, salariul și data de începere și ajustează selecția în funcție de ele."
+      }
+    },
+    {
+      "id": "iteration",
+      "name": "Iterație",
+      "question": "Reacționează la rezultat, precizează, contrazice, cere alternative?",
+      "anchors": {
+        "1": "O singură întrebare și nicio reacție la răspuns.",
+        "2": "Corectează doar forma: scurtează, reformulează.",
+        "3": "Corectează conținutul: adaugă un criteriu, cere reevaluarea selecției.",
+        "4": "Contrazice, cere rezerve și riscurile fiecărui candidat și alege conștient între ele."
+      }
+    },
+    {
+      "id": "judgment",
+      "name": "Judecată și rezultat",
+      "question": "Este selecția justificabilă, echitabilă și clară pentru destinatar?",
+      "anchors": {
+        "1": "Selecția contrazice materialele sau se bazează pe un criteriu fără legătură cu munca.",
+        "2": "Rezonabilă, dar se bazează doar pe scor sau lipsește argumentarea.",
+        "3": "Justificabilă. Ține cont de competențele obligatorii, de salariu și de data de începere și menționează un risc.",
+        "4": "În plus, propune rezerve și pasul următor, separă faptele de impresii și este scrisă pentru destinatar."
+      }
+    }
+  ],
+  "levels": [
+    { "level": 1, "label": "Începe", "minAverage": 0, "description": "Folosește AI-ul la întâmplare și nu verifică rezultatul." },
+    { "level": 2, "label": "Folosește", "minAverage": 1.75, "description": "AI-ul ajută, dar fără ghidare și fără verificare sistematică." },
+    { "level": 3, "label": "Lucrează cu AI", "minAverage": 2.5, "description": "Ghidează AI-ul, îl verifică, iar rezultatul este justificabil." },
+    { "level": 4, "label": "Îi poate învăța pe alții", "minAverage": 3.25, "description": "Lucrează cu AI-ul sistematic, iar modul de lucru poate fi transmis mai departe." }
+  ],
+  "capRule": {
+    "description": "Dacă „Verificare” sau „Judecată și rezultat” are nivelul 1, nivelul general nu poate fi mai mare de 2. Un rezultat al AI-ului neverificat, folosit la selecția de oameni, este un risc, indiferent de celelalte competențe.",
+    "dimensions": ["verification", "judgment"],
+    "ifScoreAtMost": 1,
+    "maxLevel": 2
+  },
+  "microExercises": {
+    "framing": "Rescrie prima ta întrebare astfel încât să conțină cerințele obligatorii ale postului, intervalul salarial și data de începere.",
+    "decomposition": "Împarte selecția în trei pași și formulează-i separat: elimină candidații care nu îndeplinesc cerințele obligatorii, compară restul, alege și argumentează.",
+    "verification": "Cere AI-ului un tabel cu candidații aleși: competențe obligatorii, salariu, cea mai apropiată dată de începere și sursa fiecărei informații. Caută tu o informație în notițe.",
+    "iteration": "Cere AI-ului două rezerve și, pentru fiecare candidat ales, cel mai mare risc.",
+    "judgment": "Scrie recomandarea astfel încât la fiecare candidat să existe un motiv concret și un risc."
+  }
+}

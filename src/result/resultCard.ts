@@ -1,5 +1,6 @@
 import type { RoleConfig } from "../roles/roleSchema";
 import type { StoredEvaluation } from "../evaluation/evaluationSchema";
+import { t } from "../i18n";
 
 /**
  * A personal card to download after an evaluation: role, task, level, two strengths and two
@@ -94,7 +95,8 @@ export async function drawResultCard(content: CardContent, fontFamily: string): 
 
   context.fillStyle = "rgba(255,255,255,0.8)";
   context.font = font(600, 30);
-  context.fillText("Role Lab · práce s AI na úkolu z praxe", margin, 120);
+  const text = t();
+  context.fillText(text.result.card.tagline, margin, 120);
   context.fillStyle = "#ffffff";
   context.font = font(600, 36);
   context.fillText(content.roleTitle, margin, 200);
@@ -111,7 +113,7 @@ export async function drawResultCard(content: CardContent, fontFamily: string): 
   const numberWidth = context.measureText(String(content.level)).width;
   context.font = font(600, 44);
   context.fillStyle = muted;
-  context.fillText(`ze ${content.levelCount}`, margin + numberWidth + 20, y);
+  context.fillText(text.result.ofTotal(content.levelCount), margin + numberWidth + 20, y);
   context.fillStyle = accent;
   context.font = font(700, 48);
   context.fillText(content.levelLabel, margin + numberWidth + 20, y - 62);
@@ -135,12 +137,12 @@ export async function drawResultCard(content: CardContent, fontFamily: string): 
       y += (lines.length - 1) * 46;
     }
   }
-  section("Co ti jde", content.strengths);
-  section("Příště zkus", content.nextSteps);
+  section(text.result.card.strengths, content.strengths);
+  section(text.result.card.nextSteps, content.nextSteps);
 
   context.fillStyle = muted;
   context.font = font(500, 28);
-  const date = content.date.toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
+  const date = content.date.toLocaleDateString(text.locale, { day: "numeric", month: "long", year: "numeric" });
   context.fillText(`${date} · role-lab-gamma.vercel.app`, margin, height - 60);
 
   return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Card could not be drawn"))), "image/png"));

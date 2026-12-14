@@ -1,5 +1,6 @@
 import { findEvaluatorKey, type EvaluatorKey } from "./evaluatorKeySchema";
 import { isWebBuild } from "../buildFlags";
+import { baseTaskId, taskLocaleOf } from "../i18n/locale";
 
 export type { EvaluatorKey } from "./evaluatorKeySchema";
 
@@ -8,7 +9,16 @@ export type { EvaluatorKey } from "./evaluatorKeySchema";
 const keyFiles: Record<string, unknown> = isWebBuild
   ? {}
   : import.meta.glob("../../evaluator-data/*.key.json", { eager: true, import: "default" });
+const translatedKeyFiles: Record<string, unknown> = isWebBuild
+  ? {}
+  : import.meta.glob("../../evaluator-data/i18n/*/*.key.json", { eager: true, import: "default" });
 
+/** The key of a task; a translated task ("ro-…") has its own key, under the original task's id. */
 export function getEvaluatorKey(roleId: string): EvaluatorKey | null {
-  return findEvaluatorKey(keyFiles, roleId);
+  const locale = taskLocaleOf(roleId);
+  if (locale === "cs") return findEvaluatorKey(keyFiles, roleId);
+  const ofLocale = Object.fromEntries(
+    Object.entries(translatedKeyFiles).filter(([path]) => path.includes(`/evaluator-data/i18n/${locale}/`)),
+  );
+  return findEvaluatorKey(ofLocale, baseTaskId(roleId));
 }

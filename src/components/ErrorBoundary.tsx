@@ -1,5 +1,6 @@
 import { track } from "../ai/track";
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { t } from "../i18n";
 
 type ErrorBoundaryState = { hasError: boolean };
 
@@ -19,20 +20,18 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
 
   render() {
     if (!this.state.hasError) return this.props.children;
+    const text = t().errorBoundary;
     return (
       <div role="alert" className="max-w-2xl mx-auto px-4 py-12 space-y-4">
-        <h1>Něco se pokazilo</h1>
-        <p>
-          Stránku se nepodařilo zobrazit. Rozpracovaný úkol zůstává uložený v tvém prohlížeči, obnovení stránky ho
-          nesmaže.
-        </p>
-        <p className="text-ink-muted">Když chyba trvá i po obnovení, dej vědět autorovi stránky.</p>
+        <h1>{text.title}</h1>
+        <p>{text.body}</p>
+        <p className="text-ink-muted">{text.persists}</p>
         <button
           type="button"
           onClick={() => window.location.reload()}
           className="rounded-full bg-action text-action-contrast px-4 py-2 font-medium"
         >
-          Obnovit stránku
+          {text.reload}
         </button>
       </div>
     );

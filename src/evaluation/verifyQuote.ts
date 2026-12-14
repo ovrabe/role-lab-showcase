@@ -5,9 +5,17 @@
 
 import { withoutInvisible } from "../text/invisibleCharacters.js";
 
+// Romanian marks (docs/PROMPTS.md, section 9): ș and ț exist with a comma and with a cedilla, and people
+// often leave out ă, â, î, ș, ț altogether. These marks (circumflex, breve, comma below, cedilla) do not occur
+// in Czech, whose háčky and čárky stay, so Czech quotes are compared exactly as before.
+const romanianMarks = /[\u0302\u0306\u0326\u0327]/g;
+
 // Letters, digits and % are content; invisible characters vanish; everything else becomes a single space.
 export function normalizeForQuotes(text: string): string {
   return withoutInvisible(text)
+    .normalize("NFD")
+    .replace(romanianMarks, "")
+    .normalize("NFC")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}%]+/gu, " ")
     .trim();
