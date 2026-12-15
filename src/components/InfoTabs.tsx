@@ -17,7 +17,7 @@ export function InfoTabs({ current, onSelect }: { current: InfoPage; onSelect: (
           type="button"
           onClick={() => onSelect(id)}
           aria-current={id === current ? "page" : undefined}
-          className="rounded-full px-4 sm:px-5 py-1.5 text-ink-muted whitespace-nowrap hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:font-semibold aria-[current=page]:shadow-[var(--shadow-card)]"
+          className="rounded-full px-2.5 min-[375px]:px-4 sm:px-5 py-1.5 text-ink-muted whitespace-nowrap hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:font-semibold aria-[current=page]:shadow-[var(--shadow-card)]"
         >
           {text[id]}
         </button>

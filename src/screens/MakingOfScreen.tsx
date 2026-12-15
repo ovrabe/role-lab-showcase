@@ -14,10 +14,11 @@ import { t } from "../i18n";
 // were made. Neutral on purpose: no personal bio, no comparison without a source, no money.
 // How the evaluation works is the other tab, "Jak hodnotíme" (MethodologyScreen).
 
-// The real function from src/evaluation/verifyQuote.ts, comments left out. Keep in sync.
-const quoteCheckCode = `export function quoteAppearsIn(quote: string, source: string): boolean {
-  const normalizedSource = \` \${normalizeForQuotes(source)} \`;
-  const parts = quoteParts(quote);
+// The real function from src/evaluation/verifyQuote.ts, comments left out; makingOfContent.test.ts
+// compares the two.
+export const quoteCheckCode = `function appearsIn(quote: string, source: string, joinThousands: boolean): boolean {
+  const normalizedSource = \` \${normalizeForQuotes(source, joinThousands)} \`;
+  const parts = quoteParts(quote, joinThousands);
   if (parts.length === 0) return false;
 
   let searchFrom = 0;

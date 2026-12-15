@@ -2,6 +2,16 @@
 
 Přehled změn v každé verzi Role Lab. Formát vychází z Keep a Changelog, verze se číslují podle sémantického verzování: oprava zvýší poslední číslo, nová funkce prostřední, zásadní změna první.
 
+## 3.2.1 – 15. 12. 2026
+
+Aktuální stránka O projektu.
+
+### Opraveno
+
+- Graf vývoje na stránce O projektu ukazuje i verzi 3.0 a počet změn patří k verzi, u které je napsaný.
+- Stránka O projektu uvádí aktuální počet kontrol, schéma serveru včetně vlastní výzvy a jazyky, ve kterých je Role Lab dostupný.
+- Na telefonech se popisky grafu nepřekrývají a záložky O projektu a Jak hodnotíme se vejdou na šířku obrazovky.
+
 ## 3.2.0 – 15. 12. 2026
 
 Role Lab v angličtině.

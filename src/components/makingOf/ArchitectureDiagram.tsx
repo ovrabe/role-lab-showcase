@@ -7,7 +7,7 @@ import { t } from "../../i18n";
 // than SVG so the boxes reflow on a phone (stacked, flow labels between them) and take the
 // theme colours. Each box reads twice: a sentence for anyone, a technical line in mono.
 
-const endpoints = ["/chat", "/evaluate", "/challenge", "/why", "/example", "/feedback", "/stats"];
+const endpoints = ["/chat", "/evaluate", "/challenge", "/why", "/custom-task", "/example", "/feedback", "/stats"];
 
 // In the order of diagram.operations in the dictionary.
 const operationIcons = [Clock, Database, Zap, TriangleAlert, ShieldCheck];

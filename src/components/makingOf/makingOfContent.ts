@@ -11,10 +11,10 @@ export const sourceCodeUrl = "https://github.com/ovrabe/role-lab-showcase";
 export const figures = [
   { value: "9 / 22 / 15", label: "scope" },
   { value: "< 1 min", label: "speed" },
-  { value: "40", label: "releases" },
+  { value: "41", label: "releases" },
   { value: "3", label: "models" },
-  { value: "11", label: "checks" },
-  { value: "1305", label: "tests" },
+  { value: "13", label: "checks" },
+  { value: "1309", label: "tests" },
 ] as const;
 
 /**
@@ -37,7 +37,7 @@ export const workingDays: { month: number; day: number; commits: number; hours: 
   { month: 11, day: 17, commits: 31, hours: 2.14 },
   { month: 11, day: 20, commits: 30, hours: 5.26 },
   { month: 11, day: 21, commits: 18, hours: 3.78 },
-  { month: 11, day: 23, commits: 21, hours: 4.0 },
+  { month: 11, day: 23, commits: 23, hours: 4.33 },
   { month: 11, day: 24, commits: 16, hours: 1.53 },
   { month: 11, day: 25, commits: 27, hours: 4.63 },
   { month: 11, day: 26, commits: 4, hours: 0.36 },
@@ -45,7 +45,7 @@ export const workingDays: { month: number; day: number; commits: number; hours: 
   { month: 12, day: 3, commits: 2, hours: 0.26 },
   { month: 12, day: 6, commits: 8, hours: 0.83 },
   { month: 12, day: 14, commits: 29, hours: 4.04 },
-  { month: 12, day: 15, commits: 12, hours: 1.4 },
+  { month: 12, day: 15, commits: 15, hours: 2.02 },
 ];
 
 /** The prototype phase, highlighted in the chart: up to the full prototype (3. 10.). */
@@ -57,6 +57,7 @@ export const chartMilestones = [
   { month: 11, day: 9 },
   { month: 11, day: 14 },
   { month: 11, day: 21 },
+  { month: 12, day: 3 },
 ];
 
 // Date and verdict of each decision; the words are in the dictionary, in the same order.
@@ -67,6 +68,7 @@ export const decisions = [
   { date: "20. 11.", tone: "stopped" },
   { date: "21. 11.", tone: "accepted" },
   { date: "21. 11.", tone: "stopped" },
+  { date: "14. 12.", tone: "accepted" },
 ] as const;
 
 export const pipeline = ["spec", "code", "tests", "build", "release", "production"] as const;

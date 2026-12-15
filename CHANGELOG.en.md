@@ -2,6 +2,16 @@
 
 An overview of the changes in every version of Role Lab. The format is based on Keep a Changelog and versions follow semantic versioning: a fix raises the last number, a new feature the middle one, a major change the first.
 
+## 3.2.1 – 15 Dec 2026
+
+An up-to-date About the project page.
+
+### Fixed
+
+- The development chart on the About the project page also shows version 3.0, and each change count now sits with the version it belongs to.
+- The About the project page gives the current number of checks, a server diagram that includes the custom challenge, and the languages Role Lab is available in.
+- On phones the chart labels no longer overlap, and the About the project and How we assess tabs fit the width of the screen.
+
 ## 3.2.0 – 15 Dec 2026
 
 Role Lab in English.

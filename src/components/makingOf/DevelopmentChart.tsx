@@ -14,8 +14,8 @@ const sidePadding = 12;
 // A phone gets a taller plot and its own label rows, otherwise the labels of the early
 // milestones would overlap. Rows are text baselines, last milestone first.
 const layouts = {
-  wide: { plotBottom: 180, rows: [[14, 30], [64, 80], [100, 116], [64, 80]] },
-  narrow: { plotBottom: 220, rows: [[14, 30], [60, 76], [96, 112], [132, 148]] },
+  wide: { plotBottom: 180, rows: [[14, 30], [14, 30], [64, 80], [100, 116], [64, 80]] },
+  narrow: { plotBottom: 220, rows: [[14, 30], [46, 62], [60, 76], [96, 112], [132, 148]] },
 };
 
 const formatHours = (hours: number) =>
@@ -35,7 +35,8 @@ export function DevelopmentChart() {
     return () => observer.disconnect();
   }, []);
 
-  const isNarrow = width < 480;
+  // Below this the early labels of the wide layout would run into each other.
+  const isNarrow = width < 650;
   const { plotBottom, rows } = isNarrow ? layouts.narrow : layouts.wide;
   const axisY = plotBottom + 24;
   const bracketY = axisY + 12;
@@ -49,7 +50,7 @@ export function DevelopmentChart() {
     cumulative.push(running);
   }
   const totalHours = cumulative[lastIndex];
-  const totalCommits = workingDays.reduce((sum, entry) => sum + entry.commits, 0);
+  const commitsUntil = (index: number) => workingDays.slice(0, index + 1).reduce((sum, entry) => sum + entry.commits, 0);
   const prototypeIndex = indexOf(prototypeEnd.month, prototypeEnd.day);
 
   // One step per working day: days without commits are left out (the author's choice),
@@ -72,11 +73,10 @@ export function DevelopmentChart() {
     const isFirst = milestone === chartMilestones[0];
     const isLast = order === 0;
     const hours = formatHours(cumulative[index]);
-    const detail = isLast ? text.changes(hours, totalCommits) : isFirst && !isNarrow ? text.working(hours) : hours;
+    const detail = isLast ? text.changes(hours, commitsUntil(index)) : isFirst && !isNarrow ? text.working(hours) : hours;
     return { label: text.milestones[chartMilestones.indexOf(milestone)], detail, px: x(index), py: y(cumulative[index]), rows: rows[order], isFirst };
   });
 
-  const prototypeCenter = (x(0) + x(prototypeIndex)) / 2;
   const restCenter = (x(prototypeIndex) + x(lastIndex)) / 2;
 
   return (
@@ -130,22 +130,21 @@ export function DevelopmentChart() {
           })}
 
           <text x={x(0)} y={axisY} className="fill-ink-muted text-xs">{dateLabel(0)}</text>
-          <text x={x(firstNovemberDay)} y={axisY} textAnchor="middle" className="fill-ink-muted text-xs">{dateLabel(firstNovemberDay)}</text>
+          {/* Left out on the narrowest phones, where it would run into the first date. */}
+          {x(firstNovemberDay) - x(0) > 60 && (
+            <text x={x(firstNovemberDay)} y={axisY} textAnchor="middle" className="fill-ink-muted text-xs">{dateLabel(firstNovemberDay)}</text>
+          )}
           <text x={x(lastIndex)} y={axisY} textAnchor="end" className="fill-ink-muted text-xs">{dateLabel(lastIndex)}</text>
 
           {/* Phases under the axis, strong like the prototype area, light like the rest. */}
           <rect x={x(0)} y={bracketY - 3} width={x(prototypeIndex) - x(0) - 2} height={6} rx={3} className="fill-progress" />
           <rect x={x(prototypeIndex) + 2} y={bracketY - 3} width={x(lastIndex) - x(prototypeIndex) - 2} height={6} rx={3} className="fill-progress opacity-25" />
-          {/* On a phone the prototype phase is too narrow to centre its label without clipping it. */}
-          <text
-            x={isNarrow ? x(0) : prototypeCenter}
-            y={bracketY + 20}
-            textAnchor={isNarrow ? "start" : "middle"}
-            className="fill-ink text-xs font-medium"
-          >
+          {/* Starts at the edge: the prototype phase gets narrower with every working day and
+              its centred label would stick out of the chart. */}
+          <text x={x(0)} y={bracketY + 20} className="fill-ink text-xs font-medium">
             {text.fullPrototype(formatHours(cumulative[prototypeIndex]))}
           </text>
-          <text x={restCenter} y={bracketY + 20} textAnchor="middle" className="fill-ink-muted text-xs">
+          <text x={isNarrow ? x(lastIndex) : restCenter} y={bracketY + 20} textAnchor={isNarrow ? "end" : "middle"} className="fill-ink-muted text-xs">
             {isNarrow ? text.laterNarrow : text.laterWide}
           </text>
         </svg>
