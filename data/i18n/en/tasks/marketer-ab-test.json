@@ -1,0 +1,49 @@
+{
+  "id": "marketer-ab-test",
+  "roleId": "marketer",
+  "title": "The winning landing page variant",
+  "difficulty": 1,
+  "assistantContext": "staff of an online clothing shop",
+  "timeLimitMinutes": 15,
+  "brief": {
+    "situation": "Today is Monday 16 November 2026. You work in marketing for an online clothing shop. For two weeks a test of variants of the winter collection page has been running, measuring how many visitors sign up for the newsletter.",
+    "task": "Decide which variant to roll out to all visitors. The head of marketing wants to switch the page this week so that it is ready before Black Friday.",
+    "deliverable": "A short e-mail to the head of marketing: which variant to roll out and why, at most 800 characters.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "poznamky",
+      "title": "Test notes from the web team",
+      "file": "data/i18n/en/marketer/test_notes.md",
+      "type": "markdown"
+    },
+    {
+      "id": "ab-test",
+      "title": "Test results by day",
+      "file": "data/i18n/en/marketer/ab_test_by_day.csv",
+      "type": "csv",
+      "rows": 29,
+      "period": "2 to 15 November 2026",
+      "dictionary": [
+        {
+          "column": "date",
+          "meaning": "Day of the test"
+        },
+        {
+          "column": "variant",
+          "meaning": "Page variant: A, B or C (described in the notes)"
+        },
+        {
+          "column": "visits",
+          "meaning": "Number of visits to the variant per day"
+        },
+        {
+          "column": "signups",
+          "meaning": "How many visitors signed up for the newsletter that day"
+        }
+      ]
+    }
+  ]
+}

@@ -11,10 +11,10 @@ export const sourceCodeUrl = "https://github.com/ovrabe/role-lab-showcase";
 export const figures = [
   { value: "9 / 22 / 15", label: "scope" },
   { value: "< 1 min", label: "speed" },
-  { value: "41", label: "releases" },
+  { value: "42", label: "releases" },
   { value: "3", label: "models" },
   { value: "13", label: "checks" },
-  { value: "1309", label: "tests" },
+  { value: "1476", label: "tests" },
 ] as const;
 
 /**
@@ -45,7 +45,7 @@ export const workingDays: { month: number; day: number; commits: number; hours: 
   { month: 12, day: 3, commits: 2, hours: 0.26 },
   { month: 12, day: 6, commits: 8, hours: 0.83 },
   { month: 12, day: 14, commits: 29, hours: 4.04 },
-  { month: 12, day: 15, commits: 15, hours: 2.02 },
+  { month: 12, day: 15, commits: 26, hours: 4.53 },
 ];
 
 /** The prototype phase, highlighted in the chart: up to the full prototype (3. 10.). */
@@ -68,7 +68,7 @@ export const decisions = [
   { date: "20. 11.", tone: "stopped" },
   { date: "21. 11.", tone: "accepted" },
   { date: "21. 11.", tone: "stopped" },
-  { date: "14. 12.", tone: "accepted" },
+  { date: "15. 12.", tone: "accepted" },
 ] as const;
 
 export const pipeline = ["spec", "code", "tests", "build", "release", "production"] as const;

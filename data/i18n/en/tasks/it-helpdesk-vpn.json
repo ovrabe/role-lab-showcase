@@ -1,0 +1,117 @@
+{
+  "id": "it-helpdesk-vpn",
+  "roleId": "it-helpdesk",
+  "title": "Why the VPN keeps dropping",
+  "difficulty": 2,
+  "assistantContext": "staff in the IT department of a manufacturing company",
+  "timeLimitMinutes": 30,
+  "brief": {
+    "situation": "It is the morning of Friday 4 December 2026. You work on the IT helpdesk of a manufacturing company with 400 employees. Since the start of the week people have been complaining that their VPN keeps dropping. A first-line colleague thinks the cause is the renewal of the VPN portal certificate on Tuesday morning.",
+    "task": "Find out what is causing the outages and who is hit hardest, and propose what to do. The head of IT wants to decide on the next steps by noon today.",
+    "deliverable": "A report for the head of IT, at most 2,500 characters: the likely cause and how you worked it out, who is hit hardest by the outages and what you propose to do first.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "pozadavky",
+      "title": "VPN tickets from the portal",
+      "file": "data/i18n/en/it-helpdesk/vpn_tickets.csv",
+      "type": "csv",
+      "rows": 23,
+      "period": "tickets from 1 to 3 December 2026",
+      "dictionary": [
+        {
+          "column": "ticket",
+          "meaning": "Ticket number"
+        },
+        {
+          "column": "created",
+          "meaning": "When the user created the ticket (Central European Time)"
+        },
+        {
+          "column": "department",
+          "meaning": "User's department"
+        },
+        {
+          "column": "subject",
+          "meaning": "Ticket subject"
+        },
+        {
+          "column": "text",
+          "meaning": "What the user wrote"
+        },
+        {
+          "column": "technician_note",
+          "meaning": "First-line technician's note"
+        }
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "VPN monitoring by day",
+      "file": "data/i18n/en/it-helpdesk/vpn_monitoring.csv",
+      "type": "csv",
+      "rows": 11,
+      "period": "23 November – 3 December 2026",
+      "dictionary": [
+        {
+          "column": "date",
+          "meaning": "Day of measurement"
+        },
+        {
+          "column": "day",
+          "meaning": "Day of the week"
+        },
+        {
+          "column": "client_vpn_connections",
+          "meaning": "How many connections through the client VPN (working from home and on the road) started that day"
+        },
+        {
+          "column": "client_vpn_unexpected_disconnections",
+          "meaning": "How many times the gateway ended a client VPN connection without the user logging out"
+        },
+        {
+          "column": "linz_tunnel_outages",
+          "meaning": "How many times the tunnel between headquarters and the Linz branch went down. A night counts towards the day it started."
+        },
+        {
+          "column": "tunnel_outage_minutes",
+          "meaning": "Total length of tunnel outages in minutes"
+        }
+      ]
+    },
+    {
+      "id": "zmeny",
+      "title": "Network changes",
+      "file": "data/i18n/en/it-helpdesk/network_changes.md",
+      "type": "markdown"
+    },
+    {
+      "id": "telefonaty",
+      "title": "Calls to the helpdesk",
+      "file": "data/i18n/en/it-helpdesk/helpdesk_calls.csv",
+      "type": "csv",
+      "rows": 11,
+      "period": "30 November – 3 December 2026, including the night on-call line",
+      "dictionary": [
+        {
+          "column": "time",
+          "meaning": "When the call came in (Central European Time)"
+        },
+        {
+          "column": "caller",
+          "meaning": "Where the call came from"
+        },
+        {
+          "column": "topic",
+          "meaning": "Topic of the call according to the technician"
+        },
+        {
+          "column": "note",
+          "meaning": "What the caller said"
+        }
+      ]
+    }
+  ]
+}

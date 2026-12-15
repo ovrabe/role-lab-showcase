@@ -1,0 +1,75 @@
+{
+  "id": "category-manager",
+  "roleId": "category-manager",
+  "title": "A recommendation before Black Friday",
+  "difficulty": 2,
+  "assistantContext": "staff at an online cosmetics shop",
+  "timeLimitMinutes": 30,
+  "brief": {
+    "situation": "You are the category manager for men's fragrances at an online cosmetics shop selling across the EU. Black Friday is six weeks away and your manager wants a short recommendation by Friday on where to put money and attention.",
+    "task": "Using the data for the last 12 weeks, recommend three products to strengthen before Black Friday (more marketing, more stock or a better position on the website) and two products whose stock should be reduced. Give a short reason for each recommendation.",
+    "deliverable": "A one-page recommendation for your manager, at most 2,500 characters. It must make sense without the table.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "prodeje",
+      "title": "Men's fragrance sales, last 12 weeks",
+      "file": "data/i18n/en/category-manager/mens_fragrance_sales.csv",
+      "type": "csv",
+      "rows": 145,
+      "period": "12 weeks, 2026-07-06 to 2026-09-27",
+      "dictionary": [
+        {
+          "column": "week_from",
+          "meaning": "First day of the week (Monday)"
+        },
+        {
+          "column": "sku",
+          "meaning": "Product code"
+        },
+        {
+          "column": "brand",
+          "meaning": "Brand"
+        },
+        {
+          "column": "product",
+          "meaning": "Product name"
+        },
+        {
+          "column": "channel",
+          "meaning": "Sales channel (online, B2B)"
+        },
+        {
+          "column": "promo",
+          "meaning": "Whether the product was on promotion that week (yes/no)"
+        },
+        {
+          "column": "units_sold",
+          "meaning": "Units sold"
+        },
+        {
+          "column": "revenue_eur",
+          "meaning": "Revenue excluding VAT, in euros"
+        },
+        {
+          "column": "cost_eur",
+          "meaning": "Purchase cost of the goods sold, in euros"
+        },
+        {
+          "column": "margin_eur",
+          "meaning": "Revenue minus cost, in euros"
+        },
+        {
+          "column": "margin_pct",
+          "meaning": "Margin as a percentage of revenue"
+        },
+        {
+          "column": "stock_end_of_week",
+          "meaning": "Stock at the end of the week, in units"
+        }
+      ]
+    }
+  ]
+}

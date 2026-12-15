@@ -1,0 +1,105 @@
+{
+  "id": "category-manager-black-friday",
+  "roleId": "category-manager",
+  "title": "The Black Friday stock order",
+  "difficulty": 3,
+  "assistantContext": "staff at an online cosmetics shop",
+  "timeLimitMinutes": 45,
+  "brief": {
+    "situation": "Today is Monday 19 October 2026. You are the category manager for men's fragrances at an online cosmetics shop selling across the EU. Black Friday falls in the week from 23 November. Your manager wants a proposed order for men's fragrances by Wednesday 21 October, and marketing is waiting to hear whether there will be enough stock for its promotions.",
+    "task": "Propose which products to order and how many units, so that stock lasts until the end of Black Friday week (Sunday 29 November). You can spend at most €48,000 at purchase prices. The orders go out on Wednesday 21 October. Also reply to marketing about its promotions plan.",
+    "deliverable": "A one-page proposal for your manager, at most 2,500 characters: the order (product, units, amount), reasons, risks and the reply to marketing.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "zasoby",
+      "title": "Men's fragrance stock and sales, 18 October 2026",
+      "file": "data/i18n/en/category-manager/stock_2026-10-18.csv",
+      "type": "csv",
+      "rows": 9,
+      "period": "1 week, 2026-10-12 to 2026-10-18",
+      "dictionary": [
+        {
+          "column": "sku",
+          "meaning": "Product code"
+        },
+        {
+          "column": "brand",
+          "meaning": "Brand"
+        },
+        {
+          "column": "product",
+          "meaning": "Product name"
+        },
+        {
+          "column": "selling_price_eur",
+          "meaning": "Regular selling price excluding VAT, in euros"
+        },
+        {
+          "column": "purchase_price_eur",
+          "meaning": "Purchase price per unit excluding VAT, in euros"
+        },
+        {
+          "column": "margin_pct",
+          "meaning": "Margin as a percentage of the selling price"
+        },
+        {
+          "column": "units_sold_week_from_12_oct",
+          "meaning": "Units sold in the week from 12 October"
+        },
+        {
+          "column": "stock_units_18_oct",
+          "meaning": "Stock in units as of 18 October"
+        }
+      ]
+    },
+    {
+      "id": "bf2025",
+      "title": "Black Friday 2025",
+      "file": "data/i18n/en/category-manager/black_friday_2025.csv",
+      "type": "csv",
+      "rows": 8,
+      "period": "Black Friday week 2025 and the October 2025 average",
+      "dictionary": [
+        {
+          "column": "sku",
+          "meaning": "Product code"
+        },
+        {
+          "column": "product",
+          "meaning": "Product name"
+        },
+        {
+          "column": "normal_week_units",
+          "meaning": "Average weekly sales in October 2025"
+        },
+        {
+          "column": "bf_week_units_ordered",
+          "meaning": "Units ordered in Black Friday week 2025"
+        },
+        {
+          "column": "units_cancelled",
+          "meaning": "Of those, units cancelled"
+        },
+        {
+          "column": "note",
+          "meaning": "Note"
+        }
+      ]
+    },
+    {
+      "id": "dodavatele",
+      "title": "Supplier terms",
+      "file": "data/i18n/en/category-manager/suppliers.md",
+      "type": "markdown"
+    },
+    {
+      "id": "marketing",
+      "title": "E-mail from marketing: Black Friday promotions",
+      "file": "data/i18n/en/category-manager/marketing_bf_promotions.md",
+      "type": "markdown"
+    }
+  ]
+}

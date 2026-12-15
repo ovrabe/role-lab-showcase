@@ -1,0 +1,49 @@
+{
+  "id": "research-associate-mic",
+  "roleId": "research-associate",
+  "title": "Susceptibility of the isolate to ciprofloxacin",
+  "difficulty": 1,
+  "assistantContext": "staff of a microbiology research laboratory",
+  "timeLimitMinutes": 15,
+  "brief": {
+    "situation": "It is Thursday 26 November 2026. You work as a molecular biologist in an antibiotic resistance laboratory. The project monitors bacteria from wastewater, and this morning a plate with isolate OV-17 (Escherichia coli from a wastewater treatment plant) was read.",
+    "task": "Evaluate whether isolate OV-17 is susceptible or resistant to ciprofloxacin. A partner laboratory in the project wants the result today for the joint interim report on the prevalence of resistant bacteria.",
+    "deliverable": "A short message for the head of the group: the result and what next, at most 800 characters.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "protokol",
+      "title": "MIC determination protocol",
+      "file": "data/i18n/en/research-associate/mic_protocol.md",
+      "type": "markdown"
+    },
+    {
+      "id": "odecet",
+      "title": "Plate reading of 26 November 2026",
+      "file": "data/i18n/en/research-associate/plate_reading_2026-11-26.csv",
+      "type": "csv",
+      "rows": 57,
+      "period": "incubation 18 h, reading on 26 November 2026 at 8:15",
+      "dictionary": [
+        {
+          "column": "sample",
+          "meaning": "What is in the well: isolate OV-17, the control strain, the growth controls, or the sterility control"
+        },
+        {
+          "column": "concentration_mg_l",
+          "meaning": "Concentration of ciprofloxacin in mg/l, 0 for the controls"
+        },
+        {
+          "column": "replicate",
+          "meaning": "Replicate number, 1 to 3"
+        },
+        {
+          "column": "od600",
+          "meaning": "Optical density at 600 nm, above 0.10 means growth"
+        }
+      ]
+    }
+  ]
+}

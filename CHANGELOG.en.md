@@ -2,6 +2,23 @@
 
 An overview of the changes in every version of Role Lab. The format is based on Keep a Changelog and versions follow semantic versioning: a fix raises the last number, a new feature the middle one, a major change the first.
 
+## 3.3.0 – 15 Dec 2026
+
+All nine roles in English.
+
+### Added
+
+- The category manager, controller, IT helpdesk, marketer, QA and molecular biologist roles are now available in English, 13 tasks in total: brief, materials, chat with the assistant, submission and assessment.
+- The tasks are set at companies and institutions in the EU, with amounts in euros. The task “Does substance K-12 work against inflammation?” is available only in Czech for now.
+
+### Changed
+
+- The About the project and How we assess pages say what is available in English and how the English assessment was checked.
+
+### Fixed
+
+- On narrower screens the button for attaching a material no longer covers its title.
+
 ## 3.2.1 – 15 Dec 2026
 
 An up-to-date About the project page.

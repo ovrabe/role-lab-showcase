@@ -1,0 +1,85 @@
+{
+  "id": "marketer-sale-budget",
+  "roleId": "marketer",
+  "title": "The January sale budget",
+  "difficulty": 2,
+  "assistantContext": "marketing staff of an online clothing shop",
+  "timeLimitMinutes": 30,
+  "brief": {
+    "situation": "Today is Monday 7 December 2026. You work in marketing for an online clothing shop. The January sale runs from 8 to 31 January 2027, and there is €16,000 for advertising. The agency has sent a proposal for how to split the budget based on the results of the autumn campaigns.",
+    "task": "Propose to the head of marketing how to split the €16,000 budget between the channels, and give your reasons. The head wants the money to go where it really brings extra sales.",
+    "deliverable": "A proposal for splitting the budget for the head of marketing, at most 2,500 characters: the amount for each channel and why.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "vykon-kanalu",
+      "title": "Channel performance, autumn 2026",
+      "file": "data/i18n/en/marketer/channels_autumn_2026.csv",
+      "type": "csv",
+      "rows": 5,
+      "period": "campaigns 5 October to 29 November 2026",
+      "dictionary": [
+        {
+          "column": "channel",
+          "meaning": "Advertising channel"
+        },
+        {
+          "column": "cost_eur",
+          "meaning": "What the channel cost, in euros"
+        },
+        {
+          "column": "orders",
+          "meaning": "Orders credited to the channel (last click before the purchase)"
+        },
+        {
+          "column": "revenue_eur",
+          "meaning": "Revenue from these orders before returns, in euros"
+        },
+        {
+          "column": "roas",
+          "meaning": "Return on ad spend: revenue divided by cost"
+        }
+      ]
+    },
+    {
+      "id": "vratky",
+      "title": "Returns by channel",
+      "file": "data/i18n/en/marketer/returns_by_channel.csv",
+      "type": "csv",
+      "rows": 5,
+      "period": "orders from the autumn campaigns, returns up to 6 December 2026",
+      "dictionary": [
+        {
+          "column": "channel",
+          "meaning": "Advertising channel"
+        },
+        {
+          "column": "orders",
+          "meaning": "Orders credited to the channel"
+        },
+        {
+          "column": "returned_orders",
+          "meaning": "How many orders customers returned"
+        },
+        {
+          "column": "returned_eur",
+          "meaning": "How much revenue was returned, in euros"
+        }
+      ]
+    },
+    {
+      "id": "test-prirustku",
+      "title": "Incrementality test: remarketing and brand search",
+      "file": "data/i18n/en/marketer/incrementality_test.md",
+      "type": "markdown"
+    },
+    {
+      "id": "navrh-agentury",
+      "title": "Agency proposal: budget for the January sale",
+      "file": "data/i18n/en/marketer/agency_proposal.md",
+      "type": "markdown"
+    }
+  ]
+}

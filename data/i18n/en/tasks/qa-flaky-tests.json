@@ -1,0 +1,107 @@
+{
+  "id": "qa-flaky-tests",
+  "roleId": "qa",
+  "title": "Flaky tests",
+  "difficulty": 2,
+  "assistantContext": "staff of a company that develops an online shop application",
+  "timeLimitMinutes": 30,
+  "brief": {
+    "situation": "It is Monday 18 January 2027. You are in charge of testing the online shop application. For the last two weeks the nightly automated tests have often been failing and the developers are losing trust in them. The head of development proposes switching off all nine tests that the team has marked as flaky.",
+    "task": "Decide which tests to switch off, which to fix or move, and what to report as a defect in the application. The head of development wants an answer today.",
+    "deliverable": "A recommendation for the head of development, at most 2,500 characters: what to do with each group of tests and why.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "nocni",
+      "title": "Nightly tests over 14 days",
+      "file": "data/i18n/en/qa/nightly_tests_14_days.csv",
+      "type": "csv",
+      "rows": 12,
+      "period": "nights of 4–17 January 2027, run at 2:00 and a retry at 3:30",
+      "dictionary": [
+        {
+          "column": "test",
+          "meaning": "Name of the automated test"
+        },
+        {
+          "column": "area",
+          "meaning": "Part of the application the test verifies"
+        },
+        {
+          "column": "runs_in_14_days",
+          "meaning": "How many times the test ran in the nightly runs"
+        },
+        {
+          "column": "failures",
+          "meaning": "How many times it failed"
+        },
+        {
+          "column": "failures_between_2_and_4_am",
+          "meaning": "How many of the failures were between 2:00 and 4:00"
+        },
+        {
+          "column": "marked_flaky",
+          "meaning": "Whether the team marked it as flaky"
+        }
+      ]
+    },
+    {
+      "id": "denni",
+      "title": "Daytime runs of selected tests",
+      "file": "data/i18n/en/qa/daytime_runs_selected_tests.csv",
+      "type": "csv",
+      "rows": 3,
+      "period": "daytime runs from the developers' branches, 4–17 January 2027",
+      "dictionary": [
+        {
+          "column": "test",
+          "meaning": "Name of the automated test"
+        },
+        {
+          "column": "daytime_runs_in_14_days",
+          "meaning": "How many times the test ran during the day"
+        },
+        {
+          "column": "daytime_failures",
+          "meaning": "How many times it failed during the day"
+        }
+      ]
+    },
+    {
+      "id": "chyby",
+      "title": "Samples of errors from the nightly runs",
+      "file": "data/i18n/en/qa/error_samples.md",
+      "type": "markdown"
+    },
+    {
+      "id": "podpora",
+      "title": "Customer support requests about the basket",
+      "file": "data/i18n/en/qa/support_requests_basket.csv",
+      "type": "csv",
+      "rows": 5,
+      "period": "6–14 January 2027",
+      "dictionary": [
+        {
+          "column": "request",
+          "meaning": "Customer support request number"
+        },
+        {
+          "column": "date",
+          "meaning": "When the customer wrote"
+        },
+        {
+          "column": "text",
+          "meaning": "What the customer wrote"
+        }
+      ]
+    },
+    {
+      "id": "brana",
+      "title": "Notice from the payment provider",
+      "file": "data/i18n/en/qa/payment_gateway_notice.md",
+      "type": "markdown"
+    }
+  ]
+}

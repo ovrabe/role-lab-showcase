@@ -1,0 +1,13 @@
+test,area,runs_in_14_days,failures,failures_between_2_and_4_am,marked_flaky
+payment_card_success,payments,28,22,22,yes
+payment_card_declined,payments,28,21,21,yes
+payment_3ds_verification,payments,28,24,23,yes
+payment_apple_pay,payments,28,19,19,yes
+payment_google_pay,payments,28,20,20,yes
+payment_refund,payments,28,18,18,yes
+payment_instalments,payments,28,22,21,yes
+payment_gift_voucher,payments,28,17,17,yes
+basket_add_same_item,basket,28,2,1,yes
+basket_remove_item,basket,28,0,0,no
+checkout_delivery,checkout,28,1,1,no
+login_password,account,28,0,0,no

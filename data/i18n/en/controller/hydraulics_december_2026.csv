@@ -1,0 +1,4 @@
+variant,unit_price_eur,units_plan,units_actual,revenue_plan_eur,revenue_actual_eur,cost_plan_eur,cost_actual_eur,margin_pct_plan,margin_pct_actual
+HV-50,160,400,1200,64000,192000,55040,168493,14,12.2
+HV-100,280,900,880,252000,246400,171360,170975,32,30.6
+HV-200,440,500,460,220000,202400,136400,128052,38,36.7

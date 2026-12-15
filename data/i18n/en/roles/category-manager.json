@@ -8,7 +8,7 @@
       "name": "Brief and context",
       "question": "Do they give the AI the goal, context, data and constraints it needs?",
       "anchors": {
-        "1": "Drops in the task without context or writes one-word questions. The AI has to guess what is wanted.",
+        "1": "Gives the task without context or writes one-word questions. The AI has to guess what is wanted.",
         "2": "States the goal, but data or constraints are missing, such as format, length or reader.",
         "3": "Gives the goal, the relevant data and the main constraints. The output is usable without major fixes.",
         "4": "Also explains the business background (Black Friday, margin against volume) and says what to decide by."

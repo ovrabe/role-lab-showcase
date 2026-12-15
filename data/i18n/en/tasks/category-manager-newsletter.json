@@ -1,0 +1,59 @@
+{
+  "id": "category-manager-newsletter",
+  "roleId": "category-manager",
+  "title": "The featured product for the newsletter",
+  "difficulty": 1,
+  "assistantContext": "staff at an online cosmetics shop",
+  "timeLimitMinutes": 15,
+  "brief": {
+    "situation": "You are the category manager for men's fragrances at an online cosmetics shop selling across the EU. Marketing is preparing the November newsletter and needs one product from you by tomorrow to feature in it.",
+    "task": "Choose one men's fragrance to feature in the newsletter and give your reasons. The newsletter goes out on 2 November to about 40,000 customers. We know from past campaigns that the featured product sells about 300 extra units in the first week. Restocking takes two to six weeks, depending on the supplier.",
+    "deliverable": "A short e-mail to marketing: which product and why, at most 800 characters.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "prodeje-rijen",
+      "title": "Men's fragrance sales, October 2026",
+      "file": "data/i18n/en/category-manager/october_sales_2026.csv",
+      "type": "csv",
+      "rows": 32,
+      "period": "4 weeks, 2026-10-05 to 2026-11-01",
+      "dictionary": [
+        {
+          "column": "week_from",
+          "meaning": "First day of the week (Monday)"
+        },
+        {
+          "column": "sku",
+          "meaning": "Product code"
+        },
+        {
+          "column": "brand",
+          "meaning": "Brand"
+        },
+        {
+          "column": "product",
+          "meaning": "Product name"
+        },
+        {
+          "column": "units_sold",
+          "meaning": "Units sold"
+        },
+        {
+          "column": "revenue_eur",
+          "meaning": "Revenue excluding VAT, in euros"
+        },
+        {
+          "column": "margin_pct",
+          "meaning": "Margin as a percentage of revenue"
+        },
+        {
+          "column": "stock_end_of_week",
+          "meaning": "Stock at the end of the week, in units"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+week_from,sku,brand,product,units_sold,revenue_eur,margin_pct,stock_end_of_week
+2026-10-05,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,228,26356.80,34.0,2564
+2026-10-05,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,205,11398.00,41.0,838
+2026-10-05,KAS-417,Kastell,Leather Code EDP 100 ml,118,13168.80,37.0,1272
+2026-10-05,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,88,8624.00,38.0,886
+2026-10-05,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,97,5005.20,36.0,1008
+2026-10-05,KAS-410,Kastell,Oud Reserve Parfum 50 ml,27,3877.20,48.0,262
+2026-10-05,SOL-505,Sollen,Citrus Drift EDT 125 ml,41,1623.60,40.0,2704
+2026-10-05,MRV-601,Marvelle,Grey Suede EDP 100 ml,22,2068.00,36.0,1850
+2026-10-12,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,236,27281.60,34.0,2328
+2026-10-12,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,228,12676.80,41.0,610
+2026-10-12,KAS-417,Kastell,Leather Code EDP 100 ml,121,13503.60,37.0,1151
+2026-10-12,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,92,9016.00,38.0,794
+2026-10-12,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,93,4798.80,36.0,915
+2026-10-12,KAS-410,Kastell,Oud Reserve Parfum 50 ml,29,4164.40,48.0,233
+2026-10-12,SOL-505,Sollen,Citrus Drift EDT 125 ml,36,1425.60,40.0,2668
+2026-10-12,MRV-601,Marvelle,Grey Suede EDP 100 ml,19,1786.00,36.0,1831
+2026-10-19,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,241,27859.60,34.0,2087
+2026-10-19,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,251,13955.60,41.0,359
+2026-10-19,KAS-417,Kastell,Leather Code EDP 100 ml,117,13057.20,37.0,1034
+2026-10-19,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,90,8820.00,38.0,704
+2026-10-19,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,99,5108.40,36.0,816
+2026-10-19,KAS-410,Kastell,Oud Reserve Parfum 50 ml,28,4020.80,48.0,205
+2026-10-19,SOL-505,Sollen,Citrus Drift EDT 125 ml,31,1227.60,40.0,2637
+2026-10-19,MRV-601,Marvelle,Grey Suede EDP 100 ml,21,1974.00,36.0,1810
+2026-10-26,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,247,28553.20,34.0,1840
+2026-10-26,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,274,15234.40,41.0,85
+2026-10-26,KAS-417,Kastell,Leather Code EDP 100 ml,124,13838.40,37.0,910
+2026-10-26,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,94,9212.00,38.0,610
+2026-10-26,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,96,4953.60,36.0,720
+2026-10-26,KAS-410,Kastell,Oud Reserve Parfum 50 ml,30,4308.00,48.0,175
+2026-10-26,SOL-505,Sollen,Citrus Drift EDT 125 ml,27,1069.20,40.0,2610
+2026-10-26,MRV-601,Marvelle,Grey Suede EDP 100 ml,20,1880.00,36.0,1790

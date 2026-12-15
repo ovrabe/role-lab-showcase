@@ -1,0 +1,105 @@
+{
+  "id": "controller-margin",
+  "roleId": "controller",
+  "title": "Why the Hydraulics line margin fell",
+  "difficulty": 2,
+  "assistantContext": "staff in the finance department of a manufacturing company",
+  "timeLimitMinutes": 30,
+  "brief": {
+    "situation": "Today is Thursday 14 January 2027. You are a controller at an engineering company that reports in euros. The margin of the Hydraulics product line was well below plan in December. The sales director blames the steel price increase and proposes raising the price of the whole line by 5% from February.",
+    "task": "Explain to the finance director why the margin of the Hydraulics line fell in December and how much of the fall each cause accounts for. Propose what to do about it and assess the sales director's proposal.",
+    "deliverable": "A paper for the finance director, at most 2,500 characters: the causes of the fall in margin with figures, and a recommendation.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "prodeje",
+      "title": "Hydraulics: sales and margin, December 2026",
+      "file": "data/i18n/en/controller/hydraulics_december_2026.csv",
+      "type": "csv",
+      "rows": 3,
+      "period": "December 2026, plan and actual",
+      "dictionary": [
+        {
+          "column": "variant",
+          "meaning": "Product variant in the Hydraulics line"
+        },
+        {
+          "column": "unit_price_eur",
+          "meaning": "Selling price per unit, in euros"
+        },
+        {
+          "column": "units_plan",
+          "meaning": "Planned sales in units"
+        },
+        {
+          "column": "units_actual",
+          "meaning": "Actual sales in units"
+        },
+        {
+          "column": "revenue_plan_eur",
+          "meaning": "Planned revenue, in euros"
+        },
+        {
+          "column": "revenue_actual_eur",
+          "meaning": "Actual revenue, in euros"
+        },
+        {
+          "column": "cost_plan_eur",
+          "meaning": "Planned cost, in euros"
+        },
+        {
+          "column": "cost_actual_eur",
+          "meaning": "Actual cost, in euros"
+        },
+        {
+          "column": "margin_pct_plan",
+          "meaning": "Planned margin in %"
+        },
+        {
+          "column": "margin_pct_actual",
+          "meaning": "Actual margin in %"
+        }
+      ]
+    },
+    {
+      "id": "naklady",
+      "title": "Hydraulics: cost structure per unit",
+      "file": "data/i18n/en/controller/hydraulics_cost_structure.md",
+      "type": "markdown"
+    },
+    {
+      "id": "kurzy",
+      "title": "Purchases in USD and exchange rates",
+      "file": "data/i18n/en/controller/usd_purchases_and_rates.csv",
+      "type": "csv",
+      "rows": 3,
+      "period": "October–December 2026",
+      "dictionary": [
+        {
+          "column": "month",
+          "meaning": "Month"
+        },
+        {
+          "column": "purchases_usd",
+          "meaning": "Purchases of parts for the Hydraulics line, in US dollars"
+        },
+        {
+          "column": "budget_rate_eur_per_usd",
+          "meaning": "Price of one US dollar in euros used in the budget"
+        },
+        {
+          "column": "actual_rate_eur_per_usd",
+          "meaning": "Average actual price of one US dollar in euros in the month"
+        }
+      ]
+    },
+    {
+      "id": "obchod",
+      "title": "Sales director's note",
+      "file": "data/i18n/en/controller/sales_note.md",
+      "type": "markdown"
+    }
+  ]
+}

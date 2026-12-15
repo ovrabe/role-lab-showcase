@@ -22,8 +22,8 @@ const activeRoleIds = [
 // The roles that have a translation in data/i18n/<locale>/ (docs/LOKALIZACE.md). A language shows only these.
 const translatedRoleIds: Record<Exclude<Locale, "cs">, string[]> = {
   ro: ["recruiter"],
-  // 3.2.0 has the first three roles in English; the other six follow in 3.3.0.
-  en: ["ai-tech-lead", "project-manager", "recruiter"],
+  // All nine roles are in English since 3.3.0.
+  en: ["category-manager", "project-manager", "ai-tech-lead", "recruiter", "marketer", "it-helpdesk", "qa", "research-associate", "controller"],
 };
 
 /** How many roles of the Czech page a language does not have yet, for a note under its role list. */

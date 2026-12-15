@@ -152,9 +152,11 @@ describe("the language switch", () => {
     expect(switchedPath({ name: "role", roleId: "recruiter" }, "cs", { search: "" })).toBe("/role/recruiter");
   });
 
-  it("leads to the English home page from a role that is not in English", () => {
-    expect(screenInLocale({ name: "role", roleId: "category-manager" }, "en")).toEqual({ name: "home" });
-    expect(screenInLocale({ name: "task", roleId: "category-manager" }, "en")).toEqual({ name: "home" });
+  it("leads to the English home page from a role that has no English version", () => {
+    // All nine roles are in English since 3.3.0, so the example is a role that does not exist.
+    expect(screenInLocale({ name: "role", roleId: "future-role" }, "en")).toEqual({ name: "home" });
+    expect(screenInLocale({ name: "task", roleId: "future-role" }, "en")).toEqual({ name: "home" });
+    expect(screenInLocale({ name: "role", roleId: "marketer" }, "en")).toEqual({ name: "role", roleId: "marketer" });
   });
 
   it("leaves the Czech-only pages for the English home page, and keeps a custom task open", () => {

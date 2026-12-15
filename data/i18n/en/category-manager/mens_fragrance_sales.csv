@@ -1,0 +1,146 @@
+week_from,sku,brand,product,channel,promo,units_sold,revenue_eur,cost_eur,margin_eur,margin_pct,stock_end_of_week
+2026-07-06,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,226,26125.60,17242.88,8882.72,34.0,1674
+2026-07-13,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,199,23004.40,15182.92,7821.48,34.0,1475
+2026-07-20,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,210,24276.00,16022.16,8253.84,34.0,1265
+2026-07-27,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,208,24044.80,15869.56,8175.24,34.0,1957
+2026-08-03,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,230,26588.00,17548.08,9039.92,34.0,1727
+2026-08-10,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,228,26356.80,17395.48,8961.32,34.0,1499
+2026-08-17,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,237,27397.20,18082.16,9315.04,34.0,1262
+2026-08-24,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,202,23351.20,15411.80,7939.40,34.0,1960
+2026-08-31,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,217,25085.20,16556.24,8528.96,34.0,1743
+2026-09-07,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,yes,289,28397.12,22049.56,6347.56,22.4,1454
+2026-09-14,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,208,24044.80,15869.56,8175.24,34.0,2146
+2026-09-21,ARV-101,Maison Arvel,Noir Intense EDP 100 ml,online,no,220,25432.00,16785.12,8646.88,34.0,1926
+2026-07-06,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,86,8428.00,5225.36,3202.64,38.0,1214
+2026-07-13,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,89,8722.00,5407.64,3314.36,38.0,1125
+2026-07-20,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,98,9604.00,5954.48,3649.52,38.0,1027
+2026-07-27,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,96,9408.00,5832.96,3575.04,38.0,931
+2026-08-03,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,90,8820.00,0.00,8820.00,100.0,841
+2026-08-10,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,97,9506.00,0.00,9506.00,100.0,744
+2026-08-17,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,101,9898.00,0.00,9898.00,100.0,1043
+2026-08-24,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,86,8428.00,5225.36,3202.64,38.0,957
+2026-08-31,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,101,9898.00,6136.76,3761.24,38.0,856
+2026-09-07,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,99,9702.00,6015.24,3686.76,38.0,757
+2026-09-14,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,92,9016.00,5589.92,3426.08,38.0,665
+2026-09-21,ARV-114,Maison Arvel,Ambre Sec EDP 100 ml,online,no,88,8624.00,5346.88,3277.12,38.0,577
+2026-07-06,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,65,4394.00,2856.08,1537.92,35.0,835
+2026-07-13,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,58,3920.80,2548.52,1372.28,35.0,777
+2026-07-20,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,55,3718.00,2416.72,1301.28,35.0,722
+2026-07-27,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,55,3718.00,2416.72,1301.28,35.0,667
+2026-08-03,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,64,4326.40,2812.16,1514.24,35.0,603
+2026-08-10,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,61,4123.60,2680.32,1443.28,35.0,542
+2026-08-17,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,64,4326.40,2812.16,1514.24,35.0,478
+2026-08-24,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,63,4258.80,2768.24,1490.56,35.0,415
+2026-08-31,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,60,4056.00,2636.40,1419.60,35.0,505
+2026-08-31,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,B2B,no,1150,60637.20,50531.00,10106.20,16.7,505
+2026-09-07,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,66,4461.60,2900.04,1561.56,35.0,439
+2026-09-14,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,59,3988.40,2592.48,1395.92,35.0,380
+2026-09-21,VRD-208,Verdant & Co,Cedar Tonic EDT 100 ml,online,no,61,4123.60,2680.32,1443.28,35.0,319
+2026-07-06,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,43,2390.80,1410.56,980.24,41.0,1307
+2026-07-13,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,51,2835.60,1673.00,1162.60,41.0,1256
+2026-07-20,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,64,3558.40,2099.44,1458.96,41.0,1192
+2026-07-27,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,71,3947.60,2329.08,1618.52,41.0,1121
+2026-08-03,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,83,4614.80,2722.72,1892.08,41.0,1038
+2026-08-10,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,82,4559.20,2689.92,1869.28,41.0,956
+2026-08-17,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,95,5282.00,3116.40,2165.60,41.0,861
+2026-08-24,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,105,5838.00,3444.44,2393.56,41.0,756
+2026-08-31,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,110,6116.00,3608.44,2507.56,41.0,646
+2026-09-07,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,123,6838.80,4034.88,2803.92,41.0,523
+2026-09-14,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,129,7172.40,4231.72,2940.68,41.0,394
+2026-09-21,VRD-215,Verdant & Co,Vetiver Line EDT 75 ml,online,no,143,7950.80,4690.96,3259.84,41.0,251
+2026-07-06,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,no,82,4231.20,2707.96,1523.24,36.0,1318
+2026-07-13,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,no,78,4024.80,2575.88,1448.92,36.0,1240
+2026-07-20,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,yes,390,15093.00,12879.36,2213.64,14.7,850
+2026-07-27,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,yes,377,14589.92,12450.04,2139.88,14.7,473
+2026-08-03,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,no,76,3921.60,2509.84,1411.76,36.0,397
+2026-08-10,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,no,87,4489.20,2873.08,1616.12,36.0,1110
+2026-08-17,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,no,82,4231.20,2707.96,1523.24,36.0,1028
+2026-08-24,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,no,82,4231.20,2707.96,1523.24,36.0,946
+2026-08-31,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,no,75,3870.00,2476.80,1393.20,36.0,871
+2026-09-07,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,yes,418,16176.60,13804.04,2372.56,14.7,453
+2026-09-14,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,no,75,3870.00,2476.80,1393.20,36.0,878
+2026-09-21,LUM-330,Lumière Nord,Blue Harbour EDT 100 ml,online,no,78,4024.80,2575.88,1448.92,36.0,800
+2026-07-06,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,132,11563.20,7284.80,4278.40,37.0,3268
+2026-07-13,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,116,10161.60,6401.80,3759.80,37.0,3152
+2026-07-20,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,108,9460.80,5960.32,3500.48,37.0,3044
+2026-07-27,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,103,9022.80,5684.36,3338.44,37.0,2941
+2026-08-03,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,99,8672.40,5463.60,3208.80,37.0,2842
+2026-08-10,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,91,7971.60,5022.12,2949.48,37.0,2751
+2026-08-17,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,75,6570.00,4139.12,2430.88,37.0,2676
+2026-08-24,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,66,5781.60,3642.40,2139.20,37.0,2610
+2026-08-31,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,63,5518.80,3476.84,2041.96,37.0,2547
+2026-09-07,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,56,4905.60,3090.52,1815.08,37.0,2491
+2026-09-14,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,49,4292.40,2704.20,1588.20,37.0,2442
+2026-09-21,LUM-342,Lumière Nord,Iron Moss EDP 100 ml,online,no,49,4292.40,2704.20,1588.20,37.0,2393
+2026-07-06,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,30,4308.00,2240.16,2067.84,48.0,490
+2026-07-13,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,27,3877.20,2016.16,1861.04,48.0,463
+2026-07-20,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,29,4164.40,2165.48,1998.92,48.0,434
+2026-07-27,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,27,3877.20,2016.16,1861.04,48.0,407
+2026-08-03,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,30,4308.00,2240.16,2067.84,48.0,377
+2026-08-10,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,28,4020.80,2090.80,1930.00,48.0,349
+2026-08-17,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,27,3877.20,2016.16,1861.04,48.0,322
+2026-08-24,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,27,3877.20,2016.16,1861.04,48.0,295
+2026-08-31,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,28,4020.80,2090.80,1930.00,48.0,267
+2026-09-07,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,27,3877.20,2016.16,1861.04,48.0,240
+2026-09-14,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,28,4020.80,2090.80,1930.00,48.0,212
+2026-09-21,KAS-410,Kastell,Oud Reserve Parfum 50 ml,online,no,30,4308.00,2240.16,2067.84,48.0,182
+2026-07-06,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,108,12052.80,7593.28,4459.52,37.0,1392
+2026-07-13,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,104,11606.40,7312.04,4294.36,37.0,1288
+2026-07-20,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,121,13503.60,8507.28,4996.32,37.0,1167
+2026-07-27,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,110,12276.00,7733.88,4542.12,37.0,1057
+2026-08-03,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,101,11271.60,7101.12,4170.48,37.0,956
+2026-08-10,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,100,11160.00,7030.80,4129.20,37.0,856
+2026-08-17,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,101,11271.60,7101.12,4170.48,37.0,1255
+2026-08-24,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,113,12610.80,7944.80,4666.00,37.0,1142
+2026-08-31,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,116,12945.60,8155.72,4789.88,37.0,1026
+2026-09-07,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,108,12052.80,7593.28,4459.52,37.0,918
+2026-09-14,KAS-417,Kastell,Leather Code EDP 100 ml,online,yes,146,13849.56,10264.96,3584.60,25.9,772
+2026-09-21,KAS-417,Kastell,Leather Code EDP 100 ml,online,no,107,11941.20,7522.96,4418.24,37.0,665
+2026-07-06,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,203,8038.80,4823.28,3215.52,40.0,4097
+2026-07-13,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,174,6890.40,4134.24,2756.16,40.0,3923
+2026-07-20,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,176,6969.60,4181.76,2787.84,40.0,3747
+2026-07-27,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,159,6296.40,3777.84,2518.56,40.0,3588
+2026-08-03,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,123,4870.80,2922.48,1948.32,40.0,3465
+2026-08-10,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,129,5108.40,3065.04,2043.36,40.0,3336
+2026-08-17,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,115,4554.00,2732.40,1821.60,40.0,3221
+2026-08-24,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,100,3960.00,2376.00,1584.00,40.0,3121
+2026-08-31,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,83,3286.80,1972.08,1314.72,40.0,3038
+2026-09-07,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,77,3049.20,1829.52,1219.68,40.0,2961
+2026-09-14,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,57,2257.20,1354.32,902.88,40.0,2904
+2026-09-21,SOL-505,Sollen,Citrus Drift EDT 125 ml,online,no,49,1940.40,1164.24,776.16,40.0,2855
+2026-07-06,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,89,5660.40,3452.84,2207.56,39.0,1511
+2026-07-13,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,103,6550.80,3996.00,2554.80,39.0,1408
+2026-07-20,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,106,6741.60,4112.36,2629.24,39.0,1302
+2026-07-27,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,97,6169.20,3763.20,2406.00,39.0,1205
+2026-08-03,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,106,6741.60,4112.36,2629.24,39.0,1099
+2026-08-10,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,103,6550.80,3996.00,2554.80,39.0,996
+2026-08-17,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,124,7886.40,4810.72,3075.68,39.0,872
+2026-08-24,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,127,8077.20,4927.08,3150.12,39.0,745
+2026-08-31,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,118,7504.80,4577.92,2926.88,39.0,1127
+2026-09-07,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,130,8268.00,5043.48,3224.52,39.0,997
+2026-09-14,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,134,8522.40,5198.68,3323.72,39.0,863
+2026-09-21,SOL-512,Sollen,Night Salt EDP 100 ml,online,no,126,8013.60,4888.28,3125.32,39.0,737
+2026-07-06,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,21,1974.00,1263.36,710.64,36.0,2029
+2026-07-13,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,20,1880.00,1203.20,676.80,36.0,2009
+2026-07-20,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,21,1974.00,1263.36,710.64,36.0,1988
+2026-07-27,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,20,1880.00,1203.20,676.80,36.0,1968
+2026-08-03,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,18,1692.00,1082.88,609.12,36.0,1950
+2026-08-10,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,19,1786.00,1143.04,642.96,36.0,1931
+2026-08-17,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,18,1692.00,1082.88,609.12,36.0,1913
+2026-08-24,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,22,2068.00,1323.52,744.48,36.0,1891
+2026-08-31,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,22,2068.00,1323.52,744.48,36.0,1869
+2026-09-07,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,21,1974.00,1263.36,710.64,36.0,1848
+2026-09-14,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,19,1786.00,1143.04,642.96,36.0,1829
+2026-09-21,MRV-601,Marvelle,Grey Suede EDP 100 ml,online,no,18,1692.00,1082.88,609.12,36.0,1811
+2026-07-06,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,140,8344.00,6174.56,2169.44,26.0,1560
+2026-07-13,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,142,8463.20,6262.76,2200.44,26.0,1418
+2026-07-20,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,119,7092.40,5248.36,1844.04,26.0,1299
+2026-07-27,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,130,7748.00,5733.52,2014.48,26.0,1169
+2026-08-03,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,119,7092.40,5248.36,1844.04,26.0,1050
+2026-08-10,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,yes,198,10030.68,8732.60,1298.08,12.9,852
+2026-08-17,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,137,8165.20,6042.24,2122.96,26.0,1315
+2026-08-24,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,120,7152.00,5292.48,1859.52,26.0,1195
+2026-08-31,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,129,7688.40,5689.40,1999.00,26.0,1066
+2026-09-07,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,131,7807.60,5777.64,2029.96,26.0,935
+2026-09-14,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,124,7390.40,5468.88,1921.52,26.0,811
+2026-09-21,MRV-608,Marvelle,Clean Linen EDT 100 ml,online,no,140,8344.00,6174.56,2169.44,26.0,671

@@ -1,0 +1,9 @@
+cost_centre,code,october_budget_eur,october_actual_eur,variance_eur,variance_pct
+Production 1,P1,168000,170400,2400,1.4
+Production 2,P2,152000,148800,-3200,-2.1
+Logistics,LOG,44000,47960,3960,9.0
+Maintenance,MNT,26000,38400,12400,47.7
+IT,IT,20800,20200,-600,-2.9
+Sales,SAL,36000,35200,-800,-2.2
+Marketing,MKT,24000,14400,-9600,-40.0
+Administration,ADM,30000,73280,43280,144.3

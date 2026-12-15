@@ -1,0 +1,35 @@
+test,area,name,result,note
+T-001,login,Login with e-mail and password,passed,
+T-002,login,Login with Google,passed,
+T-003,login,Forgotten password,passed,
+T-004,login,Log out on all devices,passed,
+T-005,login,Lock-out after five failed attempts,passed,
+T-006,login,Registration of a new customer,passed,
+T-007,catalogue,Search by name,passed,
+T-008,catalogue,Filter by price,passed,
+T-009,catalogue,Filter by size,passed,
+T-010,catalogue,Sort by lowest price,passed,
+T-011,catalogue,Product detail,passed,
+T-012,catalogue,Product photo gallery,passed,
+T-013,catalogue,Product out of stock,passed,
+T-014,catalogue,Pagination of results,passed,
+T-015,basket,Add to basket,passed,
+T-016,basket,Change of quantity,passed,
+T-017,basket,Remove from basket,passed,
+T-018,basket,Discount code,passed,
+T-019,basket,Basket after logging out and in,passed,
+T-020,payments,Card payment,skipped,Payments test suite skipped: payment gateway sandbox unavailable
+T-021,payments,Card payment with 3-D Secure verification,skipped,Payments test suite skipped: payment gateway sandbox unavailable
+T-022,payments,Apple Pay,skipped,Payments test suite skipped: payment gateway sandbox unavailable
+T-023,payments,Bank transfer,skipped,Payments test suite skipped: payment gateway sandbox unavailable
+T-024,payments,Cash on delivery,skipped,Payments test suite skipped: payment gateway sandbox unavailable
+T-025,payments,Declined payment,skipped,Payments test suite skipped: payment gateway sandbox unavailable
+T-026,payments,VAT in the order summary,skipped,Payments test suite skipped: payment gateway sandbox unavailable
+T-027,payments,Invoice after payment,skipped,Payments test suite skipped: payment gateway sandbox unavailable
+T-028,profile,Change of address,passed,
+T-029,profile,Order history,passed,
+T-030,profile,Change of profile photo,failed,"After upload the photo is displayed rotated. Known defect QA-1182, low severity."
+T-031,profile,Delete account,passed,
+T-032,notifications,E-mail after order,passed,
+T-033,notifications,SMS on dispatch of the parcel,passed,
+T-034,notifications,Unsubscribe from newsletter,passed,

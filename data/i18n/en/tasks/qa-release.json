@@ -1,0 +1,53 @@
+{
+  "id": "qa-release",
+  "roleId": "qa",
+  "title": "Release version 3.8?",
+  "difficulty": 1,
+  "assistantContext": "staff of a company that develops an online shop application",
+  "timeLimitMinutes": 15,
+  "brief": {
+    "situation": "It is Thursday 26 November 2026, 8:30. You are in charge of testing the online shop application. The release of version 3.8 is scheduled for 10:00, the day before Black Friday. The automated tests finished last night.",
+    "task": "The product owner wants to know by 9:30 whether to release version 3.8 at 10:00. Decide and give your reasons.",
+    "deliverable": "A short message for the product owner: release or not, why and, if appropriate, under what conditions, at most 800 characters.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "souhrn",
+      "title": "Version 3.8: test summary and changes",
+      "file": "data/i18n/en/qa/summary_and_changes_3-8.md",
+      "type": "markdown"
+    },
+    {
+      "id": "vysledky",
+      "title": "Results of the automated tests",
+      "file": "data/i18n/en/qa/test_results_3-8.csv",
+      "type": "csv",
+      "rows": 34,
+      "period": "run of 25 November 2026, 22:10, staging environment",
+      "dictionary": [
+        {
+          "column": "test",
+          "meaning": "Test number"
+        },
+        {
+          "column": "area",
+          "meaning": "Part of the application the test verifies"
+        },
+        {
+          "column": "name",
+          "meaning": "What the test verifies"
+        },
+        {
+          "column": "result",
+          "meaning": "passed, failed or skipped"
+        },
+        {
+          "column": "note",
+          "meaning": "Note on the result"
+        }
+      ]
+    }
+  ]
+}

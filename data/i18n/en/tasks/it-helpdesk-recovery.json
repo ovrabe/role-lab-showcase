@@ -1,0 +1,69 @@
+{
+  "id": "it-helpdesk-recovery",
+  "roleId": "it-helpdesk",
+  "title": "Recovery after a server outage",
+  "difficulty": 3,
+  "assistantContext": "staff in the IT department of a manufacturing company",
+  "timeLimitMinutes": 45,
+  "brief": {
+    "situation": "It is Saturday 12 December 2026, 6:30. At 2:40 this morning the disk array in the server room failed, and with it all the systems that ran on it: ERP, manufacturing execution, warehouse, e-mail and the file server. You are on call today and the head of IT is in the mountains with a weak signal.",
+    "task": "Prepare a recovery plan: what to restore in what order, from which backups, where, and when each system will be running. State what data the company will lose and what you need the head of IT to approve.",
+    "deliverable": "A recovery plan for the production director and the head of IT, at most 2,500 characters. The production director wants it by 9:00.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "pozadavky-vyroby",
+      "title": "E-mail from the production director",
+      "file": "data/i18n/en/it-helpdesk/production_requirements.md",
+      "type": "markdown"
+    },
+    {
+      "id": "zalohy",
+      "title": "Backup overview",
+      "file": "data/i18n/en/it-helpdesk/backup_overview.csv",
+      "type": "csv",
+      "rows": 9,
+      "period": "last backups before the outage on 12 December 2026",
+      "dictionary": [
+        {
+          "column": "system",
+          "meaning": "Backed-up system"
+        },
+        {
+          "column": "backup_time",
+          "meaning": "When the backup ran"
+        },
+        {
+          "column": "type",
+          "meaning": "Full backup, incremental (changes only) or database transaction log"
+        },
+        {
+          "column": "status",
+          "meaning": "Result of the backup according to the backup tool"
+        },
+        {
+          "column": "size_gb",
+          "meaning": "Size of the backup in GB"
+        },
+        {
+          "column": "location",
+          "meaning": "Where the backup is stored"
+        }
+      ]
+    },
+    {
+      "id": "systemy",
+      "title": "Systems on the failed array and the standby server",
+      "file": "data/i18n/en/it-helpdesk/systems_and_dependencies.md",
+      "type": "markdown"
+    },
+    {
+      "id": "smlouva",
+      "title": "Disk array support contract",
+      "file": "data/i18n/en/it-helpdesk/array_support_contract.md",
+      "type": "markdown"
+    }
+  ]
+}

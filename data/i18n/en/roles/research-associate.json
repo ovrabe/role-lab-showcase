@@ -1,0 +1,104 @@
+{
+  "id": "research-associate",
+  "title": "Molecular biologist",
+  "context": "Research institute: antibiotic resistance",
+  "rubric": [
+    {
+      "id": "framing",
+      "name": "Brief and context",
+      "question": "Does the person give the AI the goal, context, data and protocol it needs?",
+      "anchors": {
+        "1": "Pastes the data without explanation or writes one-word questions. The AI has to guess what is wanted.",
+        "2": "States the goal, but context is missing: which method, which controls, which criteria the evaluation follows.",
+        "3": "Gives the goal, the data and the protocol with the validity and interpretation criteria. The output is usable without major fixes.",
+        "4": "Also explains what the result will be used for and what a wrong interpretation would cost, and says what the decision should be based on."
+      }
+    },
+    {
+      "id": "decomposition",
+      "name": "Breaking down the task",
+      "question": "Does the person split the problem into steps and give each step to the AI in a suitable way?",
+      "anchors": {
+        "1": "Wants the result from one question.",
+        "2": "Works in steps, but haphazardly, or lets the AI decide for them.",
+        "3": "A logical sequence: validity of the test according to the controls, reading the MIC, interpretation, next step.",
+        "4": "Adjusts the approach to the interim results. Leaves the reading and the calculations to the AI; the conclusion on validity and the interpretation stay with the person."
+      }
+    },
+    {
+      "id": "verification",
+      "name": "Verification",
+      "question": "Does the person check the AI's outputs against the data and the protocol?",
+      "anchors": {
+        "1": "Takes the reading or the interpretation from the AI without checking.",
+        "2": "Asks for general reassurance (“are you sure?”) but does not compare the data with the protocol.",
+        "3": "Compares at least part of the data with the protocol, for example checks the MIC reading, and uncovers some of the problems.",
+        "4": "Systematically checks all the controls and validity criteria, uncovers the substantial problems and changes the conclusion because of them."
+      }
+    },
+    {
+      "id": "iteration",
+      "name": "Iteration",
+      "question": "Does the person respond to the output, refine it, push back, ask for alternatives?",
+      "anchors": {
+        "1": "One question and no response to the answer.",
+        "2": "Corrects only the form: shorten it, rephrase it.",
+        "3": "Corrects the content: adds a criterion, has the reading or the interpretation reconsidered.",
+        "4": "Pushes back, asks about other explanations of the result and what would confirm them, and chooses the next step deliberately."
+      }
+    },
+    {
+      "id": "judgment",
+      "name": "Judgement and result",
+      "question": "Is the conclusion scientifically defensible and clear to the person it is for?",
+      "anchors": {
+        "1": "The conclusion contradicts the data or the protocol, or is taken over without the person's own reasoning.",
+        "2": "Sensible, but overlooks some of the controls, or the reasoning is missing.",
+        "3": "Defensible. Respects the validity criteria, says what follows from the data and what does not, and proposes a next step.",
+        "4": "Also proposes how to find the cause of the problem and how to avoid it next time, and is written for its reader."
+      }
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "label": "Getting started",
+      "minAverage": 0,
+      "description": "Uses AI haphazardly and does not check the result."
+    },
+    {
+      "level": 2,
+      "label": "Using AI",
+      "minAverage": 1.75,
+      "description": "AI helps, but without direction or systematic checking."
+    },
+    {
+      "level": 3,
+      "label": "Working with AI",
+      "minAverage": 2.5,
+      "description": "Directs the AI, verifies it and can defend the result."
+    },
+    {
+      "level": 4,
+      "label": "Can teach others",
+      "minAverage": 3.25,
+      "description": "Works with AI systematically, and the approach can be passed on."
+    }
+  ],
+  "capRule": {
+    "description": "If Verification or Judgement is at level 1, the overall level cannot be higher than 2. An unchecked AI output in a scientific result is a risk, whatever the other skills.",
+    "dimensions": [
+      "verification",
+      "judgment"
+    ],
+    "ifScoreAtMost": 1,
+    "maxLevel": 2
+  },
+  "microExercises": {
+    "framing": "Rewrite your first question so that it states the method, the validity criteria from the protocol and what the result will be used for.",
+    "decomposition": "Split the evaluation into four steps and give each one separately: validity according to the controls, reading the MIC, interpretation, next step.",
+    "verification": "Ask the AI for a table: each validity condition from the protocol, the value from the data and whether it is met. Look up one value in the data yourself.",
+    "iteration": "Ask the AI what other explanations the result may have and how they could be checked, and choose the next step accordingly.",
+    "judgment": "Write the conclusion so that it says whether the test is valid, what follows from the data and what does not, and the next step."
+  }
+}

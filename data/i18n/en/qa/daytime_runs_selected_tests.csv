@@ -1,0 +1,4 @@
+test,daytime_runs_in_14_days,daytime_failures
+basket_add_same_item,96,8
+payment_card_success,96,0
+payment_3ds_verification,96,1

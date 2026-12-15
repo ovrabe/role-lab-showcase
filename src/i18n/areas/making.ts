@@ -39,7 +39,7 @@ export const makingCs = {
       "Hodnocení je doložitelné. Každé skóre má citaci ze záznamu, celkovou úroveň počítá kód podle pevných pravidel a člověk může skóre upravit.",
       "Bez instalace a účtu. Hodnocení trvá do minuty.",
       "Nová role je konfigurace a podklady, kód se nemění. Před zveřejněním ji projde kalibrace hodnotitele.",
-      "Rozhraní je česky i anglicky. Anglicky jsou zatím tři role a všechny výzvy, recruiter je navíc v rumunštině (beta).",
+      "Rozhraní je česky i anglicky. Anglicky jsou všechny role i výzvy kromě jednoho úkolu molekulárního biologa. Recruiter je navíc v rumunštině (beta).",
     ],
     threatsTitle: "Hrozby a ochrana",
     threats: [
@@ -65,7 +65,7 @@ export const makingCs = {
     pipeline: {
       spec: { title: "Specifikace", detail: "SPEC.md · PROMPTS.md" },
       code: { title: "Kód a revize", detail: "Claude Code · 6 revizních agentů" },
-      tests: { title: "Testy a kalibrace", detail: "1309 testů · 22 úkolů" },
+      tests: { title: "Testy a kalibrace", detail: "1476 testů · 22 úkolů" },
       build: { title: "Sestavení", detail: "kontrola tajných dat · CSP" },
       release: { title: "Release", detail: "semver · changelog" },
       production: { title: "Produkce", detail: "Vercel · 13 kontrol" },
@@ -79,7 +79,7 @@ export const makingCs = {
       { title: "Release 1.9.0", reason: "Chyba v sestavení serveru. Nasazení se nedokončilo a web zůstal na předchozí verzi. Oprava do 30 minut, postup releasu zpřísněn.", outcome: "zastaveno kontrolou" },
       { title: "Vlastní výzva jen ze struktury dat", reason: "Z tabulky odejdou jen názvy sloupců a hrubé rozsahy, data vymyslí model. E-maily a rodná čísla zablokuje stránka i server, sdílení s kolegy schvaluje člověk.", outcome: "přijato · beta" },
       { title: "Pilot vlastní výzvy", reason: "Kontrola odmítla polovinu vygenerovaných úkolů kvůli formulaci limitu znaků. Kód ji teď doplní sám a úkoly projdou napoprvé.", outcome: "zachyceno pilotem" },
-      { title: "Hodnocení v angličtině", reason: "Vlastní kalibrace na 69 hodnoceních anglických úkolů: pořadí pokusů i nalezené záludnosti odpovídají a každá citace se v záznamu našla.", outcome: "přijato" },
+      { title: "Hodnocení v angličtině", reason: "Vlastní kalibrace na 186 hodnoceních anglických úkolů: pořadí pokusů i nalezené záludnosti odpovídají a každá citace se v záznamu našla.", outcome: "přijato" },
     ],
     tour: "Prohlídka na 2 minuty",
     sourceCode: "Zdrojový kód na GitHubu",
@@ -164,7 +164,7 @@ export const makingEn: typeof makingCs = {
       "The assessment can be backed up. Every score has a quote from the record, the overall level is calculated by code using fixed rules and a person can change the scores.",
       "No installation or account. The assessment takes under a minute.",
       "A new role is configuration and materials; the code does not change. Before it is published, the assessor is calibrated on it.",
-      "The interface is in Czech and English. Three roles and all the challenges are in English so far, and the recruiter role is also available in Romanian (beta).",
+      "The interface is in Czech and English. All the roles and challenges are in English, except for one molecular biologist task. The recruiter role is also available in Romanian (beta).",
     ],
     threatsTitle: "Threats and protection",
     threats: [
@@ -190,7 +190,7 @@ export const makingEn: typeof makingCs = {
     pipeline: {
       spec: { title: "Specification", detail: "SPEC.md · PROMPTS.md" },
       code: { title: "Code and review", detail: "Claude Code · 6 review agents" },
-      tests: { title: "Tests and calibration", detail: "1309 tests · 22 tasks" },
+      tests: { title: "Tests and calibration", detail: "1476 tests · 22 tasks" },
       build: { title: "Build", detail: "secrets check · CSP" },
       release: { title: "Release", detail: "semver · changelog" },
       production: { title: "Production", detail: "Vercel · 13 checks" },
@@ -204,7 +204,7 @@ export const makingEn: typeof makingCs = {
       { title: "Release 1.9.0", reason: "A server build error. The deployment did not finish and the site stayed on the previous version. Fixed within 30 minutes; the release process was tightened.", outcome: "stopped by a check" },
       { title: "Custom challenge from the structure of data only", reason: "Only column names and rough ranges leave the table; the model makes the data up. The page and the server both block e-mail addresses and national ID numbers, and a person approves sharing with colleagues.", outcome: "adopted · beta" },
       { title: "Pilot of the custom challenge", reason: "A check rejected half of the generated tasks because of how the character limit was worded. Code now adds it itself and tasks pass first time.", outcome: "caught by the pilot" },
-      { title: "Assessment in English", reason: "A separate calibration on 69 assessments of the English tasks: the order of attempts and the traps found are as expected, and every quote was found in the record.", outcome: "adopted" },
+      { title: "Assessment in English", reason: "A separate calibration on 186 assessments of the English tasks: the order of attempts and the traps found are as expected, and every quote was found in the record.", outcome: "adopted" },
     ],
     tour: "2-minute tour",
     sourceCode: "Source code on GitHub",

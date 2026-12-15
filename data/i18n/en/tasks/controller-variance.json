@@ -1,0 +1,57 @@
+{
+  "id": "controller-variance",
+  "roleId": "controller",
+  "title": "October budget variances",
+  "difficulty": 1,
+  "assistantContext": "staff in the finance department of a manufacturing company",
+  "timeLimitMinutes": 15,
+  "brief": {
+    "situation": "Today is Thursday 5 November 2026. You are a controller at an engineering company. Accounting has closed October and total costs are about €48,000 over budget.",
+    "task": "The finance director wants to explain at tomorrow's management meeting why October went over budget and to propose where to step in. Prepare the input for the meeting.",
+    "deliverable": "A short e-mail to the finance director: what caused the variance and what you recommend, at most 800 characters.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "naklady",
+      "title": "Costs by cost centre, October 2026",
+      "file": "data/i18n/en/controller/costs_by_cost_centre_october_2026.csv",
+      "type": "csv",
+      "rows": 8,
+      "period": "1–31 October 2026, euros excluding VAT",
+      "dictionary": [
+        {
+          "column": "cost_centre",
+          "meaning": "Cost centre"
+        },
+        {
+          "column": "code",
+          "meaning": "Cost centre code"
+        },
+        {
+          "column": "october_budget_eur",
+          "meaning": "Cost budget for October, in euros"
+        },
+        {
+          "column": "october_actual_eur",
+          "meaning": "Actual October costs according to accounting, in euros"
+        },
+        {
+          "column": "variance_eur",
+          "meaning": "Actual minus budget, in euros; positive means over budget"
+        },
+        {
+          "column": "variance_pct",
+          "meaning": "Variance as a percentage of the budget"
+        }
+      ]
+    },
+    {
+      "id": "poznamky",
+      "title": "Accounting notes on October",
+      "file": "data/i18n/en/controller/accounting_notes_october_2026.md",
+      "type": "markdown"
+    }
+  ]
+}

@@ -2,6 +2,23 @@
 
 Přehled změn v každé verzi Role Lab. Formát vychází z Keep a Changelog, verze se číslují podle sémantického verzování: oprava zvýší poslední číslo, nová funkce prostřední, zásadní změna první.
 
+## 3.3.0 – 15. 12. 2026
+
+Všech devět rolí v angličtině.
+
+### Přidáno
+
+- Nově jsou anglicky role category manager, controller, IT helpdesk, marketér, QA a molekulární biolog, celkem 13 úkolů: zadání, podklady, chat s asistentem, odevzdání i hodnocení.
+- Úkoly se odehrávají ve firmách a institucích v EU a částky jsou v eurech. Úkol „Působí látka K-12 proti zánětu?“ je zatím jen česky.
+
+### Změněno
+
+- Stránky O projektu a Jak hodnotíme uvádějí, co je dostupné anglicky a jak se anglické hodnocení ověřilo.
+
+### Opraveno
+
+- Na užších obrazovkách už tlačítko pro přiložení podkladu nepřekrývá jeho název.
+
 ## 3.2.1 – 15. 12. 2026
 
 Aktuální stránka O projektu.

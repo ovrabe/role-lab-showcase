@@ -64,7 +64,8 @@ function MaterialView({
         >
           {material.type === "csv" ? <FileSpreadsheet size={24} strokeWidth={1.7} /> : <FileText size={24} strokeWidth={1.7} />}
         </span>
-        <div className="min-w-0 flex-1">
+        {/* The minimum width sends the buttons to the next line instead of letting them cover a long word. */}
+        <div className="min-w-44 flex-1">
           <h3 id={`material-${material.id}`}>
             {material.title}
           </h3>

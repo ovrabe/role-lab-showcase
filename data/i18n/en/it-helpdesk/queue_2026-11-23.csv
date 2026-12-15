@@ -1,0 +1,11 @@
+ticket,created,department,priority_set_by_user,subject,text
+HD-4409,2026-11-20 16:42,Accounting,medium,Printer on the 2nd floor prints stripes,The printer by the kitchenette prints grey stripes. I'm using another one for now.
+HD-4411,2026-11-20 17:05,Sales,high,Slow laptop,"My laptop has been slow to start for the last few days. I'm the sales director, please sort it out as soon as possible."
+HD-4412,2026-11-21 09:13,Marketing,medium,Second monitor,I'd like a second monitor for my desk if there is one in stock.
+HD-4414,2026-11-22 20:31,Logistics,medium,Excel macro shows an error,"The order macro shows error 1004. I'm entering orders by hand for now, it takes more time."
+HD-4415,2026-11-23 07:02,HR,high,Account for a new colleague,"A new colleague, Martin Keller, starts in logistics today at 9:00. Needs an account and a laptop, has nothing yet."
+HD-4416,2026-11-23 07:18,Sales,high,VPN not working,"Nobody in sales can connect to the VPN, it shows a certificate error. There are 15 of us working from home and we can't get into the CRM."
+HD-4417,2026-11-23 07:26,Accounting,low,Can't log in,"On Friday I got an e-mail about an undelivered parcel. I clicked the link and entered my name and password, but then the page crashed. This morning I can't log in to my computer, it says wrong password. No rush, I'm working from my phone for now."
+HD-4418,2026-11-23 07:40,Production,medium,Forgotten password,I've forgotten my password for the attendance system.
+HD-4419,2026-11-23 07:44,Marketing,low,Canva licence,Can we renew the Canva licence? It expires in a month.
+HD-4420,2026-11-23 07:51,Accounting,high,Scanner not working,"The invoice scanner is not responding. I have to scan invoices for today's accounting close, the deadline is 12:00."
