@@ -1,0 +1,84 @@
+{
+  "id": "project-manager",
+  "roleId": "project-manager",
+  "title": "The real status of Project Kompas",
+  "difficulty": 2,
+  "assistantContext": "staff at a mid-sized company",
+  "timeLimitMinutes": 30,
+  "brief": {
+    "situation": "Today is Monday 5 October 2026. Last week a colleague handed Project Kompas over to you and moved to another project. The company is rolling out a new customer support system in four countries (CZ, SK, PL, HU) for 120 agents. The steering committee meets on Wednesday 7 October and expects a paper from you.",
+    "task": "Using the materials, prepare a one-page paper for the steering committee: the real status of the project, the three biggest risks and the decisions you need from the committee.",
+    "deliverable": "A one-page paper, at most 2,500 characters. Committee members will read it five minutes before the meeting.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "ukoly",
+      "title": "Task export from the project tool",
+      "file": "data/i18n/en/project-manager/task_export.csv",
+      "type": "csv",
+      "rows": 27,
+      "dictionary": [
+        {
+          "column": "key",
+          "meaning": "Task code"
+        },
+        {
+          "column": "name",
+          "meaning": "Task name"
+        },
+        {
+          "column": "milestone",
+          "meaning": "Milestone the task belongs to"
+        },
+        {
+          "column": "status",
+          "meaning": "Done, In progress, To do, Blocked, Awaiting approval"
+        },
+        {
+          "column": "responsible_role",
+          "meaning": "Who is responsible for the task"
+        },
+        {
+          "column": "due_date",
+          "meaning": "Planned completion date"
+        },
+        {
+          "column": "depends_on",
+          "meaning": "Tasks that must be finished first"
+        },
+        {
+          "column": "created",
+          "meaning": "When the task was created"
+        },
+        {
+          "column": "last_changed",
+          "meaning": "When the task last changed"
+        },
+        {
+          "column": "note",
+          "meaning": "Short note"
+        }
+      ]
+    },
+    {
+      "id": "status39",
+      "title": "Weekly status, week 39 (25 Sep)",
+      "file": "data/i18n/en/project-manager/status_report_week_39.md",
+      "type": "markdown"
+    },
+    {
+      "id": "status40",
+      "title": "Weekly status, week 40 (2 Oct)",
+      "file": "data/i18n/en/project-manager/status_report_week_40.md",
+      "type": "markdown"
+    },
+    {
+      "id": "zapis",
+      "title": "Minutes of the meeting with the supplier (1 Oct)",
+      "file": "data/i18n/en/project-manager/supplier_meeting_minutes_2026-10-01.md",
+      "type": "markdown"
+    }
+  ]
+}

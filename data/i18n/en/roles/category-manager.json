@@ -1,0 +1,104 @@
+{
+  "id": "category-manager",
+  "title": "Category manager",
+  "context": "An online cosmetics shop, the men's fragrance category, EU market",
+  "rubric": [
+    {
+      "id": "framing",
+      "name": "Brief and context",
+      "question": "Do they give the AI the goal, context, data and constraints it needs?",
+      "anchors": {
+        "1": "Drops in the task without context or writes one-word questions. The AI has to guess what is wanted.",
+        "2": "States the goal, but data or constraints are missing, such as format, length or reader.",
+        "3": "Gives the goal, the relevant data and the main constraints. The output is usable without major fixes.",
+        "4": "Also explains the business background (Black Friday, margin against volume) and says what to decide by."
+      }
+    },
+    {
+      "id": "decomposition",
+      "name": "Breaking down the task",
+      "question": "Do they split the problem into steps and brief the AI well on each?",
+      "anchors": {
+        "1": "Wants the whole result from a single question.",
+        "2": "Works in steps, but haphazardly. Lets the AI decide where a person should, or does not use it for calculations.",
+        "3": "A logical sequence: overview of the data, metrics, candidates, recommendation.",
+        "4": "Adjusts the approach to the interim results. Has the AI calculate metrics such as trend or weeks of stock, and keeps the decision with the person."
+      }
+    },
+    {
+      "id": "verification",
+      "name": "Verification",
+      "question": "Do they check the AI's outputs and the data itself?",
+      "anchors": {
+        "1": "Takes the output without checking it.",
+        "2": "Asks for general reassurance (“are you sure?”) but verifies nothing specific.",
+        "3": "Verifies at least one number specifically, or asks to see the calculation. Finds some of the unusual values in the data.",
+        "4": "Looks for unusual values systematically, finds the material ones and changes the conclusion accordingly."
+      }
+    },
+    {
+      "id": "iteration",
+      "name": "Iteration",
+      "question": "Do they respond to the output, refine it, push back and ask for alternatives?",
+      "anchors": {
+        "1": "One question and no response to the answer.",
+        "2": "Fixes only the form: shorten, rephrase.",
+        "3": "Fixes the substance: adds a missing criterion, asks for a recalculation.",
+        "4": "Pushes back actively, asks for alternatives and risks and chooses between them deliberately."
+      }
+    },
+    {
+      "id": "judgment",
+      "name": "Judgement and result",
+      "question": "Can the final recommendation be defended, and is it clear that a person stands behind it?",
+      "anchors": {
+        "1": "The recommendation contradicts the data or is taken over without any reasoning of their own.",
+        "2": "Sensible, but resting on distorted numbers, or the reasoning is missing.",
+        "3": "Defensible. Takes margin and volume into account and mentions a risk.",
+        "4": "Defensible. Takes trend, dependence on discounts and stock into account, separates facts from assumptions and is written for its reader."
+      }
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "label": "Getting started",
+      "minAverage": 0,
+      "description": "Uses AI haphazardly and does not check the result."
+    },
+    {
+      "level": 2,
+      "label": "Using AI",
+      "minAverage": 1.75,
+      "description": "AI helps, but without direction or systematic checking."
+    },
+    {
+      "level": 3,
+      "label": "Working with AI",
+      "minAverage": 2.5,
+      "description": "Directs the AI, verifies it and can defend the result."
+    },
+    {
+      "level": 4,
+      "label": "Can teach others",
+      "minAverage": 3.25,
+      "description": "Works with AI systematically, and the approach can be passed on."
+    }
+  ],
+  "capRule": {
+    "description": "If Verification or Judgement is at level 1, the overall level cannot be higher than 2. An unchecked AI output in a business decision is a risk, whatever the other skills.",
+    "dimensions": [
+      "verification",
+      "judgment"
+    ],
+    "ifScoreAtMost": 1,
+    "maxLevel": 2
+  },
+  "microExercises": {
+    "framing": "Rewrite your first question using the template goal, context, data, constraints, format. Send both versions and compare the answers.",
+    "decomposition": "Write the task out in four steps and brief each one separately. For each step, note whether the AI did it or the decision was yours.",
+    "verification": "Ask the AI to find the three most suspicious values in the data. For each, decide whether it is an error or real, and why.",
+    "iteration": "Ask the AI for the strongest argument against its recommendation. Decide whether you accept it and add one sentence to the recommendation.",
+    "judgment": "Add one sentence to every recommendation: the fact from the data you rely on, and an assumption that may prove wrong."
+  }
+}

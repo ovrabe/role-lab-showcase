@@ -26,7 +26,7 @@ import { SharePanel } from "../customTask/SharePanel";
 import { useTaskGuide } from "../task/TaskGuide";
 import { useGuideOpener } from "../home/guideButton";
 import { useAddressPath } from "../useAddressPath";
-import { taskPath, taskResultSegment, taskSegmentOf, taskTabSegments } from "../screenUrl";
+import { taskPartOf, taskPath } from "../screenUrl";
 import { t } from "../i18n";
 
 type TaskScreenProps = {
@@ -43,8 +43,8 @@ export function TaskScreen({ role, roleSweepPosition, aiStatus, backend }: TaskS
   // materials share the left column; assistant and submission are always visible.
   // The tab named in the address (/ukol/<id>/podklady) opens first; without one, the brief.
   const [activeTab, setActiveTab] = useState<TabId>(() => {
-    const segment = taskSegmentOf(window.location.pathname);
-    return (Object.keys(taskTabSegments) as TabId[]).find((tab) => taskTabSegments[tab] === segment) ?? "brief";
+    const part = taskPartOf(window.location.pathname);
+    return part === null || part === "result" ? "brief" : part;
   });
   const leftTab: TabId = activeTab === "materials" ? "materials" : "brief";
 
@@ -67,7 +67,7 @@ export function TaskScreen({ role, roleSweepPosition, aiStatus, backend }: TaskS
   }
   const controls = useTaskSession(role);
   // The address follows the tab, and after submitting shows the result (/ukol/<id>/vysledek).
-  useAddressPath(taskPath(role.id, controls.session.submittedAt ? taskResultSegment : taskTabSegments[activeTab]));
+  useAddressPath(taskPath(role.id, controls.session.submittedAt ? "result" : activeTab));
   const evaluation = useEvaluation(role, controls, backend);
   const guide = useTaskGuide();
   // The "?" in the header, while the task is still open (after submitting, the steps no longer apply).

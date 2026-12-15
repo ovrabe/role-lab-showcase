@@ -21,7 +21,7 @@ import type { IssueTracker } from "./issues.js";
 import type { CustomTaskStore } from "./customTaskStore.js";
 import type { EvaluatorKey } from "../src/evaluation/evaluatorKeySchema.js";
 import type { MaterialTextLookup } from "../src/roles/parseRoles.js";
-import { composeCustomTask, customEvaluatorKey, customMaterialTexts, customTaskIdOf } from "../src/customTask/customTaskRole.js";
+import { composeCustomTask, customEvaluatorKey, customMaterialTexts, customTaskIdOf, customTaskLocaleOf } from "../src/customTask/customTaskRole.js";
 import { publicPart } from "../src/customTask/generatedTask.js";
 import { isCustomTask } from "../src/customTask/customTaskRole.js";
 import { countCustomTask } from "./statsHandler.js";
@@ -110,12 +110,14 @@ export async function resolveTask({ content, customTasks }: HandlerDeps, roleId:
   const customTaskId = customTaskIdOf(roleId);
   if (!customTaskId || !customTasks || !/^[A-Za-z0-9_-]{12}$/.test(customTaskId)) return null;
   const stored = await customTasks.load(customTaskId);
-  if (!stored) return null;
+  // The language is the stored task's: an id with another language prefix does not find it.
+  const locale = stored?.locale ?? "cs";
+  if (!stored || customTaskLocaleOf(roleId) !== locale) return null;
   const texts = customMaterialTexts(customTaskId, publicPart(stored.task));
   return {
-    role: composeCustomTask(content.customRole, customTaskId, publicPart(stored.task)),
+    role: composeCustomTask(content.customRole, customTaskId, publicPart(stored.task), locale),
     getMaterialText: (file) => texts.get(file),
-    getKey: () => customEvaluatorKey(customTaskId, stored.task),
+    getKey: () => customEvaluatorKey(customTaskId, stored.task, locale),
   };
 }
 

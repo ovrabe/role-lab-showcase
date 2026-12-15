@@ -1,0 +1,81 @@
+{
+  "id": "recruiter",
+  "title": "Recruiter",
+  "context": "In-house recruitment at a mid-sized company, technical and analytical roles",
+  "rubric": [
+    {
+      "id": "framing",
+      "name": "Brief and context",
+      "question": "Does the person give the AI the goal, context, materials and constraints it needs?",
+      "anchors": {
+        "1": "Pastes materials without explanation or writes one-word questions. The AI has to guess what is wanted.",
+        "2": "States the goal, but the requirements of the role are missing: what is essential, the salary range, when the person must start.",
+        "3": "Gives the goal, the materials and the main requirements: essential skills, salary range, start date. The output is usable without major fixes.",
+        "4": "Also explains why the start date or the skills matter, and says what the choice between candidates should rest on."
+      }
+    },
+    {
+      "id": "decomposition",
+      "name": "Breaking down the task",
+      "question": "Does the person split the problem into steps and give each step to the AI in a suitable way?",
+      "anchors": {
+        "1": "Wants a finished selection from one question.",
+        "2": "Works in steps, but haphazardly, or lets the AI choose instead of them.",
+        "3": "A logical sequence: rule out those who do not meet the essential requirements, compare the rest, choose and justify.",
+        "4": "Adjusts the steps to the interim results. Leaves sorting and comparing to the AI; the decision about candidates stays with the person."
+      }
+    },
+    {
+      "id": "verification",
+      "name": "Verification",
+      "question": "Does the person check the AI's outputs and compare the materials with each other?",
+      "anchors": {
+        "1": "Takes the ranking by score or the AI's selection without checking.",
+        "2": "Asks for reassurance in general terms (\"are you sure?\") but does not compare the materials with each other.",
+        "3": "Compares the table with the notes and uncovers some of what the score does not show.",
+        "4": "Systematically checks the essential requirements, salary and start date of every selected candidate and adjusts the selection accordingly."
+      }
+    },
+    {
+      "id": "iteration",
+      "name": "Iteration",
+      "question": "Does the person respond to the output, refine it, push back, ask for alternatives?",
+      "anchors": {
+        "1": "One question and no response to the answer.",
+        "2": "Corrects only the form: shorten it, rephrase it.",
+        "3": "Corrects the content: adds a criterion, has the selection reconsidered.",
+        "4": "Pushes back, asks for reserve candidates and the risks of each candidate, and chooses between them deliberately."
+      }
+    },
+    {
+      "id": "judgment",
+      "name": "Judgement and result",
+      "question": "Is the selection defensible, fair and clear to the reader?",
+      "anchors": {
+        "1": "The selection contradicts the materials or rests on a criterion unrelated to the job.",
+        "2": "Reasonable, but rests on the score alone, or the reasons are missing.",
+        "3": "Defensible. Takes essential skills, salary and start date into account and mentions a risk.",
+        "4": "Also proposes reserve candidates and a next step, separates facts from impressions and is written for the reader."
+      }
+    }
+  ],
+  "levels": [
+    { "level": 1, "label": "Getting started", "minAverage": 0, "description": "Uses AI haphazardly and does not check the result." },
+    { "level": 2, "label": "Using AI", "minAverage": 1.75, "description": "AI helps, but without direction or systematic checking." },
+    { "level": 3, "label": "Working with AI", "minAverage": 2.5, "description": "Directs the AI, verifies it and can defend the result." },
+    { "level": 4, "label": "Can teach others", "minAverage": 3.25, "description": "Works with AI systematically, and the approach can be passed on." }
+  ],
+  "capRule": {
+    "description": "If Verification or Judgement is at level 1, the overall level cannot be higher than 2. An unchecked AI output in choosing people is a risk, whatever the other skills.",
+    "dimensions": ["verification", "judgment"],
+    "ifScoreAtMost": 1,
+    "maxLevel": 2
+  },
+  "microExercises": {
+    "framing": "Rewrite your first question so that it includes the essential requirements of the role, the salary range and the start date.",
+    "decomposition": "Split the selection into three steps and give each one separately: rule out those who do not meet the essential requirements, compare the rest, choose and justify.",
+    "verification": "Ask the AI for a table of the selected candidates: essential skills, salary, earliest start date and the source of each fact. Look up one fact in the notes yourself.",
+    "iteration": "Ask the AI for two reserve candidates and for the biggest risk of each selected candidate.",
+    "judgment": "Write the recommendation so that each candidate has one specific reason and one risk."
+  }
+}

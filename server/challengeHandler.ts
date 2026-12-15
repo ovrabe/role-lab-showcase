@@ -4,6 +4,7 @@ import { buildChallengePrompt } from "../src/challenges/challengePrompt.js";
 import { maxAnswerChars, minAnswerChars, validateChallengeReply, type ChallengeResult } from "../src/challenges/challengeResult.js";
 import { asClaudeError, mayTryAgain, parseJsonReply, type HandlerDeps } from "./handlers.js";
 import { replyAddressesFormally } from "../src/challenges/formalAddress.js";
+import { taskLocaleOf } from "../src/i18n/locale.js";
 import { badRequest, json, limitReachedResponse, limitResponse, readJson } from "./http.js";
 import { handleClaudeFailure } from "./claudeFailure.js";
 import { cutOffEstimator, reserveBudget, settleAfter, worstCaseMicroUsd, type BudgetReservation } from "./spendBudget.js";
@@ -78,7 +79,8 @@ async function scoreChallenge(
           onUsage: (model, usage) => (call.usage(model, usage), budget.record(model, usage)),
         }),
       );
-      if (replyAddressesFormally(raw)) {
+      // Vykání exists only in Czech; a translated challenge has its own language block instead.
+      if (taskLocaleOf(challenge.id) === "cs" && replyAddressesFormally(raw)) {
         call.add("challenge.formal_address");
         formalReply ??= raw;
         raw = undefined;

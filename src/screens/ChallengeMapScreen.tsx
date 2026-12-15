@@ -3,6 +3,7 @@ import { dimensionIds } from "../roles/roleSchema";
 import { skillNames } from "../roles/skillNames";
 import type { ChallengeConfig } from "../challenges/challengeSchema";
 import { bestScores, loadChallengeProgress } from "../challenges/challengeProgress";
+import { t } from "../i18n";
 
 type ChallengeMapScreenProps = {
   challenges: ChallengeConfig[];
@@ -16,15 +17,15 @@ export function ChallengeMapScreen({ challenges, dailyChallengeId, onSelect }: C
     window.scrollTo({ top: 0 });
   }, []);
   const best = bestScores(loadChallengeProgress().records);
+  const text = t().challengeMap;
   const doneCount = challenges.filter((challenge) => best[challenge.id] !== undefined).length;
 
   return (
     <article className="max-w-3xl mx-auto space-y-8">
       <header>
-        <h1>Krátké výzvy</h1>
+        <h1>{text.title}</h1>
         <p className="text-ink-muted mt-1">
-          Pět minut na jednu dovednost. Hotovo {doneCount} z {challenges.length}. Výsledky výzev se ukládají jen v tomto
-          prohlížeči a úroveň dovedností v profilu nemění, tu určují celé úkoly.
+          {text.intro(doneCount, challenges.length)}
         </p>
       </header>
 
@@ -34,7 +35,7 @@ export function ChallengeMapScreen({ challenges, dailyChallengeId, onSelect }: C
         return (
           <section key={skill} aria-labelledby={`map-${skill}`}>
             <h2 id={`map-${skill}`} className="mb-3">
-              {skillNames[skill]}
+              {skillNames()[skill]}
             </h2>
             <ul className="grid gap-3 sm:grid-cols-3">
               {ofSkill.map((challenge) => (
@@ -48,7 +49,7 @@ export function ChallengeMapScreen({ challenges, dailyChallengeId, onSelect }: C
                     <span className="mt-auto flex flex-wrap items-center gap-2 text-sm">
                       <ScoreChip score={best[challenge.id]} />
                       {challenge.id === dailyChallengeId && (
-                        <span className="rounded-full bg-paper px-2.5 py-0.5 font-semibold text-accent">Výzva dne</span>
+                        <span className="rounded-full bg-paper px-2.5 py-0.5 font-semibold text-accent">{text.daily}</span>
                       )}
                     </span>
                   </button>
@@ -63,10 +64,10 @@ export function ChallengeMapScreen({ challenges, dailyChallengeId, onSelect }: C
 }
 
 function ScoreChip({ score }: { score: number | undefined }) {
-  if (score === undefined) return <span className="rounded-full bg-paper px-2.5 py-0.5 text-ink-muted">Nezkoušeno</span>;
+  if (score === undefined) return <span className="rounded-full bg-paper px-2.5 py-0.5 text-ink-muted">{t().challengeMap.notTried}</span>;
   return (
     <span className="rounded-full bg-paper px-2.5 py-0.5 font-semibold tabular-nums">
-      Nejlépe {score} / 4
+      {t().challengeMap.best(score)}
     </span>
   );
 }

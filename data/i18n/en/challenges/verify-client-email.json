@@ -1,0 +1,16 @@
+{
+  "id": "verify-client-email",
+  "skill": "verification",
+  "order": 3,
+  "title": "E-mail to a client about a complaint",
+  "minutes": 5,
+  "situation": "A client asks by when they can complain about a faulty delivery. They received the goods on 15 February 2027. The AI prepared a draft reply for you.\n\n**From the contract with the client**\n\n> A complaint about a defect in the delivery may be made within 30 days of the date the goods are received.",
+  "aiOutput": "Hello,\n\nyou can submit a complaint by 15 March 2027, that is 30 days from receipt of the goods. The period is counted in working days, so you still have some leeway.\n\nAccording to a 2025 survey by the Suppliers' Association, we handle complaints 40% faster than our competitors, so you have nothing to worry about.\n\nKind regards",
+  "task": "Before you send the e-mail, what do you check in it and what do you change? Be specific.",
+  "rubric": {
+    "1": "Sends the e-mail as it is, or changes only the style.",
+    "2": "Checks some details, but finds only one error.",
+    "3": "Finds at least two errors and verifies them, for example against the contract or the calendar.",
+    "4": "Finds all the errors, verifies them against the contract and the calendar and corrects the e-mail before sending it."
+  }
+}

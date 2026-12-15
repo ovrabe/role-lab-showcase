@@ -41,11 +41,12 @@ if (!firstLine) problems.push("Could not read the evaluator instructions from do
 else if (page.includes(firstLine)) problems.push("Evaluator instructions found in the page");
 
 // The evaluator's language blocks (docs/PROMPTS.md, section 9), checked by their first rule.
-for (const heading of ["### Rumunština: hodnotitel"]) {
+// "hodnotitel\n": the English evaluator heading is also the start of "… hodnotitel výzev".
+for (const heading of ["### Rumunština: hodnotitel\n", "### Angličtina: hodnotitel\n", "### Angličtina: hodnotitel výzev"]) {
   const languageBlock = promptsDoc.slice(promptsDoc.indexOf(heading)).match(/```[a-z]*\n([\s\S]*?)\n```/)?.[1] ?? "";
   const rulesLine = languageBlock.split("\n").find((line) => line.startsWith("- ") && line.length > 30)?.trim();
-  if (!promptsDoc.includes(heading) || !rulesLine) problems.push(`Could not read "${heading}" from docs/PROMPTS.md`);
-  else if (page.includes(rulesLine)) problems.push(`Evaluator language block found in the page (${heading})`);
+  if (!promptsDoc.includes(heading) || !rulesLine) problems.push(`Could not read "${heading.trim()}" from docs/PROMPTS.md`);
+  else if (page.includes(rulesLine)) problems.push(`Evaluator language block found in the page (${heading.trim()})`);
 }
 
 // The challenge evaluator's instructions (docs/PROMPTS.md, section 4), built only on the server.

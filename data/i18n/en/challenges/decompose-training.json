@@ -1,0 +1,16 @@
+{
+  "id": "decompose-training",
+  "skill": "decomposition",
+  "order": 2,
+  "title": "Preparing a training session",
+  "minutes": 5,
+  "situation": "In three weeks you are leading a half-day training session on a new CRM system for 25 people from the sales team. Most of them have used Excel spreadsheets until now. After the training they should be able to create a customer, record a meeting and create a quote.\n\nFirst attempt:\n\n> Prepare training on the new CRM.",
+  "aiOutput": "**CRM system training**\n\n1. Introduction to CRM\n2. Benefits of CRM for the company\n3. Main features of the system\n4. Practical demonstrations\n5. Questions and answers\n\nRecommended length: 2 hours.",
+  "task": "Break the preparation of the training into steps: write the order in which you will work with the AI and what you want from the AI in each step.",
+  "rubric": {
+    "1": "Asks for a better outline, but does not split the task.",
+    "2": "Splits the task into a few steps, but the steps are general or there is no check of intermediate results.",
+    "3": "The steps are in a sensible order and for most of them it is clear what the AI should return.",
+    "4": "The steps are in a sensible order, each has a clear output, there is a check between steps and the conclusion rests on the intermediate results."
+  }
+}

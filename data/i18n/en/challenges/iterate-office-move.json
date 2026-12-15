@@ -1,0 +1,16 @@
+{
+  "id": "iterate-office-move",
+  "skill": "iteration",
+  "order": 3,
+  "title": "Office move plan",
+  "minutes": 5,
+  "situation": "On 15 April the company is moving to a new office in a different building. 18 people are moving, plus the server, the network printers and the archive. The lease on the old office ends on 30 April. In response to the request \"Write a plan for moving the office.\" the AI returned this:",
+  "aiOutput": "**Moving plan**\n\n1. Plan the move.\n2. Inform employees.\n3. Book a removals company.\n4. Move the IT equipment.\n5. Unpack and settle into the new premises.",
+  "task": "Write the next message to the AI that will turn the general list into a plan you can actually follow.",
+  "rubric": {
+    "1": "Writes only \"that's not it, try again\" with no specific objection.",
+    "2": "Names one thing that is wrong and leaves the rest to the AI.",
+    "3": "Names specifically what is wrong and says what it should look like.",
+    "4": "Names specifically what is wrong, says exactly what it should look like and steers the AI so that the next version is usable."
+  }
+}

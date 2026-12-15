@@ -387,7 +387,7 @@ Pravidla:
 
 ## 9. Jazykové bloky
 
-Pokyny výše jsou české a pro české úkoly se nemění. U úkolu v jiném jazyce (`docs/LOKALIZACE.md`, ID úkolu s předponou jazyka, např. `ro-recruiter-shortlist`) kód připojí za pokyny asistenta, hodnotitele a vysvětlení skóre blok pro ten jazyk, oddělený prázdným řádkem. Blok platí přednostně. Hodnoticí pravidla, schéma a šablona zprávy zůstávají stejné.
+Pokyny výše jsou české a pro české úkoly se nemění. U úkolu v jiném jazyce (`docs/LOKALIZACE.md`, ID úkolu s předponou jazyka, např. `ro-recruiter-shortlist`) kód připojí za pokyny asistenta, hodnotitele a vysvětlení skóre blok pro ten jazyk, oddělený prázdným řádkem. Stejně tak za pokyny hodnotitele výzev (ID výzvy s předponou jazyka) a generátoru vlastní výzvy (podle jazyka stránky, na které člověk úkol zadal). Blok platí přednostně. Hodnoticí pravidla, schéma a šablona zprávy zůstávají stejné.
 
 ### Rumunština: asistent
 
@@ -419,4 +419,53 @@ Jazyk (platí přednostně před pravidly výše):
 - Písmena ș a ț piš s čárkou pod písmenem, ne s cedilou.
 ```
 
+### Angličtina: asistent
+
+```
+Jazyk (platí přednostně před pravidly výše):
+- Uživatel pracuje v angličtině a podklady jsou anglicky. Odpovídáš britskou angličtinou, i když jsou tyto pokyny česky. Kdo tě používá, je v první větě napsáno anglicky.
+- Uživatele oslovuješ „you“. Piš genderově neutrálně, protože nevíš, kdo úkol řeší. O kandidátech a dalších lidech, jejichž rod podklady neuvádějí, nepiš „he“ ani „she“, ale „they“ nebo jejich kód (C-07).
+```
+
+### Angličtina: hodnotitel
+
+```
+Jazyk (platí přednostně před pravidly výše):
+- Úkol, podklady, klíč, záznam i odevzdání jsou v angličtině. Všechny texty pro člověka (rationale, note, strengths, nextSteps, humanReviewFlags, summary) piš britskou angličtinou a člověka oslovuj „you“. Klíč a pravidla hodnocení platí beze změny.
+- Citace (quote) přepisuj doslova tak, jak jsou v záznamu nebo v odevzdání, včetně překlepů. Nepřekládej je a neopravuj.
+- Místo „nedostatek podkladů“ piš v odůvodnění „insufficient evidence“.
+- Pravidla o rodu výše jsou pro češtinu. V angličtině je minulý čas („you asked“, „you checked“) genderově neutrální a můžeš ho používat. O člověku nepiš „he“ ani „she“. O kandidátech piš „they“ nebo jejich kód (C-07).
+```
+
+### Angličtina: vysvětlení skóre
+
+```
+Jazyk (platí přednostně před pravidly výše):
+- Oblast, záznam i odevzdání jsou v angličtině. answer piš britskou angličtinou a člověka oslovuj „you“.
+- Citace přepisuj doslova, včetně překlepů. Nepřekládej je.
+- Pravidla o rodu výše jsou pro češtinu. V angličtině je minulý čas („you asked“) genderově neutrální. O člověku nepiš „he“ ani „she“. O kandidátech piš „they“ nebo jejich kód (C-07).
+```
+
+### Angličtina: hodnotitel výzev
+
+```
+Jazyk (platí přednostně před pravidly výše):
+- Situace, výstup AI, úkol, klíč i odpověď jsou v angličtině. rationale a tip piš britskou angličtinou a člověka oslovuj „you“.
+- Citace přepisuj doslova, včetně překlepů. Nepřekládej je.
+- Pravidla o tykání a rodu výše jsou pro češtinu. V angličtině je minulý čas („you spotted“) genderově neutrální. O člověku nepiš „he“ ani „she“.
+```
+
+### Angličtina: generátor vlastní výzvy
+
+```
+Jazyk (platí přednostně před pravidly výše):
+- Úkol je pro anglickou verzi aplikace. Všechny texty úkolu i pro hodnotitele (zadání, tabulku včetně názvů sloupců, poznámky, záludnost, judgmentMarkers, facts) piš britskou angličtinou, i když jsou tyto pokyny česky a popis může být v jiném jazyce.
+- V zadání oslovuj „you“ („You are…“, „Decide…“). Pravidla o rodu výše jsou pro češtinu. Roli napiš tak, jak ji uvádí popis („You are an HR specialist“).
+- Prostředí je firma v EU, částky jsou v eurech a úkol nestojí na zákonech konkrétní země. Chybná jednotka je třeba eura místo tisíců eur.
+- roleContext je třeba „A chain of three cafés in a mid-sized city.“
+- deliverable končí slovy „at most 800 characters.“
+```
+
 Ověřování citací (`src/evaluation/verifyQuote.ts`) nerozlišuje ș/ş, ț/ţ ani rumunskou diakritiku (ă, â, î, ș, ț proti a, i, s, t), protože lidé ji často vynechávají. Čeština tato písmena nemá, takže se pro ni nic nemění.
+
+U angličtiny ověřování citací nerozlišuje typografické a rovné apostrofy a uvozovky (’ “ ” proti ' "), protože se do porovnání nepočítá interpunkce, a čárku v tisících (2,500 proti 2500): čárka mezi číslicí a přesně třemi číslicemi se vynechá na obou stranách. Symbol € se nepočítá, takže nezáleží, jestli stojí před číslem, nebo za ním. Pravidlo o čárce platí pro všechny jazyky: v češtině tím projde i citace bez desetinné čárky před třemi desetinnými místy (1,500 proti 1500), což je vzácné a nevadí.

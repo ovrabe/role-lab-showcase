@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Moon, Sun, SunMoon, type LucideIcon } from "lucide-react";
+import { t } from "../i18n";
 
 // "system" follows the operating system (prefers-color-scheme); the other two
 // force a theme through data-theme on <html>, which the color tokens in index.css read.
@@ -30,10 +31,10 @@ function saveThemeChoice(choice: ThemeChoice) {
   }
 }
 
-const themeOptions: { value: ThemeChoice; label: string; icon: LucideIcon }[] = [
-  { value: "system", label: "Podle systému", icon: SunMoon },
-  { value: "light", label: "Světlý", icon: Sun },
-  { value: "dark", label: "Tmavý", icon: Moon },
+const themeOptions: { value: ThemeChoice; icon: LucideIcon }[] = [
+  { value: "system", icon: SunMoon },
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
 ];
 
 // One round icon showing the current theme; a click opens a small menu with the three
@@ -73,6 +74,7 @@ export function ThemeToggle() {
 
   const current = themeOptions.find((option) => option.value === choice) ?? themeOptions[0];
   const CurrentIcon = current.icon;
+  const text = t().theme;
 
   return (
     <div ref={wrapperRef} className="relative">
@@ -82,8 +84,8 @@ export function ThemeToggle() {
         onClick={() => setIsOpen((open) => !open)}
         aria-haspopup="menu"
         aria-expanded={isOpen}
-        aria-label={`Vzhled: ${current.label}`}
-        title="Vzhled"
+        aria-label={text.current(text[current.value])}
+        title={text.title}
         className="grid place-items-center size-10 rounded-full text-ink-muted hover:text-ink hover:bg-surface aria-expanded:bg-surface aria-expanded:text-ink"
       >
         <CurrentIcon aria-hidden="true" size={18} strokeWidth={2} />
@@ -91,10 +93,10 @@ export function ThemeToggle() {
       {isOpen && (
         <div
           role="menu"
-          aria-label="Vzhled"
+          aria-label={text.title}
           className="rl-rise absolute top-full right-0 mt-2 z-40 min-w-44 rounded-card border border-line bg-surface p-1 shadow-[var(--shadow-floating)]"
         >
-          {themeOptions.map(({ value, label, icon: Icon }) => (
+          {themeOptions.map(({ value, icon: Icon }) => (
             <button
               key={value}
               type="button"
@@ -106,7 +108,7 @@ export function ThemeToggle() {
               className="w-full flex items-center gap-3 rounded-chip px-3 py-2 text-sm text-left text-ink hover:bg-paper focus-visible:bg-paper aria-checked:font-semibold"
             >
               <Icon aria-hidden="true" size={16} strokeWidth={2} />
-              <span className="flex-1 whitespace-nowrap">{label}</span>
+              <span className="flex-1 whitespace-nowrap">{text[value]}</span>
               {choice === value && <Check aria-hidden="true" size={16} strokeWidth={2.5} />}
             </button>
           ))}

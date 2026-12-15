@@ -16,7 +16,8 @@ import { countCustomTask } from "./statsHandler.js";
 const IdRequest = z.object({ id: z.string().regex(/^[A-Za-z0-9_-]{12}$/) });
 
 export type ShareStatus = "none" | "pending" | "approved" | "rejected";
-export type CustomTaskStatusResponse = { kind: "missing" } | { kind: "ok"; status: ShareStatus; task?: PublicGeneratedTask };
+// locale comes with the task, so a colleague's page starts it in its own language (en-custom-<id>).
+export type CustomTaskStatusResponse = { kind: "missing" } | { kind: "ok"; status: ShareStatus; task?: PublicGeneratedTask; locale?: "cs" | "en" };
 
 const statusOf = (record: StoredCustomTask): ShareStatus => record.share?.status ?? "none";
 
@@ -36,7 +37,7 @@ export async function handleCustomTaskStatus(request: Request, { limiter, custom
   const record = await customTasks.load(id);
   if (!record) return json({ kind: "missing" } satisfies CustomTaskStatusResponse);
   const status = statusOf(record);
-  return json({ kind: "ok", status, ...(status === "approved" ? { task: publicPart(record.task) } : {}) } satisfies CustomTaskStatusResponse);
+  return json({ kind: "ok", status, ...(status === "approved" ? { task: publicPart(record.task), locale: record.locale ?? "cs" } : {}) } satisfies CustomTaskStatusResponse);
 }
 
 /** The author's backlog item: only what the person saw in the task, never the trap or the key. */

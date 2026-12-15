@@ -8,6 +8,7 @@ import { recordChallenge, recordFromResult } from "../challenges/challengeProgre
 import { Markdown } from "../components/Markdown";
 import { skillGoals, skillNames } from "../roles/skillNames";
 import { track } from "../ai/track";
+import { t } from "../i18n";
 
 type ChallengeScreenProps = {
   challenge: ChallengeConfig;
@@ -52,37 +53,39 @@ export function ChallengeScreen({ challenge, aiStatus, backend, onBack }: Challe
 
   const outcome = phase.name === "done" ? phase.outcome : null;
 
+  const text = t().challenge;
+
   return (
     <article className="max-w-3xl mx-auto space-y-6">
       <header>
         <p className="text-sm font-semibold text-accent">
-          Krátká výzva · {skillNames[challenge.skill]} · asi {challenge.minutes} minut
+          {text.heading(skillNames()[challenge.skill], challenge.minutes)}
         </p>
         <h1 className="mt-1">{challenge.title}</h1>
         {/* The goal in plain words: the task itself is at the bottom, and a person who skims saw only a stranger's request and a weak answer. */}
         <p className="mt-3 text-ink-muted">
-          Přečti si situaci a odpověď AI. Pak splň úkol níže. <span className="font-semibold text-ink">Procvičíš si, jak</span>{" "}
-          {skillGoals[challenge.skill]}
+          {text.intro} <span className="font-semibold text-ink">{text.youWillPractise}</span>{" "}
+          {skillGoals()[challenge.skill]}
         </p>
       </header>
 
       <section aria-labelledby="situation-heading" className="card space-y-3">
-        <h2 id="situation-heading">Situace</h2>
+        <h2 id="situation-heading">{text.situation}</h2>
         <Markdown text={challenge.situation} headingLevel={3} />
       </section>
 
       <section aria-labelledby="ai-output-heading" className="card space-y-3 border-l-4 border-l-accent">
-        <h2 id="ai-output-heading">Co vrátila AI</h2>
+        <h2 id="ai-output-heading">{text.aiOutput}</h2>
         <Markdown text={challenge.aiOutput} headingLevel={3} />
       </section>
 
       <section aria-labelledby="answer-heading" className="space-y-2">
-        <h2 id="answer-heading">Úkol</h2>
+        <h2 id="answer-heading">{text.task}</h2>
         <p>{challenge.task}</p>
         {phase.name === "answering" ? (
           <>
             <label htmlFor="challenge-answer" className="sr-only">
-              Tvoje odpověď
+              {text.yourAnswer}
             </label>
             <textarea
               id="challenge-answer"
@@ -90,7 +93,7 @@ export function ChallengeScreen({ challenge, aiStatus, backend, onBack }: Challe
               onChange={(event) => setAnswer(event.target.value)}
               maxLength={maxAnswerChars}
               rows={8}
-              placeholder="Tvoje odpověď…"
+              placeholder={text.placeholder}
               className="w-full rounded-control border border-line bg-surface p-3 text-base"
             />
             <div className="flex flex-wrap items-center gap-3">
@@ -100,27 +103,27 @@ export function ChallengeScreen({ challenge, aiStatus, backend, onBack }: Challe
                 disabled={!canSubmit}
                 className="rl-submit-sweep rounded-full px-6 py-2.5 font-semibold disabled:opacity-50"
               >
-                Odevzdat odpověď
+                {text.submit}
               </button>
               <p className="text-sm text-ink-muted">
                 {aiStatus !== "available"
-                  ? "Hodnocení výzev běží jen v publikované stránce nebo na webu."
+                  ? text.unavailable
                   : trimmedLength < minAnswerChars
-                    ? `Napiš aspoň ${minAnswerChars} znaků.`
-                    : "Hodnocení obvykle trvá do půl minuty."}
+                    ? text.tooShort(minAnswerChars)
+                    : text.howLong}
               </p>
             </div>
           </>
         ) : (
           // Once submitted, the answer is what is being judged: shown as text, no longer editable.
           <div className="card space-y-2">
-            <h3 className="text-base">Tvoje odpověď</h3>
+            <h3 className="text-base">{text.yourAnswer}</h3>
             <p className="whitespace-pre-wrap">{answer.trim()}</p>
           </div>
         )}
         {phase.name === "evaluating" && (
           <p role="status" className="text-ink-muted">
-            Hodnotím odpověď, obvykle to trvá do půl minuty…
+            {text.evaluating}
           </p>
         )}
       </section>
@@ -131,26 +134,27 @@ export function ChallengeScreen({ challenge, aiStatus, backend, onBack }: Challe
       </div>
 
       <button type="button" onClick={onBack} className="rounded-full border border-line px-5 py-2">
-        Všechny výzvy
+        {text.all}
       </button>
     </article>
   );
 }
 
 function OutcomeProblem({ outcome, onRetry }: { outcome: Exclude<ChallengeOutcome, { kind: "ok" }>; onRetry: () => void }) {
+  const text = t().challenge;
   const message =
     outcome.kind === "error"
-      ? outcome.handling.message || "Hodnocení se přerušilo."
+      ? outcome.handling.message || text.interrupted
       : outcome.kind === "missing_key"
-        ? "K této výzvě chybí klíč hodnotitele, takže ji teď nejde ohodnotit."
-        : "Odpověď hodnotitele nešla použít. Zkus to prosím znovu.";
+        ? text.missingKey
+        : text.unusableReply;
   const canRetry = outcome.kind === "invalid" || (outcome.kind === "error" && outcome.handling.offerRetry);
   return (
     <div role="alert" className="rounded-control bg-notice text-notice-ink p-4 space-y-2">
       <p>{message}</p>
       {canRetry && (
         <button type="button" onClick={onRetry} className="rounded-full border border-line px-4 py-1.5 font-semibold">
-          Zkusit znovu
+          {t().common.retry}
         </button>
       )}
     </div>

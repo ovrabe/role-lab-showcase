@@ -1,18 +1,20 @@
 import type { RoleConfig } from "../roles/roleSchema";
+import { t } from "../i18n";
 
-const formatThreshold = (value: number) => value.toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const formatThreshold = (value: number) => value.toLocaleString(t().locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // The public rubric of one role (docs/SPEC.md, sections 4.6 and 5): dimensions with their
 // level descriptions, the level thresholds and the cap rule, all read from the role config.
 export function RoleRubric({ role }: { role: RoleConfig }) {
   const levels = [...role.levels].sort((a, b) => a.level - b.level);
 
+  const text = t().rubric;
+
   return (
     <>
-      <h2 className="mb-3">Pět oblastí</h2>
+      <h2 className="mb-3">{text.areas}</h2>
       <p className="mb-4">
-        Každou oblast hodnotíme na stupnici 1 až 4. Každé skóre musí být doložené citací z konverzace nebo z
-        odevzdaného výsledku.
+        {text.areasIntro}
       </p>
       <div className="mb-8 space-y-4">
         {role.rubric.map((dimension) => (
@@ -33,13 +35,12 @@ export function RoleRubric({ role }: { role: RoleConfig }) {
         ))}
       </div>
 
-      <h2 className="mb-3">Jak vzniká celková úroveň</h2>
+      <h2 className="mb-3">{text.levelTitle}</h2>
       <p className="mb-4">
-        Celkovou úroveň nepočítá model, ale pevná pravidla v aplikaci. Díky tomu jsou průhledná a nemění se s
-        náladou modelu.
+        {text.levelIntro}
       </p>
       <div className="card mb-8">
-        <p className="mb-3">Spočítá se průměr pěti skóre a podle těchto prahů se převede na úroveň:</p>
+        <p className="mb-3">{text.thresholds}</p>
         {/* Same layout as the scores above: the number is a value (level 1), so no dot. */}
         <ol className="mb-4 space-y-1.5">
           {levels.map((level, index) => (
@@ -50,8 +51,8 @@ export function RoleRubric({ role }: { role: RoleConfig }) {
                 <span className="text-ink-muted tabular-nums">
                   {/* The lowest level has threshold 0, so it is described by where the next level starts. */}
                   {level.minAverage === 0 && levels[index + 1]
-                    ? `pod průměrem ${formatThreshold(levels[index + 1].minAverage)}`
-                    : `od průměru ${formatThreshold(level.minAverage)}`}
+                    ? text.below(formatThreshold(levels[index + 1].minAverage))
+                    : text.from(formatThreshold(level.minAverage))}
                 </span>
                 : {level.description}
               </span>
@@ -60,7 +61,7 @@ export function RoleRubric({ role }: { role: RoleConfig }) {
         </ol>
         {/* The config's own wording states the rule and the reason in full. */}
         <p className="rounded-control bg-notice text-notice-ink px-4 py-3">
-          <span className="font-semibold">Platí strop:</span> {role.capRule.description}
+          <span className="font-semibold">{text.cap}</span> {role.capRule.description}
         </p>
       </div>
     </>

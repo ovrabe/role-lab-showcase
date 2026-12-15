@@ -1,6 +1,7 @@
 import type { ChallengeConfig } from "./challengeSchema";
 import { loadChallengeProgress } from "./challengeProgress";
 import { pragueDay } from "./dailyChallenge";
+import { t } from "../i18n";
 
 type DailyChallengeCardProps = {
   challenge: ChallengeConfig | null;
@@ -12,6 +13,7 @@ type DailyChallengeCardProps = {
 /** The home page's offer of a few minutes of practice: today's challenge and the way to all of them. */
 export function DailyChallengeCard({ challenge, totalCount, onStart, onOpenMap }: DailyChallengeCardProps) {
   if (!challenge) return null;
+  const text = t().home.daily;
   const today = pragueDay(new Date());
   const doneToday = loadChallengeProgress().records.find(
     (record) => record.challengeId === challenge.id && pragueDay(new Date(record.completedAt)) === today,
@@ -27,7 +29,7 @@ export function DailyChallengeCard({ challenge, totalCount, onStart, onOpenMap }
       >
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold text-accent">
-            Výzva dne · asi {challenge.minutes} minut{doneToday ? ` · hotovo ${doneToday.score} / 4` : ""}
+            {text.label(challenge.minutes, doneToday?.score ?? null)}
           </span>
           <span id="daily-heading" className="block font-semibold truncate">{challenge.title}</span>
         </span>
@@ -39,7 +41,7 @@ export function DailyChallengeCard({ challenge, totalCount, onStart, onOpenMap }
         onClick={onOpenMap}
         className="ml-auto sm:ml-0 inline-flex min-h-6 items-center gap-1 text-sm text-ink-muted hover:text-ink underline-offset-4 hover:underline"
       >
-        Všechny výzvy ({totalCount})
+        {text.all(totalCount)}
         <span aria-hidden="true">›</span>
       </button>
     </section>

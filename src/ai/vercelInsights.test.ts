@@ -32,4 +32,17 @@ describe("sanitizeUrl", () => {
   it("survives a broken address", () => {
     expect(sanitizeUrl("::")).toBe("/");
   });
+
+  it("masks a custom id in hand-made addresses with mixed language words or prefixes", () => {
+    const base = "https://role-lab-gamma.vercel.app";
+    for (const [path, masked] of [
+      ["/ukol/en-custom-e12MYcMAHwTT", "/ukol/vlastni"],
+      ["/role/en-custom-e12MYcMAHwTT", "/ukol/vlastni"],
+      ["/ro/ukol/custom-e12MYcMAHwTT", "/ukol/vlastni"],
+      ["/en/ukol/en-custom-e12MYcMAHwTT", "/en/task/custom"],
+      ["/en/vlastni-vyzva/e12MYcMAHwTT", "/en/custom-task/shared"],
+    ]) {
+      expect(sanitizeUrl(base + path)).toBe(base + masked);
+    }
+  });
 });

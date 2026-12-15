@@ -1,0 +1,16 @@
+{
+  "id": "decompose-tender",
+  "skill": "decomposition",
+  "order": 3,
+  "title": "Bid for a public contract",
+  "minutes": 5,
+  "situation": "A company is submitting a bid in a public tender for managed IT services. The tender documentation is 40 pages long and the deadline is in ten days. The contracting authority scores price (60%) and quality of the solution (40%) and requires an exact outline of the bid.\n\nA colleague sent the AI the whole documentation with the request:\n\n> Write the bid.",
+  "aiOutput": "**Bid for managed IT services**\n\nOur company has many years of experience in managing IT infrastructure. We offer comprehensive services, a professional approach and modern technology. Our team consists of experienced experts who will ensure the smooth running of your systems. We guarantee high quality and a competitive price.\n\nWe look forward to working with you.",
+  "task": "Break the preparation of the bid into steps: write the order in which you will work with the AI and what you want from the AI in each step.",
+  "rubric": {
+    "1": "Asks for a longer or better bid, but does not split the task.",
+    "2": "Splits the task into a few steps, but the steps are general or there is no check of intermediate results.",
+    "3": "The steps are in a sensible order and for most of them it is clear what the AI should return.",
+    "4": "The steps are in a sensible order, each has a clear output, there is a check between steps and the conclusion rests on the intermediate results."
+  }
+}

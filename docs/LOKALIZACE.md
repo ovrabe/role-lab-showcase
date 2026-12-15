@@ -31,6 +31,26 @@ Před každým krokem ukázat autorovi krátký plán, po každém se zastavit.
 3. **Revize** rodilým mluvčím a vydání 3.1.0 postupem `/rc`.
 4. **Angličtina.** Zbytek rozhraní, všech 9 rolí, 15 výzev, přepínač „CS | EN“ v hlavičce (podle jazyka prohlížeče při první návštěvě), adresy `/en/…`. Vydání 3.2.0.
 
+## Angličtina: rozhodnuto 14. 12. 2026
+
+Rumunština vyšla 14. 12. 2026 jako 3.1.0 (beta, bez revize rodilým mluvčím).
+
+- **Trh:** mezinárodní firma v EU, částky v eurech, bez zákonů konkrétní země. Záludnosti, které stojí na českém zákoně nebo svátcích (např. výpovědní lhůta u recruitera), se přepíšou tak, aby fakt stál v podkladech (např. výpovědní lhůta ze smlouvy kandidáta). Poměry čísel zůstanou.
+- **Vydání po částech:** **3.2.0** anglické rozhraní, přepínač „CS | EN“ a první tři role (AI tech lead, projektový manažer, recruiter); **3.3.0** zbylých šest rolí a 15 výzev.
+- **Bez štítku Beta.**
+- **Jen česky zůstane** admin a scénář pro testery (`/testovani`). Přeloží se i O projektu, Jak vznikl, Co je nového a vlastní výzva.
+- **Jen webová verze**, stejně jako rumunština. Ukázky pro náhled v claude.ai se nepřekládají, jen silné vzorové pokusy a kalibrační pokusy.
+
+Kroky (každý v nové session, po každém zastávka a commit na větvi `lokalizace`):
+
+- **4a. Rozhraní:** adresy `/en/…` pro všechny obrazovky a přepínač (Opus); zbylé texty do slovníku a anglický slovník (Sonnet). Čeština beze změny.
+- **4b. Obsah prvních tří rolí:** role, úkoly, podklady a klíče, přepočítaná fakta, test jako u rumunštiny (Opus).
+- **4c. Pokyny pro AI:** anglické jazykové bloky pro asistenta, hodnotitele, vysvětlení skóre, hodnotitele výzev a generátor vlastní výzvy (Opus).
+- **4d. Kalibrační a silné pokusy** prvních tří rolí (Sonnet), pak kalibrace přes Batch API (před spuštěním říct cenu).
+- **4e. Vydání 3.2.0** postupem `/rc`.
+- Pak 3.3.0: zbylé role stejným postupem.
+- **Změna 15. 12. 2026 (rozhodnutí autora):** všech 15 výzev se přeložilo už do 3.2.0 (`data/i18n/en/challenges/`, `evaluator-data/i18n/en/challenges/`, ID s předponou `en-` jako u úkolů). Ve 3.3.0 zbývá šest rolí.
+
 ## Na co si dát pozor
 
 - **Pokyny** asistenta a hodnotitele říkají „piš česky“ a mají pravidla o českém rodu. Neupravovat je; přidat blok pro daný jazyk, který platí přednostně (rumunsky: tykání „tu“, neutrální formulace). České chování musí zůstat beze změny.

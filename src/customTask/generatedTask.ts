@@ -1,3 +1,4 @@
+import type { Locale } from "../i18n/locale.js";
 import { withoutInvisible } from "../text/invisibleCharacters.js";
 import { z } from "zod";
 
@@ -54,10 +55,11 @@ export const customCharLimit = 800;
  * The model words it in many ways ("Nejvýš", "maximálně", another number); a whole task is not
  * thrown away for that, the wording is fixed here instead.
  */
-export function withCharLimit(deliverable: string): string {
-  const limit = `nejvýš ${customCharLimit} znaků`;
+export function withCharLimit(deliverable: string, locale: Locale = "cs"): string {
+  const limit = locale === "en" ? `at most ${customCharLimit} characters` : `nejvýš ${customCharLimit} znaků`;
   // The number starts with a digit: "\s+[\d\s]+\s+" let a long run of spaces split three ways.
-  const stated = /(nejvýš|maximálně|max\.)\s+\d[\d\s\u00a0]*?\s*znaků/i;
+  const stated =
+    locale === "en" ? /(at most|up to|maximum of|max\.)\s+\d[\d,\s\u00a0]*?\s*characters/i : /(nejvýš|maximálně|max\.)\s+\d[\d\s\u00a0]*?\s*znaků/i;
   // Keep a capital letter where the limit starts a sentence.
   if (stated.test(deliverable)) return deliverable.replace(stated, (found) => (found[0] === found[0].toUpperCase() ? limit[0].toUpperCase() + limit.slice(1) : limit));
   // Trailing punctuation cut by a loop, not /[.,;:]*$/, which slows down on long runs of dots.
@@ -80,10 +82,10 @@ function withoutInvisibleDeep(value: unknown): unknown {
   return value;
 }
 
-export function checkGeneratedTask(raw: unknown): CheckResult {
+export function checkGeneratedTask(raw: unknown, locale: Locale = "cs"): CheckResult {
   const parsed = GeneratedTask.safeParse(withoutInvisibleDeep(raw));
   if (!parsed.success) return { ok: false, problems: parsed.error.issues.slice(0, 5).map((issue) => `schema: ${issue.path.join(".")}`) };
-  const task = { ...parsed.data, brief: { ...parsed.data.brief, deliverable: withCharLimit(parsed.data.brief.deliverable) } };
+  const task = { ...parsed.data, brief: { ...parsed.data.brief, deliverable: withCharLimit(parsed.data.brief.deliverable, locale) } };
   const problems: string[] = [];
 
   const [header, ...rows] = parseSimpleCsv(task.table.csv);

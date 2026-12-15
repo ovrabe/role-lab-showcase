@@ -111,7 +111,7 @@ export function StrongExampleSection({ role, evaluation }: { role: RoleConfig; e
                   <ul className="space-y-1 text-ink-muted">
                     {dimension.quotes.map((quote) => (
                       <li key={`${quote.place}-${quote.quote}`}>
-                        „{quote.quote}“ ({describeEvidencePlace(quote.place)})
+                        {t().result.quoted(quote.quote)} ({describeEvidencePlace(quote.place)})
                       </li>
                     ))}
                   </ul>

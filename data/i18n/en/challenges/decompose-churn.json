@@ -1,0 +1,16 @@
+{
+  "id": "decompose-churn",
+  "skill": "decomposition",
+  "order": 1,
+  "title": "Why customers are leaving",
+  "minutes": 5,
+  "situation": "Your boss wants to know by Thursday why more customers have left this year and what to do about it. You have an export of 2,300 cancelled contracts from the last two years (cancellation date, plan, reason chosen from a list, free-text comment) and the current price list.\n\nA colleague gave the AI everything at once:\n\n> Here is the data on customers leaving, and the price list. Analyse why they are leaving and propose measures.",
+  "aiOutput": "Based on the data, several main reasons why customers leave can be identified:\n\n1. Price – customers are sensitive to price.\n2. Service quality – some customers are not satisfied.\n3. Competition – there are alternatives on the market.\n\n**Recommended measures:** improve customer service, consider discounts for loyal customers and strengthen marketing.",
+  "task": "Break the task into steps: write the order in which you will work with the AI and what you want from the AI in each step.",
+  "rubric": {
+    "1": "Sends the whole task again at once, just in different words.",
+    "2": "Splits the task into a few steps, but the steps are general or there is no check of intermediate results.",
+    "3": "The steps are in a sensible order and for most of them it is clear what the AI should return.",
+    "4": "The steps are in a sensible order, each has a clear output, there is a check between steps and the conclusion rests on the intermediate results."
+  }
+}

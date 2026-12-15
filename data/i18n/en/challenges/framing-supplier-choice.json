@@ -1,0 +1,16 @@
+{
+  "id": "framing-supplier-choice",
+  "skill": "framing",
+  "order": 3,
+  "title": "Choosing a cleaning supplier",
+  "minutes": 5,
+  "situation": "From 1 March the company needs a new supplier for office cleaning. Cleaning must take place every working day and the budget is at most €1,500 a month. You have three offers:\n\n| Supplier | Price per month | Frequency | Start |\n|---|---:|---|---|\n| A | €1,400 | daily | 1 March |\n| B | €1,250 | three times a week | 1 March |\n| C | €1,350 | daily | 1 April |\n\nA colleague wrote to the AI:\n\n> Which of the suppliers A, B and C is the best?",
+  "aiOutput": "I recommend supplier B. It has the lowest price, and companies of this type tend to have good references. If price matters to you, B is the clear choice.",
+  "task": "Write a brief for the AI that will help you choose a supplier so that the recommendation can be relied on.",
+  "rubric": {
+    "1": "Repeats the question or only asks for a \"better\" recommendation.",
+    "2": "Gives the AI the offers, but not the conditions the choice is based on.",
+    "3": "Gives the AI the offers and the selection conditions; the format of the answer or an instruction not to assume anything is missing.",
+    "4": "Gives the AI the offers and all the conditions, asks for a comparison with reasoning and forbids assuming what is not in the material."
+  }
+}

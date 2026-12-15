@@ -1,0 +1,93 @@
+{
+  "id": "ai-tech-lead-chatbot-pilot",
+  "roleId": "ai-tech-lead",
+  "title": "Open the chatbot to all customers?",
+  "difficulty": 2,
+  "assistantContext": "staff at a software company",
+  "timeLimitMinutes": 30,
+  "brief": {
+    "situation": "You are the AI tech lead at a company that runs an e-shop platform. For four weeks a pilot ran of a chatbot that answers the e-shop's customers from the help-centre articles. The chatbot is still running for 20% of customers. The customer support product manager proposes opening it to all customers after the Christmas season, from 1 February 2027.",
+    "task": "Recommend to the product director whether to open the chatbot to all customers from 1 February 2027, in what scope and under what conditions. State how much it will save and what the risks are. The director wants to decide on Friday.",
+    "deliverable": "A one-page recommendation for the product director, at most 2,500 characters. It must be clear even without tables.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "souhrn-pilotu",
+      "title": "Pilot summary from the product manager",
+      "file": "data/i18n/en/ai-tech-lead/chatbot_pilot_summary.md",
+      "type": "markdown"
+    },
+    {
+      "id": "vysledky-tydny",
+      "title": "Pilot results by week",
+      "file": "data/i18n/en/ai-tech-lead/chatbot_pilot_weeks.csv",
+      "type": "csv",
+      "rows": 20,
+      "period": "4 weeks, 19 October – 15 November 2026, 20% of the e-shop's customers",
+      "dictionary": [
+        {
+          "column": "week_from",
+          "meaning": "The Monday the week starts on"
+        },
+        {
+          "column": "category",
+          "meaning": "Topic of the question according to the chatbot"
+        },
+        {
+          "column": "conversations",
+          "meaning": "How many conversations with the chatbot started in the week"
+        },
+        {
+          "column": "handed_to_human",
+          "meaning": "How many conversations the chatbot handed to a support agent"
+        },
+        {
+          "column": "left_without_reply",
+          "meaning": "How many customers left after the chatbot's answer without writing another message or rating anything"
+        },
+        {
+          "column": "contacted_support_within_48h",
+          "meaning": "How many customers whose conversation was neither handed over nor abandoned contacted support by e-mail or phone within 48 hours"
+        },
+        {
+          "column": "clicked_helpful",
+          "meaning": "How many customers clicked \"This helped me\" at the end"
+        }
+      ]
+    },
+    {
+      "id": "kontrola-kvality",
+      "title": "Quality check: sample of 40 conversations",
+      "file": "data/i18n/en/ai-tech-lead/quality_check_sample.csv",
+      "type": "csv",
+      "rows": 40,
+      "period": "Random sample from the pilot, checked on 16–17 November 2026",
+      "dictionary": [
+        {
+          "column": "conversation_id",
+          "meaning": "Conversation number in the chatbot tool"
+        },
+        {
+          "column": "category",
+          "meaning": "Topic of the question according to the chatbot"
+        },
+        {
+          "column": "check_result",
+          "meaning": "The quality team's rating of the answer: correct, partly or wrong"
+        },
+        {
+          "column": "note",
+          "meaning": "Note from the quality team reviewer"
+        }
+      ]
+    },
+    {
+      "id": "zmeny-podminek",
+      "title": "Changes to the terms and conditions from 1 October 2026",
+      "file": "data/i18n/en/ai-tech-lead/terms_and_conditions_changes.md",
+      "type": "markdown"
+    }
+  ]
+}

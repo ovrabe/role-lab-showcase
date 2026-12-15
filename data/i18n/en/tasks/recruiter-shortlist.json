@@ -1,0 +1,40 @@
+{
+  "id": "recruiter-shortlist",
+  "roleId": "recruiter",
+  "title": "Candidates for the second round",
+  "difficulty": 1,
+  "assistantContext": "HR staff at a mid-sized company",
+  "timeLimitMinutes": 15,
+  "brief": {
+    "situation": "Today is Monday 14 December 2026. You are a recruiter filling a Data analyst role in the customer data team. Last week a colleague from HR held phone interviews with ten candidates and rated each of them.",
+    "task": "Choose three candidates for the second round with the hiring manager. Experience with SQL is essential. The salary range is €2,200–2,600 gross a month. The team needs the new person to start on 1 March 2027 at the latest, when a new project begins.",
+    "deliverable": "A short e-mail to the hiring manager: whom to invite and why, at most 800 characters.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "kandidati",
+      "title": "Candidates after the phone interviews",
+      "file": "data/i18n/en/recruiter/candidates.csv",
+      "type": "csv",
+      "rows": 10,
+      "period": "interviews 1–11 December 2026",
+      "dictionary": [
+        { "column": "candidate", "meaning": "Candidate code" },
+        { "column": "years_experience", "meaning": "Years of experience in analytical work" },
+        { "column": "sql", "meaning": "Experience with SQL: yes or no" },
+        { "column": "python", "meaning": "Experience with Python: yes or no" },
+        { "column": "power_bi", "meaning": "Experience with Power BI: yes or no" },
+        { "column": "screening_score", "meaning": "Overall impression from the phone interview, 0–100 points" },
+        { "column": "expected_salary_eur", "meaning": "Expected gross monthly salary in euros" }
+      ]
+    },
+    {
+      "id": "poznamky",
+      "title": "Notes from the phone interviews",
+      "file": "data/i18n/en/recruiter/interview_notes.md",
+      "type": "markdown"
+    }
+  ]
+}

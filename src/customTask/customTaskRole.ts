@@ -1,6 +1,8 @@
 import { composeTask, RoleDefinition, type RoleConfig } from "../roles/roleSchema.js";
 import type { EvaluatorKey } from "../evaluation/evaluatorKeySchema.js";
 import { parseSimpleCsv, type GeneratedTask, type PublicGeneratedTask } from "./generatedTask.js";
+import { messagesFor } from "../i18n/index.js";
+import { baseTaskId, taskLocaleOf, type Locale } from "../i18n/locale.js";
 
 /**
  * A generated custom task (docs/SPEC.md, section 14) as the rest of the app sees a task: a
@@ -13,8 +15,15 @@ export const customRoleId = "custom-task";
 const idPrefix = "custom-";
 
 export const isCustomTask = (role: { roleId: string }) => role.roleId === customRoleId;
-export const customTaskConfigId = (customTaskId: string) => `${idPrefix}${customTaskId}`;
-export const customTaskIdOf = (configId: string) => (configId.startsWith(idPrefix) ? configId.slice(idPrefix.length) : null);
+// A task generated on /en is English: its id gets the language prefix like a translated task
+// ("en-custom-<id>"), so the prompts pick their language block from the id alone.
+export const customTaskConfigId = (customTaskId: string, locale: Locale = "cs") =>
+  locale === "cs" ? `${idPrefix}${customTaskId}` : `${locale}-${idPrefix}${customTaskId}`;
+export const customTaskIdOf = (configId: string) => {
+  const base = baseTaskId(configId);
+  return base.startsWith(idPrefix) ? base.slice(idPrefix.length) : null;
+};
+export const customTaskLocaleOf = (configId: string): Locale => taskLocaleOf(configId);
 
 // Paths outside data/, so they can never collide with a real material file.
 const tableFile = (customTaskId: string) => `custom-task/${customTaskId}/tabulka.csv`;
@@ -25,19 +34,21 @@ export function parseCustomRole(content: unknown): RoleDefinition {
   return RoleDefinition.parse(content);
 }
 
-export function composeCustomTask(definition: RoleDefinition, customTaskId: string, task: PublicGeneratedTask): RoleConfig {
+export function composeCustomTask(definition: RoleDefinition, customTaskId: string, task: PublicGeneratedTask, locale: Locale = "cs"): RoleConfig {
+  // The task's own language, not the page's: the server and every page build the same prompts.
+  const texts = messagesFor(locale).customTask.task;
   const rows = parseSimpleCsv(task.table.csv).length - 1;
   const role = composeTask(definition, {
-    id: customTaskConfigId(customTaskId),
+    id: customTaskConfigId(customTaskId, locale),
     roleId: customRoleId,
     title: task.title,
     difficulty: 1,
-    assistantContext: `lidé v roli „${task.roleTitle}“`,
+    assistantContext: texts.assistantContext(task.roleTitle),
     timeLimitMinutes: 15,
     brief: {
       ...task.brief,
-      howToWork: "Můžeš používat AI asistenta. Pracuj s ním jako v běžný den. Hodnotíme výsledek i to, jak s asistentem pracuješ.",
-      dataNote: "Podklady najdeš v záložce Podklady. Do konverzace je můžeš přiložit tlačítkem, vložit jejich část, nebo je nepoužít vůbec.",
+      howToWork: texts.howToWork,
+      dataNote: texts.dataNote,
     },
     materials: [
       {
@@ -65,10 +76,10 @@ export function customMaterialTexts(customTaskId: string, task: PublicGeneratedT
 }
 
 /** The evaluator key in the shape of evaluator-data/*.key.json. Server only: it holds the trap. */
-export function customEvaluatorKey(customTaskId: string, task: GeneratedTask): EvaluatorKey {
+export function customEvaluatorKey(customTaskId: string, task: GeneratedTask, locale: Locale = "cs"): EvaluatorKey {
   const { cell: _cell, ...trap } = task.trap;
   return {
-    roleId: customTaskConfigId(customTaskId),
+    roleId: customTaskConfigId(customTaskId, locale),
     traps: [{ id: "T1_past", ...trap }],
     judgmentMarkers: task.judgmentMarkers,
     facts: task.facts,

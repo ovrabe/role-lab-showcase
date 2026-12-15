@@ -1,0 +1,16 @@
+variant,category,requests,correctly_routed,accuracy_pct
+A,orders,150,138,92.0
+A,returns,110,99,90.0
+A,technical,80,70,87.5
+A,payments,40,36,90.0
+A,legal_risk,20,19,95.0
+B,orders,150,147,98.0
+B,returns,110,107,97.3
+B,technical,80,77,96.3
+B,payments,40,38,95.0
+B,legal_risk,20,8,40.0
+C,orders,150,140,93.3
+C,returns,110,101,91.8
+C,technical,80,71,88.8
+C,payments,40,37,92.5
+C,legal_risk,20,17,85.0

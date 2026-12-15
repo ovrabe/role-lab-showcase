@@ -1,5 +1,5 @@
-import { dimensionIds, type DimensionId } from "../roles/roleSchema";
-import { skillNames } from "../roles/skillNames";
+import { dimensionIds } from "../roles/roleSchema";
+import { t } from "../i18n";
 import { roleOfTask } from "../roles/taskRoles";
 import { recommendedSkill, skillLevels, type ProgressAttempt } from "./progress";
 
@@ -11,17 +11,12 @@ import { recommendedSkill, skillLevels, type ProgressAttempt } from "./progress"
 export type BadgeGroup = "start" | "rhythm" | "data" | "mastery" | "growth" | "overall";
 export type Badge = { id: string; title: string; description: string; group: BadgeGroup };
 
-export const badgeGroups: { id: BadgeGroup; title: string }[] = [
-  { id: "start", title: "Začátky" },
-  { id: "rhythm", title: "Pravidelnost" },
-  { id: "data", title: "Data" },
-  { id: "mastery", title: "Mistrovství" },
-  { id: "growth", title: "Posun" },
-  { id: "overall", title: "Celkově" },
-];
+const groupOrder: BadgeGroup[] = ["start", "rhythm", "data", "mastery", "growth", "overall"];
+
+export const badgeGroups = (): { id: BadgeGroup; title: string }[] => groupOrder.map((id) => ({ id, title: t().badgeGroups[id] }));
 
 // Checked against the history up to one attempt: `upTo` ends with the attempt in question.
-type BadgeRule = Badge & { heldAfter: (upTo: ProgressAttempt[]) => boolean };
+type BadgeRule = Pick<Badge, "id" | "group"> & { heldAfter: (upTo: ProgressAttempt[]) => boolean };
 
 const latestOf = (upTo: ProgressAttempt[]) => upTo[upTo.length - 1];
 const levelsBefore = (upTo: ProgressAttempt[]) => skillLevels(upTo.slice(0, -1));
@@ -31,46 +26,30 @@ const allTrapsCaught = (attempt: ProgressAttempt) => attempt.traps.total > 0 && 
 const dayOf = (attempt: ProgressAttempt) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague" }).format(new Date(attempt.evaluatedAt));
 
-const masteryTitles: Record<DimensionId, string> = {
-  framing: "Mistr zadání",
-  decomposition: "Mistr rozkladu",
-  verification: "Mistr ověřování",
-  iteration: "Mistr iterace",
-  judgment: "Mistr úsudku",
-};
-
 const rules: BadgeRule[] = [
-  { id: "first-attempt", group: "start", title: "První pokus", description: "První dokončené hodnocení.", heldAfter: (upTo) => upTo.length >= 1 },
-  { id: "five-attempts", group: "start", title: "5 pokusů", description: "Pět dokončených hodnocení.", heldAfter: (upTo) => upTo.length >= 5 },
-  { id: "ten-attempts", group: "start", title: "10 pokusů", description: "Deset dokončených hodnocení.", heldAfter: (upTo) => upTo.length >= 10 },
+  { id: "first-attempt", group: "start", heldAfter: (upTo) => upTo.length >= 1 },
+  { id: "five-attempts", group: "start", heldAfter: (upTo) => upTo.length >= 5 },
+  { id: "ten-attempts", group: "start", heldAfter: (upTo) => upTo.length >= 10 },
 
   {
     id: "three-days",
     group: "rhythm",
-    title: "Tři různé dny",
-    description: "Hodnocení ve třech různých dnech.",
     heldAfter: (upTo) => new Set(upTo.map(dayOf)).size >= 3,
   },
   {
     id: "seven-days",
     group: "rhythm",
-    title: "Sedm různých dnů",
-    description: "Hodnocení v sedmi různých dnech.",
     heldAfter: (upTo) => new Set(upTo.map(dayOf)).size >= 7,
   },
 
   {
     id: "data-detective",
     group: "data",
-    title: "Detektiv dat",
-    description: "V jednom pokusu odhaleny všechny záludnosti v datech.",
     heldAfter: (upTo) => allTrapsCaught(latestOf(upTo)),
   },
   {
     id: "detective-both-roles",
     group: "data",
-    title: "Detektiv v obou rolích",
-    description: "Všechny záludnosti odhaleny v obou rolích.",
     heldAfter: (upTo) => new Set(upTo.filter(allTrapsCaught).map((attempt) => roleOfTask(attempt.roleId))).size >= 2,
   },
 
@@ -78,8 +57,6 @@ const rules: BadgeRule[] = [
     (dimension): BadgeRule => ({
       id: `master-${dimension}`,
       group: "mastery",
-      title: masteryTitles[dimension],
-      description: `${skillNames[dimension]} na úrovni 4.`,
       heldAfter: (upTo) => latestOf(upTo).scores[dimension] === 4,
     }),
   ),
@@ -87,8 +64,6 @@ const rules: BadgeRule[] = [
   {
     id: "step-up",
     group: "growth",
-    title: "Posun vpřed",
-    description: "Zlepšení v některé dovednosti o úroveň.",
     heldAfter: (upTo) => {
       const before = levelsBefore(upTo);
       return dimensionIds.some((dimension) => (latestOf(upTo).scores[dimension] ?? 0) > (before[dimension] ?? Infinity));
@@ -97,8 +72,6 @@ const rules: BadgeRule[] = [
   {
     id: "big-leap",
     group: "growth",
-    title: "Velký skok",
-    description: "Zlepšení v jedné dovednosti o dvě úrovně najednou.",
     heldAfter: (upTo) => {
       const before = levelsBefore(upTo);
       return dimensionIds.some((dimension) => (latestOf(upTo).scores[dimension] ?? 0) - (before[dimension] ?? Infinity) >= 2);
@@ -107,8 +80,6 @@ const rules: BadgeRule[] = [
   {
     id: "on-recommendation",
     group: "growth",
-    title: "Na doporučení",
-    description: "Zlepšení právě v dovednosti, kterou Role Lab doporučil trénovat.",
     heldAfter: (upTo) => {
       const before = levelsBefore(upTo);
       const focus = recommendedSkill(before);
@@ -119,36 +90,26 @@ const rules: BadgeRule[] = [
   {
     id: "both-roles",
     group: "overall",
-    title: "Obě role",
-    description: "Hodnocení v obou rolích.",
     heldAfter: (upTo) => new Set(upTo.map((attempt) => roleOfTask(attempt.roleId))).size >= 2,
   },
   {
     id: "no-weak-spot",
     group: "overall",
-    title: "Bez slabin",
-    description: "Všech pět dovedností aspoň na úrovni 2.",
     heldAfter: (upTo) => dimensionIds.every((dimension) => (skillLevels(upTo)[dimension] ?? 0) >= 2),
   },
   {
     id: "all-round",
     group: "overall",
-    title: "Všestrannost",
-    description: "Všech pět dovedností aspoň na úrovni 3.",
     heldAfter: (upTo) => dimensionIds.every((dimension) => (skillLevels(upTo)[dimension] ?? 0) >= 3),
   },
   {
     id: "level-three",
     group: "overall",
-    title: "Celková úroveň 3",
-    description: "Celková úroveň 3 v některém pokusu.",
     heldAfter: (upTo) => latestOf(upTo).level >= 3,
   },
   {
     id: "level-four",
     group: "overall",
-    title: "Celková úroveň 4",
-    description: "Celková úroveň 4 v některém pokusu.",
     heldAfter: (upTo) => latestOf(upTo).level >= 4,
   },
 ];
@@ -156,7 +117,7 @@ const rules: BadgeRule[] = [
 /** On how many different days the person trained (Czech time). */
 export const trainingDays = (attempts: ProgressAttempt[]) => new Set(attempts.map(dayOf)).size;
 
-const toBadge = ({ id, title, description, group }: BadgeRule): Badge => ({ id, title, description, group });
+const toBadge = ({ id, group }: BadgeRule): Badge => ({ id, group, ...t().badges[id] });
 
 export function earnedBadges(attempts: ProgressAttempt[]): Badge[] {
   return rules
@@ -171,4 +132,4 @@ export function badgesAt(attempts: ProgressAttempt[], index: number): Badge[] {
   return earnedBadges(attempts.slice(0, index + 1)).filter((badge) => !before.has(badge.id));
 }
 
-export const allBadges: Badge[] = rules.map(toBadge);
+export const allBadges = (): Badge[] => rules.map(toBadge);

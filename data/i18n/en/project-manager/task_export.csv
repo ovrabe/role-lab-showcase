@@ -1,0 +1,28 @@
+key,name,milestone,status,responsible_role,due_date,depends_on,created,last_changed,note
+PK-101,Select the helpdesk supplier,M1 Selection and contract,Done,Project management,2026-05-29,,2026-04-06,2026-05-28,
+PK-102,Sign the contract with the supplier Tikeo,M1 Selection and contract,Done,Procurement,2026-06-19,PK-101,2026-05-29,2026-06-17,
+PK-103,Approve the project budget,M1 Selection and contract,Done,Finance,2026-06-12,,2026-05-15,2026-06-10,"Approved €168,000"
+PK-151,Set up queues and routing rules,M2 System configuration,Done,Supplier,2026-08-14,PK-102,2026-06-22,2026-08-12,
+PK-152,Reply templates in four languages,M2 System configuration,Done,Head of support,2026-08-28,PK-151,2026-06-22,2026-08-27,
+PK-153,Set up SLAs and escalations,M2 System configuration,Done,Head of support,2026-08-28,PK-151,2026-06-22,2026-08-26,
+PK-154,Connect e-mail and chat,M2 System configuration,Done,IT integration,2026-09-04,PK-151,2026-06-22,2026-09-03,
+PK-155,User roles and permissions,M2 System configuration,Done,IT integration,2026-09-11,PK-151,2026-06-22,2026-09-09,
+PK-201,Design the order interface,M3 Integration with the order system,Done,IT integration,2026-08-21,PK-102,2026-06-22,2026-08-20,
+PK-205,Develop the integration in the test environment,M3 Integration with the order system,Done,IT integration,2026-09-18,PK-201,2026-06-22,2026-09-17,
+PK-208,Test the integration in the test environment,M3 Integration with the order system,Done,Testing,2026-09-25,PK-205,2026-06-22,2026-09-24,
+PK-212,Deploy the integration to production,M3 Integration with the order system,Blocked,IT integration,2026-09-30,PK-208; PK-219,2026-06-22,2026-09-29,Waiting for production access
+PK-219,Security approval of production access to the API,M3 Integration with the order system,Awaiting approval,IT security,2026-09-25,,2026-09-10,2026-09-24,Request submitted 24 Sep
+PK-251,Export historical tickets from the old system,M4 Data migration,Done,Data,2026-09-18,,2026-07-01,2026-09-16,
+PK-254,Map fields from the old to the new system,M4 Data migration,Done,Supplier,2026-09-25,PK-251,2026-07-01,2026-09-23,
+PK-257,Trial migration of a 10% sample,M4 Data migration,Done,Supplier,2026-09-30,PK-254,2026-07-01,2026-09-30,Error rate 7%
+PK-259,"Full migration of historical tickets (1.4 million)",M4 Data migration,To do,Supplier,2026-10-23,PK-257; PK-261,2026-07-01,2026-10-01,
+PK-261,Data cleansing before migration (CR-03),M4 Data migration,To do,Supplier,2026-11-06,PK-257,2026-10-01,2026-10-01,Following the supplier meeting on 1 Oct
+PK-263,Quality check of migrated data,M4 Data migration,To do,Data,2026-10-28,PK-259,2026-07-01,2026-07-01,
+PK-301,Prepare training materials,M5 Training,In progress,L&D,2026-10-16,PK-152,2026-08-03,2026-09-28,
+PK-303,Train the trainers (8 people),M5 Training,To do,L&D,2026-10-21,PK-301,2026-08-03,2026-08-03,
+PK-305,Train agents in CZ and SK (70 people),M5 Training,To do,Head of support,2026-10-28,PK-303,2026-08-03,2026-08-03,
+PK-306,Train agents in PL and HU (50 people),M5 Training,To do,Head of support,2026-10-30,PK-303,2026-08-03,2026-08-03,
+PK-351,Plan for switching over and back to the old system,M6 Go-live,In progress,Project management,2026-10-23,,2026-09-01,2026-09-25,
+PK-353,Order the licence extension for the old system,M6 Go-live,To do,Procurement,2026-10-20,,2026-10-01,2026-10-01,Waiting for the decision on the go-live date
+PK-355,Go live with the new system,M6 Go-live,To do,Project management,2026-11-02,PK-212; PK-263; PK-305; PK-306,2026-06-22,2026-06-22,
+PK-357,Extra support after go-live (2 weeks),M6 Go-live,To do,Supplier,2026-11-13,PK-355,2026-06-22,2026-06-22,

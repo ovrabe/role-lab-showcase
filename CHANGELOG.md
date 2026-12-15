@@ -2,6 +2,22 @@
 
 Přehled změn v každé verzi Role Lab. Formát vychází z Keep a Changelog, verze se číslují podle sémantického verzování: oprava zvýší poslední číslo, nová funkce prostřední, zásadní změna první.
 
+## 3.2.0 – 15. 12. 2026
+
+Role Lab v angličtině.
+
+### Přidáno
+
+- Celý web je i v angličtině na adresách `/en/…`. V hlavičce a na uvítací stránce je přepínač CS | EN.
+- V angličtině jsou role AI tech lead, projektový manažer a recruiter se všemi úkoly: zadání, podklady, chat s asistentem, odevzdání i hodnocení. Úkoly se odehrávají ve firmách v EU, částky jsou v eurech.
+- Všech 15 krátkých výzev je i v angličtině a vlastní výzvu jde vytvořit i v angličtině.
+- Zbylých šest rolí je zatím jen česky.
+- Anglický pokus se ukládá zvlášť, česká verze úkolu o něm neví a naopak.
+
+### Změněno
+
+- Při první návštěvě úvodní adresy se jazyk vybere podle prohlížeče: s češtinou nebo slovenštinou (nebo bez uvedeného jazyka) česky, jinak anglicky. Volbu z přepínače si prohlížeč zapamatuje.
+
 ## 3.1.0 – 14. 12. 2026
 
 Role recruiter v rumunštině (beta).

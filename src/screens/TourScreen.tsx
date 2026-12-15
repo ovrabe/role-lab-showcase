@@ -4,15 +4,15 @@ import { track } from "../ai/track";
 import { BriefPanel } from "../task/BriefPanel";
 import { ChatMessages } from "../assistant/ChatMessages";
 import { ResultScreen } from "../result/ResultScreen";
-import { tourResult } from "../tutorial/loadTour";
+import { loadTour } from "../tutorial/loadTour";
 import type { Tour } from "../tutorial/tour";
 import { Coach, MaterialTable, NextButton } from "../tutorial/TourParts";
+import { t } from "../i18n";
 
 // A two-minute walkthrough of a task with a made-up example: the person clicks through
 // prepared messages and sees scripted replies. Nothing here calls AI, saves anything or
 // counts towards a limit.
 
-const stageLabels = ["Zadání", "Rozhovor", "Odevzdání", "Hodnocení"];
 type Stage = 0 | 1 | 2 | 3;
 
 // Long enough to read as "the assistant is answering", short enough not to bore.
@@ -29,8 +29,9 @@ type TourProps = {
 };
 
 export function TourScreen(props: TourProps) {
+  const tourResult = loadTour();
   if (!tourResult.ok) {
-    return <p className="max-w-2xl mx-auto">Prohlídku se teď nepodařilo načíst. Zkus to prosím později.</p>;
+    return <p className="max-w-2xl mx-auto">{t().tour.loadFailed}</p>;
   }
   return <TourWalkthrough tour={tourResult.tour} {...props} />;
 }
@@ -69,6 +70,8 @@ function TourWalkthrough({ tour, onChooseTask, onTryChallenge }: TourProps & { t
     window.scrollTo({ top: 0 });
   }, [stage]);
 
+  const text = t().tour;
+
   // The transcript has the opening event first, then user and assistant in turn.
   const shownItems = tour.session.transcript.slice(1, 1 + sentCount * 2 - (isThinking ? 1 : 0));
   const chatDone = sentCount === tour.steps.length && !isThinking;
@@ -87,15 +90,15 @@ function TourWalkthrough({ tour, onChooseTask, onTryChallenge }: TourProps & { t
       <header className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           {/* The page's heading for screen readers; it looks like the quiet line above the steps. */}
-          <h1 className="text-sm font-semibold text-ink-muted">Prohlídka · {tour.title}</h1>
+          <h1 className="text-sm font-semibold text-ink-muted">{text.heading(tour.title)}</h1>
           {(stage > 0 || sentCount > 0) && (
             <button type="button" onClick={restart} className="flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink">
-              <RotateCcw aria-hidden="true" size={14} /> Začít znovu
+              <RotateCcw aria-hidden="true" size={14} /> {text.restart}
             </button>
           )}
         </div>
-        <ol aria-label="Kroky prohlídky" className="grid grid-cols-4 gap-2">
-          {stageLabels.map((label, index) => (
+        <ol aria-label={text.stepsLabel} className="grid grid-cols-4 gap-2">
+          {text.stages.map((label, index) => (
             <li key={label} aria-current={index === stage ? "step" : undefined} className="space-y-1.5">
               <span
                 aria-hidden="true"
@@ -110,10 +113,10 @@ function TourWalkthrough({ tour, onChooseTask, onTryChallenge }: TourProps & { t
       {stage === 0 && (
         <>
           <Coach>{tour.coach.brief}</Coach>
-          <h2 className="sr-only">Zadání</h2>
+          <h2 className="sr-only">{text.briefHeading}</h2>
           <BriefPanel role={tour.role} />
           <MaterialTable tour={tour} />
-          <NextButton onClick={() => setStage(1)}>Začít rozhovor s asistentem</NextButton>
+          <NextButton onClick={() => setStage(1)}>{text.startChat}</NextButton>
         </>
       )}
 
@@ -128,14 +131,14 @@ function TourWalkthrough({ tour, onChooseTask, onTryChallenge }: TourProps & { t
               <Coach>{currentStep.coach}</Coach>
               {nextMessage && (
                 <div className="rounded-control border border-line bg-surface p-4 space-y-3">
-                  <p className="text-xs font-semibold text-ink-muted">Připravená zpráva</p>
+                  <p className="text-xs font-semibold text-ink-muted">{text.prepared}</p>
                   <p>{nextMessage}</p>
                   <button type="button" onClick={send} className="flex items-center gap-2 rounded-full bg-action text-action-contrast px-4 py-2 font-medium">
-                    <Send aria-hidden="true" size={16} /> Odeslat
+                    <Send aria-hidden="true" size={16} /> {text.send}
                   </button>
                 </div>
               )}
-              {chatDone && <NextButton onClick={() => setStage(2)}>Odevzdat výsledek</NextButton>}
+              {chatDone && <NextButton onClick={() => setStage(2)}>{text.toSubmission}</NextButton>}
             </div>
           )}
         </>
@@ -145,7 +148,7 @@ function TourWalkthrough({ tour, onChooseTask, onTryChallenge }: TourProps & { t
         <>
           <Coach>{tour.coach.submission}</Coach>
           <section className="card space-y-2">
-            <h2 className="text-base font-semibold">Tvůj výsledek</h2>
+            <h2 className="text-base font-semibold">{text.yourResult}</h2>
             <p className="whitespace-pre-wrap rounded-control border border-line bg-surface p-3">{tour.submission}</p>
           </section>
           <NextButton
@@ -155,7 +158,7 @@ function TourWalkthrough({ tour, onChooseTask, onTryChallenge }: TourProps & { t
               track("tour_completed", "tour");
             }}
           >
-            Odevzdat a ohodnotit
+            {text.submitAndAssess}
           </NextButton>
         </>
       )}
@@ -167,13 +170,13 @@ function TourWalkthrough({ tour, onChooseTask, onTryChallenge }: TourProps & { t
           <ResultScreen role={tour.role} session={tour.session} />
           <Coach>{tour.coach.resultMore}</Coach>
           <section className="card space-y-3 max-w-3xl">
-            <h2>Teď to zkus naostro</h2>
-            <p>Skutečný úkol trvá asi 15 minut a hodnotí ho AI. Denní výzva je kratší, asi na 5 minut.</p>
+            <h2>{text.forRealTitle}</h2>
+            <p>{text.forRealText}</p>
             <div className="flex flex-wrap gap-2">
-              <NextButton onClick={onChooseTask}>Vybrat úkol</NextButton>
+              <NextButton onClick={onChooseTask}>{text.chooseTask}</NextButton>
               {onTryChallenge && (
                 <button type="button" onClick={onTryChallenge} className="rounded-full border border-line bg-surface px-5 py-2.5 font-medium">
-                  Denní výzva
+                  {text.dailyChallenge}
                 </button>
               )}
             </div>

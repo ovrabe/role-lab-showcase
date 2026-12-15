@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { DimensionId, RoleConfig } from "../roles/roleSchema";
 import type { SkillLevels } from "./progress";
+import { t } from "../i18n";
 
 /** The five skills as bars with their level; the recommended one is marked. */
 export function SkillBars({ role, levels, focus }: { role: RoleConfig; levels: SkillLevels; focus: DimensionId | null }) {
@@ -15,7 +16,7 @@ export function SkillBars({ role, levels, focus }: { role: RoleConfig; levels: S
                 {dimension.name}
                 {dimension.id === focus && (
                   <span className="ml-2 inline-block rounded-full bg-paper px-2 py-0.5 text-xs font-medium text-progress">
-                    doporučeno
+                    {t().profile.recommended}
                   </span>
                 )}
               </span>
@@ -25,7 +26,7 @@ export function SkillBars({ role, levels, focus }: { role: RoleConfig; levels: S
                   style={{ width: `${((level ?? 0) / 4) * 100}%` }}
                 />
               </span>
-              <span className="text-sm tabular-nums text-right text-ink-muted">{level ? `${level} ze 4` : "–"}</span>
+              <span className="text-sm tabular-nums text-right text-ink-muted">{level ? t().outOfFour(level) : "–"}</span>
             </li>
           );
         })}
@@ -45,18 +46,18 @@ export function NextStepCard({
   onSelectRole: (roleId: string) => void;
 }) {
   const focusName = role.rubric.find((dimension) => dimension.id === focus)?.name ?? focus;
+  const text = t().profile;
   return (
     <div className="card">
-      <p className="text-sm text-ink-muted mb-1">Doporučený další krok · {role.title}</p>
-      {/* "Trénuj: Iterace" needs no declension, unlike "Zaměř se na iteraci". */}
-      <p className="font-semibold mb-2">Trénuj: {focusName}</p>
+      <p className="text-sm text-ink-muted mb-1">{text.nextStep(role.title)}</p>
+      <p className="font-semibold mb-2">{text.practise(focusName)}</p>
       <p className="mb-4">{role.microExercises[focus]}</p>
       <button
         type="button"
         onClick={() => onSelectRole(role.id)}
         className="inline-flex items-center gap-2 rounded-full bg-action text-action-contrast px-5 py-2 font-semibold"
       >
-        Otevřít úkol
+        {text.openTask}
         <ArrowRight aria-hidden="true" size={16} />
       </button>
     </div>

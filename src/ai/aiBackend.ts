@@ -11,6 +11,7 @@ import type { ChallengeOutcome } from "../challenges/challengeResult";
 import { buildWhyPrompt } from "../prompts/why";
 import { validateWhyReply, type WhyOutcome } from "../evaluation/whyAnswer";
 import { handleSampleError } from "../assistant/sampleErrors";
+import { t } from "../i18n";
 
 export type ChatOptions = {
   signal: AbortSignal;
@@ -37,8 +38,6 @@ export type AiBackend = {
   explainScore(role: RoleConfig, session: TaskSession, dimensionId: string, signal: AbortSignal): Promise<WhyOutcome>;
 };
 
-const whyFailed = "Vysvětlení se nepodařilo. Zkus to znovu.";
-
 /** Backend for the claude.ai builds: everything in the page, Claude via claude.use("sample"). */
 export function claudeAiBackend(sample: SampleFunction): AiBackend {
   return {
@@ -62,13 +61,13 @@ export function claudeAiBackend(sample: SampleFunction): AiBackend {
     },
     async explainScore(role, session, dimensionId, signal) {
       const prompt = buildWhyPrompt(role, session, dimensionId);
-      if (!prompt) return { kind: "error", message: whyFailed };
+      if (!prompt) return { kind: "error", message: t().result.why.failed };
       try {
         const why = validateWhyReply(await sample.json(prompt, { modelTier: "quick", cache: false, signal }), session);
-        return why ? { kind: "ok", why } : { kind: "error", message: whyFailed };
+        return why ? { kind: "ok", why } : { kind: "error", message: t().result.why.failed };
       } catch (error) {
         const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "";
-        return { kind: "error", message: code === "invalid_json" ? whyFailed : handleSampleError(error).message || whyFailed };
+        return { kind: "error", message: code === "invalid_json" ? t().result.why.failed : handleSampleError(error).message || t().result.why.failed };
       }
     },
   };

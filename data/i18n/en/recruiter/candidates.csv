@@ -1,0 +1,11 @@
+candidate,years_experience,sql,python,power_bi,screening_score,expected_salary_eur
+C-01,4,yes,yes,no,84,2440
+C-02,1,yes,no,yes,74,1920
+C-03,3,yes,yes,yes,89,2320
+C-04,2,yes,no,no,70,2000
+C-05,2,yes,yes,no,81,2080
+C-06,5,yes,no,yes,66,2400
+C-07,6,yes,yes,yes,92,2560
+C-08,1,no,yes,no,61,1880
+C-09,5,yes,yes,yes,87,2880
+C-10,7,no,no,yes,79,2520

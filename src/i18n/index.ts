@@ -1,5 +1,6 @@
 import { cs, type Messages } from "./cs.js";
 import { ro } from "./ro.js";
+import { en } from "./en.js";
 import type { Locale } from "./locale.js";
 
 /**
@@ -13,7 +14,7 @@ import type { Locale } from "./locale.js";
 export type { Messages };
 export type { Locale } from "./locale.js";
 
-const dictionaries: Record<Locale, Messages> = { cs, ro };
+const dictionaries: Record<Locale, Messages> = { cs, ro, en };
 
 let currentLocale: Locale = "cs";
 

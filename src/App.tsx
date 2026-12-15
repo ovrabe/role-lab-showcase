@@ -13,8 +13,9 @@ import { initialScreen, ScreenContent } from "./AppScreens";
 import { homeScreen } from "./homeScreen";
 import { useScreenHistory } from "./useScreenHistory";
 import { getLocale, t } from "./i18n";
-import { betaLocales } from "./i18n/locale";
+import { betaLocales, isFullLocale } from "./i18n/locale";
 import { BetaPill } from "./components/BetaPill";
+import { LanguageSwitch } from "./components/LanguageSwitch";
 
 export default function App() {
   const { screen, open: setScreen, back, forward, canGoBack, canGoForward } = useScreenHistory(initialScreen);
@@ -35,8 +36,8 @@ export default function App() {
   const { status, backend, isSimulation } = useAiAvailability();
   const avatar = useAvatar();
   const text = t().header;
-  // A translated page has only the role's tasks: no profile, no other pages (docs/LOKALIZACE.md).
-  const isCzech = getLocale() === "cs";
+  // A page in a language with its roles only (/ro) has no profile, no other pages (docs/LOKALIZACE.md).
+  const hasWholeApp = isFullLocale(getLocale());
 
   useEffect(() => {
     saveLastRoleId(screen.name === "task" ? screen.roleId : null);
@@ -62,7 +63,7 @@ export default function App() {
         {/* Three parts like a browser's toolbar: arrows on the left, the name in the middle,
             appearance and profile on the right. On a phone the middle part takes the space
             that is left, so the name never runs into the controls. */}
-        <div className="mx-auto max-w-7xl px-4 py-3 grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-3">
+        <div className="mx-auto max-w-7xl px-4 py-3 grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-2 min-[375px]:gap-3">
           {/* An arrow shows only when there is somewhere to go, so the home page stays clean.
               The nav itself stays, so the name keeps its place in the middle. */}
           <nav aria-label={text.history} className="flex items-center gap-1 min-h-10">
@@ -77,16 +78,22 @@ export default function App() {
               </HistoryButton>
             )}
           </nav>
+          {/* The home page has the most controls. On a phone there is no room for the arrows as well,
+              so the name, which only leads to this very page, makes way for them. */}
           <button
             type="button"
             onClick={() => setScreen(homeScreen())}
-            className="justify-self-center text-lg font-semibold text-ink whitespace-nowrap"
+            className={`justify-self-center text-lg font-semibold text-ink whitespace-nowrap ${
+              screen.name === "home" && (canGoBack || canGoForward) ? "max-sm:hidden" : ""
+            }`}
           >
             Role Lab
           </button>
-          <div className="justify-self-end flex items-center gap-4 sm:gap-6">
+          <div className="col-start-3 justify-self-end flex items-center gap-1 min-[375px]:gap-4 sm:gap-6">
             {betaLocales.includes(getLocale()) && <BetaPill />}
             {status === "preview" && <PreviewPill />}
+            {/* Not inside a task: the task in the other language is another one, with its own progress. */}
+            {screen.name !== "task" && <LanguageSwitch screen={screen} />}
             {/* Help where people look for it: the guide of this screen (home page, unfinished task). */}
             <GuideButton />
             {/* The theme switch only on the home page: it is a one-off setting, the default
@@ -94,7 +101,7 @@ export default function App() {
             {screen.name === "home" && <ThemeToggle />}
             {/* Profile in the header, as in phone apps; not inside a task, where the row is for leaving it.
                 Just the avatar: the label appears on hover and is read out by screen readers. */}
-            {isCzech && screen.name !== "task" && (
+            {hasWholeApp && screen.name !== "task" && (
               <button
                 type="button"
                 onClick={() => setScreen({ name: "profile" })}

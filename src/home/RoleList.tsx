@@ -4,6 +4,7 @@ import { RoleBadge, sweepPositionFor } from "../components/RoleBadge";
 import { ClockIcon, StatusChip } from "../components/TaskChips";
 import { loadSession } from "../session/sessionStorage";
 import { roleStatus, taskProgress, type RoleStatus } from "../task/taskProgress";
+import { t } from "../i18n";
 
 type RoleListProps = { groups: RoleGroup[]; onSelectRole: (roleId: string) => void };
 
@@ -32,7 +33,7 @@ export function RoleList({ groups, onSelectRole }: RoleListProps) {
               </span>
               {status === "new" ? (
                 <span className="text-xs text-ink-muted text-right whitespace-nowrap tabular-nums">
-                  <span className="block">{taskCountLabel(tasks.length)}</span>
+                  <span className="block">{t().home.taskCount(tasks.length)}</span>
                   <span className="block">{durationLabel(tasks)}</span>
                 </span>
               ) : (
@@ -58,7 +59,7 @@ export function RoleList({ groups, onSelectRole }: RoleListProps) {
                 <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-ink-muted tabular-nums">
                   <span className="inline-flex items-center gap-1.5">
                     <ClockIcon />
-                    {taskCountLabel(tasks.length)} · {durationLabel(tasks)}
+                    {t().home.taskCount(tasks.length)} · {durationLabel(tasks)}
                   </span>
                   {status !== "new" && <StatusChip status={status} />}
                 </span>
@@ -69,12 +70,6 @@ export function RoleList({ groups, onSelectRole }: RoleListProps) {
       </ul>
     </>
   );
-}
-
-// Czech plural: 1 úkol, 2–4 úkoly, 5 and more úkolů.
-export function taskCountLabel(count: number): string {
-  if (count === 1) return "1 úkol";
-  return count >= 2 && count <= 4 ? `${count} úkoly` : `${count} úkolů`;
 }
 
 // How long the role's tasks take, from their time limits: "15 min" or "15–45 min".

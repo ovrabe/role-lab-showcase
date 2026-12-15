@@ -16,6 +16,12 @@ describe("charLimitFromDeliverable", () => {
     expect(charLimitFromDeliverable("Propunere, cel mult 100 caractere.")).toBe(100);
   });
 
+  it("reads the English way of stating it, with or without a thousands comma", () => {
+    expect(charLimitFromDeliverable("A short e-mail to the hiring manager, at most 800 characters.")).toBe(800);
+    expect(charLimitFromDeliverable("A one-page paper, at most 2,500 characters. Committee")).toBe(2500);
+    expect(charLimitFromDeliverable("A proposal, at most 2500 characters: why")).toBe(2500);
+  });
+
   it("falls back to the general limit without a stated one", () => {
     expect(charLimitFromDeliverable("Krátký e-mail pro vedoucí.")).toBe(submissionCharLimit);
     expect(charLimitFromDeliverable("")).toBe(submissionCharLimit);
@@ -32,9 +38,10 @@ describe("charLimitFromDeliverable", () => {
     expect([800, 2500]).toContain(charLimitFromDeliverable(deliverable));
   });
 
-  // The same for the Romanian tasks, with the limits of their Czech originals.
-  it.each(loadRoles("ro").activeRoles.map((task) => [task.id, task.brief.deliverable] as const))("%s states a readable limit", (id, deliverable) => {
-    const original = activeRoles.find((task) => `ro-${task.id}` === id);
+  // The same for the translated tasks, with the limits of their Czech originals.
+  const translatedTasks = [...loadRoles("ro").activeRoles, ...loadRoles("en").activeRoles];
+  it.each(translatedTasks.map((task) => [task.id, task.brief.deliverable] as const))("%s states a readable limit", (id, deliverable) => {
+    const original = activeRoles.find((task) => id.endsWith(`-${task.id}`) && id.length === task.id.length + 3);
     expect(charLimitFromDeliverable(deliverable)).toBe(charLimitFromDeliverable(original?.brief.deliverable ?? ""));
   });
 });

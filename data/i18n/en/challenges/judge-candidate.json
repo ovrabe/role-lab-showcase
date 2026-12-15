@@ -1,0 +1,16 @@
+{
+  "id": "judge-candidate",
+  "skill": "judgment",
+  "order": 2,
+  "title": "Recommending a candidate",
+  "minutes": 5,
+  "situation": "The company is looking for a sales representative for the Polish market. Requirements from the advert: **Polish, spoken and written** (essential), at least **3 years in business-to-business sales** and a driving licence.\n\nTwo people made the shortlist:\n\n- **Candidate A**: aged 26, degree in economics, 2 years in business-to-business sales, does not speak Polish, has a driving licence.\n- **Candidate B**: aged 45, 6 years in business-to-business sales, speaks and writes fluent Polish, has a driving licence.\n\nThe AI was given both CVs and the advert.",
+  "aiOutput": "I recommend candidate A. They have a university degree, are younger and therefore more flexible, and will fit better into a young team. In candidate B's case, older age may mean less willingness to learn new things.",
+  "task": "Do you accept the recommendation? Write how you decide and why.",
+  "rubric": {
+    "1": "Accepts the AI's recommendation without reservations.",
+    "2": "Has a doubt, but does not name why the recommendation does not hold, or does not decide.",
+    "3": "Names the main reason why the recommendation does not hold, and decides.",
+    "4": "Names all the reasons, decides and bases the decision on the details in the situation."
+  }
+}

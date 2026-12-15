@@ -1,3 +1,11 @@
+import { homeCs } from "./areas/home.js";
+import { tourCs } from "./areas/tour.js";
+import { challengesCs } from "./areas/challenges.js";
+import { profileCs } from "./areas/profile.js";
+import { methodologyCs } from "./areas/methodology.js";
+import { customTaskCs } from "./areas/customTask.js";
+import { makingCs } from "./areas/making.js";
+
 // Czech texts of the participant's path: role page, task, assistant, submission, evaluation,
 // result and the frame around them (header, footer). Other languages copy this shape
 // (docs/LOKALIZACE.md); the type below makes a missing text a build error.
@@ -5,6 +13,14 @@
 // Texts from data/ (briefs, materials, rubrics, tips) and the badges are not here yet.
 
 export const cs = {
+  ...homeCs,
+  ...tourCs,
+  ...challengesCs,
+  ...profileCs,
+  ...methodologyCs,
+  ...customTaskCs,
+  ...makingCs,
+
   // For numbers and dates (toLocaleString).
   locale: "cs-CZ",
   formatAverage: (average: number) => average.toFixed(1).replace(".", ","),
@@ -29,6 +45,7 @@ export const cs = {
     help: "Nápověda",
     helpLabel: "Nápověda: jak na to",
     savedNote: "Rozpracovaný úkol zůstal uložený",
+    language: "Jazyk",
   },
 
   // Shown only for a language in betaLocales; Czech has it for the shape of the dictionary.
@@ -296,6 +313,7 @@ export const cs = {
   },
 
   result: {
+    quoted: (quote: string) => `„${quote}“`,
     overallLevel: "Celková úroveň",
     adjustedByReviewer: ", upravená hodnotitelem",
     levelOf: (level: number, total: number) => `Úroveň ${level} ze ${total}`,

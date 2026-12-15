@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Lock } from "lucide-react";
-import { avatarColors, isUnlocked, saveAvatar, stations, unlockHint, type Avatar } from "./avatar";
+import { avatarColors, colorName, isUnlocked, saveAvatar, stationName, stations, unlockHint, type Avatar } from "./avatar";
 import { AvatarMedal, Emblem, useAvatar } from "./AvatarMedal";
+import { t } from "../i18n";
 
 type AvatarCardProps = { earnedBadgeIds: Set<string>; badgeCount: number; badgeTotal: number; attemptCount: number; dayCount: number };
 
@@ -17,15 +18,17 @@ export function AvatarCard({ earnedBadgeIds, badgeCount, badgeTotal, attemptCoun
   const update = (change: Partial<Avatar>) => saveAvatar({ ...avatar, ...change });
   const name = avatar.nickname.trim();
 
+  const text = t().avatar;
+
   return (
-    <section aria-label="Avatar" className="card space-y-5">
+    <section aria-label={text.label} className="card space-y-5">
       <div className="flex items-center gap-4">
         <AvatarMedal avatar={avatar} />
         <div className="min-w-0 flex-1">
           {/* No greeting with the nickname: Czech would need the vocative, which cannot be built reliably. */}
           {name && <p className="text-xl font-semibold">{name}</p>}
           <p className="text-sm text-ink-muted mb-3">
-            Odznaky {badgeCount} z {badgeTotal} · Pokusy {attemptCount} · Dny s tréninkem {dayCount}
+            {text.summary(badgeCount, badgeTotal, attemptCount, dayCount)}
           </p>
           <button
             type="button"
@@ -33,7 +36,7 @@ export function AvatarCard({ earnedBadgeIds, badgeCount, badgeTotal, attemptCoun
             aria-expanded={isEditing}
             className="rounded-full border border-line px-4 py-1.5 text-sm"
           >
-            {isEditing ? "Hotovo" : "Změnit ikonu"}
+            {isEditing ? text.done : text.change}
           </button>
         </div>
       </div>
@@ -41,17 +44,17 @@ export function AvatarCard({ earnedBadgeIds, badgeCount, badgeTotal, attemptCoun
       {isEditing && (
         <div className="space-y-5 border-t border-line pt-5">
           <fieldset>
-            <legend className="font-semibold mb-3">Ikona</legend>
+            <legend className="font-semibold mb-3">{text.icon}</legend>
             <div className="flex flex-wrap gap-2">
               {stations.map((station) => {
                 const unlocked = isUnlocked(station.unlock, earnedBadgeIds);
-                const label = unlocked || !station.secret ? station.name : "Tajná ikona";
+                const label = unlocked || !station.secret ? stationName(station.id) : text.secret;
                 return (
                   <button
                     key={station.id}
                     type="button"
                     aria-pressed={avatar.station === station.id}
-                    aria-label={unlocked ? label : `${label} (zamčeno)`}
+                    aria-label={unlocked ? label : text.locked(label)}
                     title={unlocked ? label : `${label}: ${unlockHint(station.unlock)}`}
                     onClick={() => (unlocked ? update({ station: station.id }) : setLockedHint(unlockHint(station.unlock)))}
                     className={`relative grid place-items-center size-12 rounded-full border border-line ${
@@ -69,18 +72,19 @@ export function AvatarCard({ earnedBadgeIds, badgeCount, badgeTotal, attemptCoun
           </fieldset>
 
           <fieldset>
-            <legend className="font-semibold mb-3">Barva</legend>
+            <legend className="font-semibold mb-3">{text.colour}</legend>
             <div className="flex flex-wrap gap-3">
               {avatarColors.map((color) => {
                 const unlocked = isUnlocked(color.unlock, earnedBadgeIds);
+                const name = colorName(color.id);
                 return (
                   <button
                     key={color.id}
                     type="button"
                     aria-pressed={avatar.color === color.id}
-                    aria-label={unlocked ? color.name : `${color.name} (zamčeno)`}
-                    title={unlocked ? color.name : `${color.name}: ${unlockHint(color.unlock)}`}
-                    onClick={() => (unlocked ? update({ color: color.id }) : setLockedHint(`${color.name}: ${unlockHint(color.unlock)}`))}
+                    aria-label={unlocked ? name : text.locked(name)}
+                    title={unlocked ? name : `${name}: ${unlockHint(color.unlock)}`}
+                    onClick={() => (unlocked ? update({ color: color.id }) : setLockedHint(`${name}: ${unlockHint(color.unlock)}`))}
                     className={`relative size-9 rounded-full ring-offset-2 ring-offset-[var(--color-surface)] aria-pressed:ring-2 aria-pressed:ring-[var(--color-ink)] ${
                       unlocked ? "" : "opacity-40"
                     }`}
@@ -100,15 +104,15 @@ export function AvatarCard({ earnedBadgeIds, badgeCount, badgeTotal, attemptCoun
           )}
 
           <label className="block">
-            <span className="block font-semibold mb-1">Přezdívka (nepovinné)</span>
+            <span className="block font-semibold mb-1">{text.nickname}</span>
             <input
               value={avatar.nickname}
               onChange={(event) => update({ nickname: event.target.value })}
               maxLength={24}
-              placeholder="Jak ti říkat"
+              placeholder={text.nicknamePlaceholder}
               className="w-full max-w-xs rounded-control border border-line bg-surface p-3 text-base"
             />
-            <span className="block text-sm text-ink-muted mt-1">Ukládá se jen v tomhle prohlížeči.</span>
+            <span className="block text-sm text-ink-muted mt-1">{text.nicknameStored}</span>
           </label>
         </div>
       )}

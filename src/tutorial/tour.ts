@@ -2,6 +2,7 @@ import { z } from "zod";
 import { RoleDefinition, type RoleConfig } from "../roles/roleSchema.js";
 import type { TaskSession, TranscriptItem } from "../session/sessionSchema.js";
 import { validateEvaluation } from "../evaluation/validateEvaluation.js";
+import { t } from "../i18n/index.js";
 
 // The guided tour (data/tutorial/tour.json): a made-up mini task with a scripted conversation
 // and a sample evaluation. Nothing in it comes from a real task or an evaluator key, so it can
@@ -39,7 +40,7 @@ const fixedTime = "2026-11-15T10:00:00.000Z";
 // Turn numbers as the real task numbers them: 1 is opening the task, then message after message.
 // The sample evaluation quotes these numbers, so they must stay predictable.
 export function tourTranscript(steps: TourFile["steps"]): TranscriptItem[] {
-  const items: TranscriptItem[] = [{ turn: 1, kind: "event", event: "task_opened", content: "Úkol otevřen", ts: fixedTime }];
+  const items: TranscriptItem[] = [{ turn: 1, kind: "event", event: "task_opened", content: t().events.taskOpened, ts: fixedTime }];
   for (const step of steps) {
     items.push({ turn: items.length + 1, kind: "user", content: step.user, ts: fixedTime });
     items.push({ turn: items.length + 1, kind: "assistant", content: step.assistant, ts: fixedTime });
@@ -65,7 +66,7 @@ export function parseTour(rawTour: unknown, rawRole: unknown): { ok: true; tour:
     difficulty: 1,
     assistantContext: file.assistantContext,
     timeLimitMinutes: 2,
-    brief: { ...file.brief, howToWork: "V prohlídce nic nepíšeš: posíláš připravené zprávy a sleduješ, co se děje.", dataNote: file.material.note },
+    brief: { ...file.brief, howToWork: t().tour.howToWork, dataNote: file.material.note },
     materials: [],
   };
   const transcript = tourTranscript(file.steps);

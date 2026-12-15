@@ -13,9 +13,9 @@ export function CitationQuote({ citation, onSelect }: { citation: Citation; onSe
       aria-label={t().result.citation(place, citation.quote)}
     >
       {citation.verified ? (
-        <span className="marker">„{citation.quote}“</span>
+        <span className="marker">{t().result.quoted(citation.quote)}</span>
       ) : (
-        <span className="underline decoration-dashed underline-offset-4">„{citation.quote}“</span>
+        <span className="underline decoration-dashed underline-offset-4">{t().result.quoted(citation.quote)}</span>
       )}{" "}
       <span className="text-xs text-ink-muted whitespace-nowrap group-hover:underline">
         {place}

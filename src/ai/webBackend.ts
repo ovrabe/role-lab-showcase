@@ -4,6 +4,7 @@ import { handleSampleError } from "../assistant/sampleErrors";
 import type { AiBackend } from "./aiBackend";
 import { apiHeaders } from "./apiHeaders";
 import { StoredWhy } from "../evaluation/whyAnswer";
+import { t } from "../i18n";
 
 /**
  * Backend for the web build (docs/SPEC.md, section 13): the page sends the role and what
@@ -141,7 +142,7 @@ export const webBackend: AiBackend = {
         const parsed = StoredWhy.safeParse(body.why);
         if (parsed.success) return { kind: "ok", why: parsed.data };
       }
-      return { kind: "error", message: body.kind === "error" ? handleSampleError(body).message : "Vysvětlení se nepodařilo. Zkus to znovu." };
+      return { kind: "error", message: body.kind === "error" ? handleSampleError(body).message : t().result.why.failed };
     } catch (error) {
       if (isAbort(error)) return { kind: "error", message: "" };
       return { kind: "error", message: handleSampleError({ code: "upstream_error" }).message };

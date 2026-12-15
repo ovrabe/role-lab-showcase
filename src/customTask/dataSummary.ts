@@ -3,6 +3,8 @@
 // rounded ranges of numbers and dates, and for text only how many different values there are.
 // The person sees exactly this in a preview and can leave columns out before sending.
 
+import { t } from "../i18n";
+
 export type ColumnSummary =
   | { name: string; type: "číslo"; empty: number; min: number; max: number }
   | { name: string; type: "datum"; empty: number; from: string; to: string }
@@ -41,7 +43,7 @@ function parseMonth(text: string): string | null {
 export function summarizeRows(fileName: string, table: unknown[][]): DataSummary {
   const [header = [], ...body] = table;
   const rows = body.filter((row) => row.some((cell) => String(cell ?? "").trim() !== "")).slice(0, limits.rows);
-  const names = header.slice(0, limits.columns).map((cell, index) => String(cell ?? "").trim().slice(0, limits.nameLength) || `Sloupec ${index + 1}`);
+  const names = header.slice(0, limits.columns).map((cell, index) => String(cell ?? "").trim().slice(0, limits.nameLength) || t().customTask.columnName(index + 1));
 
   const columns = names.map((name, index): ColumnSummary => {
     const cells = rows.map((row) => String(row[index] ?? "").trim());
@@ -74,9 +76,12 @@ function decodeText(bytes: ArrayBuffer): string {
   }
 }
 
+/** A problem with the file whose message the person may read. */
+export class FileError extends Error {}
+
 /** Reads a CSV or Excel file in the browser and summarises its first sheet. */
 export async function summarizeFile(file: File): Promise<DataSummary> {
-  if (file.size > limits.fileBytes) throw new Error("Soubor je větší než 10 MB.");
+  if (file.size > limits.fileBytes) throw new FileError(t().customTask.fileErrors.tooBig);
   // Loaded here, not at the top: the claude.ai pages have no custom task and must not carry the
   // library. The "mini" build reads XLSX, XLS, ODS and CSV at a third of the full size.
   const { read, utils } = await import("xlsx/dist/xlsx.mini.min.js");
@@ -88,30 +93,23 @@ export async function summarizeFile(file: File): Promise<DataSummary> {
     ? read(decodeText(bytes), { type: "string", raw: false, dense: true })
     : read(bytes, { type: "array", cellDates: false, raw: false, dense: true });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
-  if (!sheet) throw new Error("V souboru není žádná tabulka.");
+  if (!sheet) throw new FileError(t().customTask.fileErrors.noTable);
   const table = utils.sheet_to_json<unknown[]>(sheet, { header: 1, raw: false, defval: "" });
-  if (table.length < 2) throw new Error("Tabulka má jen záhlaví nebo je prázdná.");
+  if (table.length < 2) throw new FileError(t().customTask.fileErrors.empty);
   return summarizeRows(file.name.slice(0, 120), table);
 }
 
-/** Czech plural: 1 řádek, 2 řádky, 5 řádků. */
-export function plural(count: number, one: string, few: string, many: string): string {
-  const word = count === 1 ? one : count >= 2 && count <= 4 ? few : many;
-  return `${count.toLocaleString("cs-CZ")} ${word}`;
-}
-
-const number = (value: number) => value.toLocaleString("cs-CZ");
-
 /** The exact text that will be sent, shown to the person before sending. */
 export function describeSummary(summary: DataSummary, leftOut: Set<string>): string {
+  const { rows, summary: text } = t().customTask;
   const lines = summary.columns
     .filter((column) => !leftOut.has(column.name))
     .map((column) => {
-      const empty = column.empty > 0 ? `, prázdných ${column.empty}` : "";
-      if (column.type === "číslo") return `- ${column.name}: číslo, zhruba od ${number(column.min)} do ${number(column.max)}${empty}`;
-      if (column.type === "datum") return `- ${column.name}: datum, od ${column.from} do ${column.to}${empty}`;
-      if (column.type === "ano/ne") return `- ${column.name}: ano/ne${empty}`;
-      return `- ${column.name}: text, ${plural(column.distinct, "hodnota", "různé hodnoty", "různých hodnot")}${empty}`;
+      const empty = column.empty > 0 ? text.empty(column.empty) : "";
+      if (column.type === "číslo") return `- ${column.name}: ${text.number(column.min, column.max)}${empty}`;
+      if (column.type === "datum") return `- ${column.name}: ${text.date(column.from, column.to)}${empty}`;
+      if (column.type === "ano/ne") return `- ${column.name}: ${text.yesNo}${empty}`;
+      return `- ${column.name}: ${text.text(column.distinct)}${empty}`;
     });
-  return [`Tabulka „${summary.fileName}“, ${plural(summary.rows, "řádek", "řádky", "řádků")}. Sloupce:`, ...lines].join("\n");
+  return [text.table(summary.fileName, rows(summary.rows)), ...lines].join("\n");
 }

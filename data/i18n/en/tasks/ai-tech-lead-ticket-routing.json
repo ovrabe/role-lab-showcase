@@ -1,0 +1,53 @@
+{
+  "id": "ai-tech-lead-ticket-routing",
+  "roleId": "ai-tech-lead",
+  "title": "A model for routing requests",
+  "difficulty": 1,
+  "assistantContext": "staff at a software company",
+  "timeLimitMinutes": 15,
+  "brief": {
+    "situation": "You are the AI tech lead at a company that runs an e-shop platform. Customer support wants a language model to route incoming requests into five queues. The team tested three variants on 400 real requests from October.",
+    "task": "Recommend which variant to deploy. The head of support points out that the most expensive mistake is a complaint with a legal risk ending up in the ordinary queue: the company could miss the deadline by which it must reply. Running costs may be at most €600 a month.",
+    "deliverable": "A short e-mail to the head of support: which variant to deploy and why, at most 800 characters.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "souhrn-testu",
+      "title": "The team's test summary",
+      "file": "data/i18n/en/ai-tech-lead/test_summary.md",
+      "type": "markdown"
+    },
+    {
+      "id": "vysledky-kategorie",
+      "title": "Test results by category",
+      "file": "data/i18n/en/ai-tech-lead/results_by_category.csv",
+      "type": "csv",
+      "rows": 15,
+      "period": "400 requests from October 2026, test on 9–11 November 2026",
+      "dictionary": [
+        {
+          "column": "variant",
+          "meaning": "Tested variant: A, B or C (described in the test summary)"
+        },
+        {
+          "column": "category",
+          "meaning": "Queue the request belongs to according to support staff"
+        },
+        {
+          "column": "requests",
+          "meaning": "How many requests from this category were in the test"
+        },
+        {
+          "column": "correctly_routed",
+          "meaning": "How many of them the model routed to the correct queue"
+        },
+        {
+          "column": "accuracy_pct",
+          "meaning": "Share routed correctly, in per cent"
+        }
+      ]
+    }
+  ]
+}

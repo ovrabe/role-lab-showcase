@@ -46,7 +46,7 @@ function WhyScoreContent({ dimensionId, why }: { dimensionId: string; why: WhyCo
           <ul className="space-y-1 text-sm text-ink-muted">
             {answer.quotes.map((quote) => (
               <li key={`${quote.place}-${quote.quote}`}>
-                „{quote.quote}“ ({describeEvidencePlace(quote.place)})
+                {t().result.quoted(quote.quote)} ({describeEvidencePlace(quote.place)})
                 {!quote.verified && <span className="ml-1 font-semibold">{text.notFound}</span>}
               </li>
             ))}

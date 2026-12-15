@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { chartMilestones, prototypeEnd, workingDays } from "./makingOfContent";
+import { t } from "../../i18n";
 
 // Cumulative active hours over the working days, milestones on the curve. The prototype
 // phase is drawn strong and the rest light (the author's choice): the prototype was already
@@ -18,7 +19,7 @@ const layouts = {
 };
 
 const formatHours = (hours: number) =>
-  hours < 10 ? `${(Math.round(hours * 2) / 2).toLocaleString("cs-CZ")} h` : `${Math.round(hours)} h`;
+  t().chart.hours(hours < 10 ? (Math.round(hours * 2) / 2).toLocaleString(t().locale) : String(Math.round(hours)));
 
 const indexOf = (month: number, day: number) => workingDays.findIndex((entry) => entry.month === month && entry.day === day);
 
@@ -63,15 +64,16 @@ export function DevelopmentChart() {
   const areaUnder = (from: number, to: number) => `${pathThrough(from, to)} L${x(to)},${plotBottom} L${x(from)},${plotBottom} Z`;
 
   const firstNovemberDay = workingDays.findIndex((entry) => entry.month === 11);
-  const dateLabel = (index: number) => `${workingDays[index].day}. ${workingDays[index].month}.`;
+  const text = t().chart;
+  const dateLabel = (index: number) => text.day(workingDays[index].day, workingDays[index].month);
 
   const milestones = [...chartMilestones].reverse().map((milestone, order) => {
     const index = indexOf(milestone.month, milestone.day);
     const isFirst = milestone === chartMilestones[0];
     const isLast = order === 0;
     const hours = formatHours(cumulative[index]);
-    const detail = isLast ? `${hours} · ${totalCommits} změn` : isFirst && !isNarrow ? `${hours} · plně funkční` : hours;
-    return { label: milestone.label, detail, px: x(index), py: y(cumulative[index]), rows: rows[order], isFirst };
+    const detail = isLast ? text.changes(hours, totalCommits) : isFirst && !isNarrow ? text.working(hours) : hours;
+    return { label: text.milestones[chartMilestones.indexOf(milestone)], detail, px: x(index), py: y(cumulative[index]), rows: rows[order], isFirst };
   });
 
   const prototypeCenter = (x(0) + x(prototypeIndex)) / 2;
@@ -85,7 +87,7 @@ export function DevelopmentChart() {
           height={height}
           viewBox={`0 0 ${width} ${height}`}
           role="img"
-          aria-label={`Průběh vývoje: ${formatHours(totalHours)} aktivní práce ve ${workingDays.length} dnech od ${dateLabel(0)} do ${dateLabel(lastIndex)} 2026. Funkční prototyp po 4,5 h, úplný prototyp po ${formatHours(cumulative[prototypeIndex])}, pak rozšiřování a ladění.`}
+          aria-label={text.summary(formatHours(totalHours), workingDays.length, dateLabel(0), dateLabel(lastIndex), formatHours(cumulative[prototypeIndex]))}
           className="block max-w-full overflow-visible"
         >
           <line x1={x(0)} x2={x(lastIndex)} y1={plotBottom} y2={plotBottom} strokeWidth={0.5} className="stroke-ink-muted" />
@@ -141,16 +143,15 @@ export function DevelopmentChart() {
             textAnchor={isNarrow ? "start" : "middle"}
             className="fill-ink text-xs font-medium"
           >
-            úplný prototyp · {formatHours(cumulative[prototypeIndex])}
+            {text.fullPrototype(formatHours(cumulative[prototypeIndex]))}
           </text>
           <text x={restCenter} y={bracketY + 20} textAnchor="middle" className="fill-ink-muted text-xs">
-            {isNarrow ? "rozšiřování a ladění" : "rozšiřování, provoz, bezpečnost a ladění"}
+            {isNarrow ? text.laterNarrow : text.laterWide}
           </text>
         </svg>
       </div>
       <figcaption className="mt-2 text-sm text-ink-muted">
-        Každý bod je den, kdy se na projektu pracovalo, a křivka ukazuje odpracované hodiny. Prototyp byl funkční produkt,
-        další práce ho rozšiřovala a ladila.
+        {text.caption}
       </figcaption>
     </figure>
   );

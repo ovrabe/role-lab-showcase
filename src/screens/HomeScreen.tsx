@@ -10,6 +10,8 @@ import { useGuideOpener } from "../home/guideButton";
 import { RoleList } from "../home/RoleList";
 import { FirstVisitGuide, hasSeenGuide } from "../home/FirstVisitGuide";
 import { guideKey, guideSteps } from "../home/homeGuide";
+import { getLocale, t } from "../i18n";
+import { untranslatedRoleCount } from "../roles/parseRoles";
 
 
 type HomeScreenProps = {
@@ -44,13 +46,14 @@ export function HomeScreen({
   onOpenCustomTask,
 }: HomeScreenProps) {
   const roleCards = roleGroups(activeRoles);
+  const text = t().home;
   const [isGuideOpen, setIsGuideOpen] = useState(() => !hasSeenGuide(guideKey));
   // The "?" in the header opens it again.
   useGuideOpener(useCallback(() => setIsGuideOpen(true), []));
   return (
     <section className="mx-auto max-w-4xl">
       <HomeHero onOpenTour={onOpenTour} onOpenMethodology={onOpenMethodology} onOpenAbout={onOpenAbout} />
-      {isGuideOpen && <FirstVisitGuide steps={guideSteps} storageKey={guideKey} onClose={() => setIsGuideOpen(false)} />}
+      {isGuideOpen && <FirstVisitGuide steps={guideSteps()} storageKey={guideKey} onClose={() => setIsGuideOpen(false)} />}
 
       {errors.length > 0 && <ConfigErrors errors={errors} />}
 
@@ -66,19 +69,27 @@ export function HomeScreen({
       </div>
 
       <div className="mb-5" data-guide="roles">
-        <h2>Vyber si roli</h2>
+        <h2>{text.chooseRole}</h2>
       </div>
       {activeRoles.length === 0 && (
         <p className="text-ink-muted mb-8">
-          Zatím není dostupná žádná role. Autor stránky ji musí zapnout v konfiguraci.
+          {text.noRoles}
         </p>
       )}
       <RoleList groups={roleCards} onSelectRole={onSelectRole} />
+      <OtherRolesNote />
 
       {/* Web: opens the custom task here. claude.ai pages: a link to the web version. */}
       <CustomTaskCard onOpen={onOpenCustomTask} />
     </section>
   );
+}
+
+// An English page has only some roles so far (docs/LOKALIZACE.md); the rest are in Czech, one switch away.
+function OtherRolesNote() {
+  const count = untranslatedRoleCount(getLocale());
+  if (count === 0) return null;
+  return <p className="text-ink-muted text-sm mt-4 mb-8">{t().home.otherRolesInCzech(count)}</p>;
 }
 
 // Opening banner in the AI colour sweep (docs/SPEC.md, section 9), kept low so the roles
@@ -95,6 +106,7 @@ function HomeHero({
   onOpenMethodology: () => void;
   onOpenAbout?: () => void;
 }) {
+  const text = t().home;
   return (
     <div className="rl-on-dark relative overflow-hidden rounded-card mb-6 bg-linear-to-br from-[#241d5c] via-[#3a2a8a] to-[#5a37b8]">
       <svg viewBox="0 0 640 80" preserveAspectRatio="none" aria-hidden="true" className="sm:hidden absolute bottom-0 left-0 w-full h-10">
@@ -131,17 +143,17 @@ function HomeHero({
         <circle cx="560" cy="330" r="130" fill="url(#home-hero-orb)" opacity="0.85" />
       </svg>
       <div className="relative text-white px-6 pt-6 pb-12 sm:px-8 sm:py-10 sm:max-w-2xl">
-        <h1 className="mb-3 sm:mb-4 sm:text-[34px]">Práce s AI na úkolu z praxe</h1>
-        <p className="text-white/85 leading-relaxed text-balance sm:text-lg">Vyzkoušíš si pracovní úkol s AI asistentem a uvidíš, co ti jde i co zlepšit.</p>
+        <h1 className="mb-3 sm:mb-4 sm:text-[34px]">{text.title}</h1>
+        <p className="text-white/85 leading-relaxed text-balance sm:text-lg">{text.intro}</p>
         <div className="mt-5 sm:mt-8 flex flex-wrap gap-2">
           {/* The one solid button: for anyone who wants to see how it works before spending 15 minutes. */}
           <button type="button" data-guide="tour" onClick={onOpenTour} className="rounded-full bg-white text-[#241d5c] px-4 py-2 font-semibold hover:bg-white/90">
-            Prohlídka na 2 minuty
+            {text.tour}
           </button>
           {/* One way into the pages about the project: on the web "O projektu" (its tabs lead on to
               "Jak hodnotíme"); the claude.ai pages have only "Jak hodnotíme". */}
           <button type="button" onClick={onOpenAbout ?? onOpenMethodology} className={heroButtonClass}>
-            {onOpenAbout ? "O projektu" : "Jak hodnotíme"}
+            {onOpenAbout ? text.about : text.methodology}
           </button>
         </div>
       </div>
@@ -155,7 +167,7 @@ const heroButtonClass =
 function ConfigErrors({ errors }: { errors: RoleLoadError[] }) {
   return (
     <div role="alert" className="bg-notice text-notice-ink border border-line rounded-control p-4 mb-8">
-      <p className="font-semibold mb-2">Některé role se nepodařilo načíst. Oprav jejich konfiguraci a sestav stránku znovu.</p>
+      <p className="font-semibold mb-2">{t().home.configErrors}</p>
       <ul className="space-y-2">
         {errors.map((error) => (
           <li key={error.file}>

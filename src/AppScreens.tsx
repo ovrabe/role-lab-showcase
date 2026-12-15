@@ -27,10 +27,11 @@ import { loadLastRoleId } from "./session/sessionStorage";
 import type { AiAvailability } from "./runtime/useAiAvailability";
 import type { AiBackend } from "./ai/aiBackend";
 import { useMemo } from "react";
-import { loadCustomTask, savedCustomRole } from "./customTask/savedCustomTask";
-import { customTaskConfigId, isCustomTask } from "./customTask/customTaskRole";
+import { loadCustomTask, savedCustomConfigId, savedCustomRole } from "./customTask/savedCustomTask";
+import { isCustomTask } from "./customTask/customTaskRole";
 import { pathToScreen, type KnownContent } from "./screenUrl";
 import { getLocale } from "./i18n";
+import { isFullLocale, pathWithoutLocale } from "./i18n/locale";
 import { homeScreen } from "./homeScreen";
 
 // Plain state instead of a router: the page runs inside claude.ai and from a
@@ -73,14 +74,14 @@ const knownContent: KnownContent = {
   hasChallenge: (id) => challenges.some((challenge) => challenge.id === id),
   savedCustomTaskId: () => {
     const saved = loadCustomTask();
-    return saved ? customTaskConfigId(saved.id) : null;
+    return saved ? savedCustomConfigId(saved) : null;
   },
   hasAuthorTools: () => !isParticipantBuild,
 };
 
 // After a reload, go straight back to the task that was open, if that role still exists.
 export function initialScreen(): Screen {
-  if (getLocale() !== "cs") return initialTranslatedScreen();
+  if (!isFullLocale(getLocale())) return initialTranslatedScreen();
   // ?kalibrace opens the author's calibration panel (docs/SPEC.md, M3.5).
   const params = new URLSearchParams(window.location.search);
   // Neither exists in the page for people taking the task (src/buildFlags.ts).
@@ -108,7 +109,7 @@ export function initialScreen(): Screen {
     return { name: "task", roleId: lastRoleId };
   }
   // Someone who opens the bare root for the first time starts at the welcome page.
-  const welcome = shouldShowWelcome({ pathname: window.location.pathname, isWebBuild, guideSeen: hasSeenGuide(guideKey) });
+  const welcome = shouldShowWelcome({ pathname: pathWithoutLocale(window.location.pathname), isWebBuild, guideSeen: hasSeenGuide(guideKey) });
   return welcome ? { name: "welcome" } : { name: "home" };
 }
 

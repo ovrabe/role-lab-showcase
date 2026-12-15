@@ -22,7 +22,15 @@ const activeRoleIds = [
 // The roles that have a translation in data/i18n/<locale>/ (docs/LOKALIZACE.md). A language shows only these.
 const translatedRoleIds: Record<Exclude<Locale, "cs">, string[]> = {
   ro: ["recruiter"],
+  // 3.2.0 has the first three roles in English; the other six follow in 3.3.0.
+  en: ["ai-tech-lead", "project-manager", "recruiter"],
 };
+
+/** How many roles of the Czech page a language does not have yet, for a note under its role list. */
+export function untranslatedRoleCount(locale: Locale): number {
+  if (locale === "cs") return 0;
+  return activeRoleIds.filter((roleId) => !translatedRoleIds[locale].includes(roleId)).length;
+}
 
 
 export type RoleLoadError = { file: string; problems: string[] };

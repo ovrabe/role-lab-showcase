@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { setLocale } from "./i18n";
-import { pathToScreen, screenToPath, taskPath, taskSegmentOf, type KnownContent } from "./screenUrl";
+import { pathToScreen, screenToPath, taskPartOf, taskPath, type KnownContent } from "./screenUrl";
 import { startingScreens } from "./useScreenHistory";
 
 // The Romanian addresses (docs/LOKALIZACE.md, step 2): /ro/recruiter and /ro/ukol/<original id>.
@@ -19,7 +19,7 @@ describe("Romanian addresses", () => {
     expect(pathToScreen("/ro/recruiter", romanian)).toEqual({ name: "role", roleId: "recruiter" });
     expect(pathToScreen("/ro/ukol/recruiter-shortlist", romanian)).toEqual({ name: "task", roleId: "ro-recruiter-shortlist" });
     expect(pathToScreen("/ro/ukol/recruiter-shortlist/podklady", romanian)).toEqual({ name: "task", roleId: "ro-recruiter-shortlist" });
-    expect(taskSegmentOf("/ro/ukol/recruiter-shortlist/podklady")).toBe("podklady");
+    expect(taskPartOf("/ro/ukol/recruiter-shortlist/podklady")).toBe("materials");
   });
 
   it("lead nowhere for anything else, so the page starts at the role", () => {
@@ -34,7 +34,7 @@ describe("Romanian addresses", () => {
     setLocale("ro");
     expect(screenToPath({ name: "role", roleId: "recruiter" })).toBe("/ro/recruiter");
     expect(screenToPath({ name: "task", roleId: "ro-recruiter-shortlist" })).toBe("/ro/ukol/recruiter-shortlist");
-    expect(taskPath("ro-recruiter-shortlist", "vysledek")).toBe("/ro/ukol/recruiter-shortlist/vysledek");
+    expect(taskPath("ro-recruiter-shortlist", "result")).toBe("/ro/ukol/recruiter-shortlist/vysledek");
     expect(screenToPath({ name: "home" })).toBe("/ro");
     expect(screenToPath({ name: "profile" })).toBe("/ro");
   });

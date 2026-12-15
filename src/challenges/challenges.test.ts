@@ -28,9 +28,9 @@ describe("challenge configs in data/challenges", () => {
 describe("what a challenge trains (skillGoals)", () => {
   it("has a sentence for every skill a challenge uses, with no hint of a mistake", () => {
     for (const skill of new Set(challenges.map((challenge) => challenge.skill))) {
-      expect(skillGoals[skill].length).toBeGreaterThan(20);
+      expect(skillGoals()[skill].length).toBeGreaterThan(20);
     }
-    for (const goal of Object.values(skillGoals)) {
+    for (const goal of Object.values(skillGoals())) {
       expect(goal).not.toMatch(/chyb|záludn|past|špatn|podvrh|nesrovnal/i);
     }
   });

@@ -1,0 +1,61 @@
+{
+  "id": "project-manager-budget",
+  "roleId": "project-manager",
+  "title": "Budget spend for the finance director",
+  "difficulty": 1,
+  "assistantContext": "staff at a mid-sized company",
+  "timeLimitMinutes": 15,
+  "brief": {
+    "situation": "Today is Monday 12 October 2026 and you are running Project Kompas: the company is rolling out a new customer support system in four countries. The finance director is preparing a quarterly overview and asks you how the project stands financially.",
+    "task": "Answer the finance director: how much the project has cost so far, how much more it will cost and whether it will fit within the approved budget of €168,000 excluding VAT. Work from the invoice export and the plan of remaining costs.",
+    "deliverable": "A short e-mail to the finance director, at most 800 characters.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "faktury",
+      "title": "Project invoice export as of 9 Oct",
+      "file": "data/i18n/en/project-manager/invoices_2026-10-09.csv",
+      "type": "csv",
+      "rows": 10,
+      "period": "invoices issued from 22 June to 5 October 2026",
+      "dictionary": [
+        {
+          "column": "invoice_number",
+          "meaning": "Supplier's invoice number"
+        },
+        {
+          "column": "supplier",
+          "meaning": "Supplier"
+        },
+        {
+          "column": "description",
+          "meaning": "What the invoice is for"
+        },
+        {
+          "column": "amount_excl_vat_eur",
+          "meaning": "Amount excluding VAT, in euros"
+        },
+        {
+          "column": "issue_date",
+          "meaning": "Date the invoice was issued"
+        },
+        {
+          "column": "booking_date",
+          "meaning": "When the invoice was entered into the accounting system"
+        },
+        {
+          "column": "status",
+          "meaning": "\"paid\" or \"approved for payment\""
+        }
+      ]
+    },
+    {
+      "id": "plan-nakladu",
+      "title": "Plan of remaining costs (9 Oct)",
+      "file": "data/i18n/en/project-manager/remaining_costs_plan.md",
+      "type": "markdown"
+    }
+  ]
+}

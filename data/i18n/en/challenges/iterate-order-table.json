@@ -1,0 +1,16 @@
+{
+  "id": "iterate-order-table",
+  "skill": "iteration",
+  "order": 2,
+  "title": "Table for import",
+  "minutes": 5,
+  "situation": "From e-mails you have 30 orders and you need a table from them to import into the accounting system. The import accepts only three columns in this order: *Date* in the format 03/11/2026 (day/month/year), *Customer* and *Amount* with a decimal comma, for example 12450,00. No other rows or columns.\n\nThe AI returned a table, here are its beginning and end:",
+  "aiOutput": "| Order | Date and time | Customer | Amount |\n|---|---|---|---:|\n| 1 | 2026-11-03 09:14 | Northfield Ltd | 12450.00 |\n| 2 | 2026-11-03 11:02 | Anna Weber | 3890.50 |\n| 3 | 2026-11-04 08:47 | Eastbridge Construction Ltd | 45200.00 |\n| … | … | … | … |\n| 30 | 2026-11-12 16:20 | Mill Street Bakery | 7650.00 |\n| **Total** | | | **187320.50** |",
+  "task": "Write the next message to the AI that will get you a table you can import straight away.",
+  "rubric": {
+    "1": "Writes only \"that's not it, try again\" with no specific objection.",
+    "2": "Names one thing that is wrong and leaves the rest to the AI.",
+    "3": "Names specifically what is wrong and says what it should look like.",
+    "4": "Names specifically what is wrong, says exactly what it should look like and steers the AI so that the next version is usable."
+  }
+}

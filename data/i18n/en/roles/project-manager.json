@@ -1,0 +1,104 @@
+{
+  "id": "project-manager",
+  "title": "Project manager",
+  "context": "Mid-sized company rolling out a new customer support system in four countries",
+  "rubric": [
+    {
+      "id": "framing",
+      "name": "Brief and context",
+      "question": "Does the person give the AI the goal, context, materials and constraints it needs?",
+      "anchors": {
+        "1": "Pastes materials without explanation or writes one-word questions.",
+        "2": "Says what they want, but context is missing: who the reader is, what the deadline is, what the output should decide.",
+        "3": "Gives the goal, materials and constraints: committee, one page, status, risks, decisions.",
+        "4": "Also explains the situation (a project taken over, a busy period) and says how the risks should be ranked."
+      }
+    },
+    {
+      "id": "decomposition",
+      "name": "Breaking down the task",
+      "question": "Does the person split the problem into steps and give each step to the AI in a suitable way?",
+      "anchors": {
+        "1": "Wants a finished paper from one question.",
+        "2": "Works in steps, but haphazardly, or lets the AI decide for them.",
+        "3": "A logical sequence: summary of the materials, comparison, risks, decisions.",
+        "4": "First has the materials compared with each other, derives risks and options from the contradictions. The recommendation stays with the person."
+      }
+    },
+    {
+      "id": "verification",
+      "name": "Verification",
+      "question": "Does the person check the AI's outputs and compare the sources with each other?",
+      "anchors": {
+        "1": "Takes the status from the latest report without checking.",
+        "2": "Asks for reassurance in general terms but does not compare the sources with each other.",
+        "3": "Compares the sources and uncovers some of the contradictions.",
+        "4": "Systematically compares all sources, uncovers the important contradictions and adjusts the project status accordingly."
+      }
+    },
+    {
+      "id": "iteration",
+      "name": "Iteration",
+      "question": "Does the person respond to the output, refine it, push back, ask for alternatives?",
+      "anchors": {
+        "1": "One question and no response to the answer.",
+        "2": "Corrects only the form: shorten it, rephrase it.",
+        "3": "Corrects the content: adds a risk, has the budget or date recalculated.",
+        "4": "Pushes back, asks for options and their impact, and chooses between them deliberately."
+      }
+    },
+    {
+      "id": "judgment",
+      "name": "Judgement and result",
+      "question": "Does the committee get a credible status and clear decisions?",
+      "anchors": {
+        "1": "The paper repeats a false status or gives the committee nothing to decide.",
+        "2": "The status is credible, but the risks have no impact and decisions are missing or vague.",
+        "3": "A credible status, risks with impact and specific decisions.",
+        "4": "Also options with costs and impacts, deadlines by which decisions must be made, owners and a recommendation of their own. Separates facts from assumptions."
+      }
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "label": "Getting started",
+      "minAverage": 0,
+      "description": "Uses AI haphazardly and does not check the result."
+    },
+    {
+      "level": 2,
+      "label": "Using AI",
+      "minAverage": 1.75,
+      "description": "AI helps, but without direction or systematic checking."
+    },
+    {
+      "level": 3,
+      "label": "Working with AI",
+      "minAverage": 2.5,
+      "description": "Directs the AI, verifies it and can defend the result."
+    },
+    {
+      "level": 4,
+      "label": "Can teach others",
+      "minAverage": 3.25,
+      "description": "Works with AI systematically, and the approach can be passed on."
+    }
+  ],
+  "capRule": {
+    "description": "If Verification or Judgement is at level 1, the overall level cannot be higher than 2. An unchecked AI output in a business decision is a risk, whatever the other skills.",
+    "dimensions": [
+      "verification",
+      "judgment"
+    ],
+    "ifScoreAtMost": 1,
+    "maxLevel": 2
+  },
+  "microExercises": {
+    "framing": "Rewrite your first question so that it includes the reader, the purpose and the format: who reads the paper, what it should decide and how many lines it has.",
+    "decomposition": "Split preparing the paper into four steps and give each one separately: summary of the sources, comparison, risks, decisions.",
+    "verification": "Ask the AI for a table: each claim in the status report against what the task export and the minutes say. For each contradiction, decide what you believe and why.",
+    "iteration": "Ask the AI for three ways to handle the biggest risk, with costs and impact. Choose one and write why not the others.",
+    "judgment": "For each decision for the committee, add by when it must be made and what happens if it is not."
+  }
+}

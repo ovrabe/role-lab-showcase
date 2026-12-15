@@ -1,3 +1,4 @@
+import { localizedTaskId, type Locale } from "../i18n/locale.js";
 import { dimensionIds } from "../roles/roleSchema.js";
 import { ChallengeConfig, ChallengeKey } from "./challengeSchema.js";
 
@@ -15,13 +16,18 @@ function describeIssues(issues: { path: PropertyKey[]; message: string }[]): str
   return issues.map((issue) => `${issue.path.map(String).join(".") || "(celý soubor)"}: ${issue.message}`);
 }
 
-/** Validates the public challenge files. No file access here: the page and the server pass them in. */
-export function parseChallenges(challengeFiles: Record<string, unknown>): LoadedChallenges {
+/**
+ * Validates the public challenge files. No file access here: the page and the server pass them in.
+ * A translation (data/i18n/<locale>/challenges) keeps the Czech id in its file; the app gives it the
+ * language in front ("en-verify-quarterly-sales"), like translated tasks.
+ */
+export function parseChallenges(challengeFiles: Record<string, unknown>, locale: Locale = "cs"): LoadedChallenges {
   const challenges: ChallengeConfig[] = [];
   const errors: ChallengeLoadError[] = [];
 
   for (const [path, content] of Object.entries(challengeFiles)) {
-    const file = `data/challenges/${fileName(path)}`;
+    const folder = locale === "cs" ? "data/challenges" : `data/i18n/${locale}/challenges`;
+    const file = `${folder}/${fileName(path)}`;
     const result = ChallengeConfig.safeParse(content);
     if (!result.success) {
       errors.push({ file, problems: describeIssues(result.error.issues) });
@@ -29,14 +35,14 @@ export function parseChallenges(challengeFiles: Record<string, unknown>): Loaded
       // One name for the file and the id, so the key file is easy to find.
       errors.push({ file, problems: [`id: soubor se musí jmenovat ${result.data.id}.json`] });
     } else {
-      challenges.push(result.data);
+      challenges.push({ ...result.data, id: localizedTaskId(result.data.id, locale) });
     }
   }
 
   const seen = new Set<string>();
   for (const challenge of challenges) {
     const place = `${challenge.skill} ${challenge.order}`;
-    if (seen.has(place)) errors.push({ file: `data/challenges/${challenge.id}.json`, problems: [`order: pořadí ${place} už má jiná výzva`] });
+    if (seen.has(place)) errors.push({ file: challenge.id, problems: [`order: pořadí ${place} už má jiná výzva`] });
     seen.add(place);
   }
 

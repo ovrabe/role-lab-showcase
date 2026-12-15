@@ -1,0 +1,93 @@
+{
+  "id": "ai-tech-lead-model-migration",
+  "roleId": "ai-tech-lead",
+  "title": "Moving to a new model",
+  "difficulty": 3,
+  "assistantContext": "staff at a software company",
+  "timeLimitMinutes": 45,
+  "brief": {
+    "situation": "You are the AI tech lead at a company that runs an e-shop platform. The Lark S model currently routes customer support requests into queues and powers the help-centre chatbot. The supplier has announced it will retire the model on 15 February 2027. The team compared two replacements and proposes Lark S2 from the same supplier.",
+    "task": "Recommend to the CTO which model should replace Lark S and how to plan the switch. The most expensive mistake is still a complaint with a legal risk ending up in the ordinary queue. For the chatbot, 95% of answers must arrive within 4 seconds. Running the models may cost at most €800 a month.",
+    "deliverable": "A one-page recommendation for the CTO, at most 2,500 characters: which model, why, what it costs, a switch-over plan with dates and the main risks.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "oznameni-dodavatele",
+      "title": "Supplier notice about retiring Lark S",
+      "file": "data/i18n/en/ai-tech-lead/supplier_notice.md",
+      "type": "markdown"
+    },
+    {
+      "id": "porovnani-nahrad",
+      "title": "The team's comparison of replacements",
+      "file": "data/i18n/en/ai-tech-lead/replacement_comparison.md",
+      "type": "markdown"
+    },
+    {
+      "id": "vysledky-pozadavky",
+      "title": "Test results by request",
+      "file": "data/i18n/en/ai-tech-lead/results_by_request.csv",
+      "type": "csv",
+      "rows": 300,
+      "period": "300 requests from October 2026, test on 17–18 November 2026",
+      "dictionary": [
+        {
+          "column": "request_id",
+          "meaning": "Request number in the support system"
+        },
+        {
+          "column": "category",
+          "meaning": "Queue the request belongs to according to support staff"
+        },
+        {
+          "column": "correct_lark_s2",
+          "meaning": "1 if Lark S2 routed the request to the correct queue, otherwise 0"
+        },
+        {
+          "column": "correct_quill_mini",
+          "meaning": "1 if Quill Mini routed the request to the correct queue, otherwise 0"
+        }
+      ]
+    },
+    {
+      "id": "mereni-provozu",
+      "title": "Shadow-run measurements",
+      "file": "data/i18n/en/ai-tech-lead/shadow_run_measurements.csv",
+      "type": "csv",
+      "rows": 6,
+      "period": "Week of 9–15 November 2026; the models ran alongside Lark S without affecting customers",
+      "dictionary": [
+        {
+          "column": "model",
+          "meaning": "Measured model"
+        },
+        {
+          "column": "use",
+          "meaning": "routing = routing support requests, chatbot = help-centre chatbot"
+        },
+        {
+          "column": "calls_per_month",
+          "meaning": "How many model calls this use has per month"
+        },
+        {
+          "column": "avg_input_tokens",
+          "meaning": "Average number of tokens the model reads in one call (instructions, examples, question)"
+        },
+        {
+          "column": "avg_output_tokens",
+          "meaning": "Average number of tokens the model writes in one call"
+        },
+        {
+          "column": "latency_median_s",
+          "meaning": "Half of the answers arrived faster than this time, in seconds"
+        },
+        {
+          "column": "latency_p95_s",
+          "meaning": "95% of the answers arrived faster than this time, in seconds"
+        }
+      ]
+    }
+  ]
+}

@@ -88,7 +88,7 @@ await check("vysvětlení skóre odmítne pokus bez hodnocení", async () => {
 
 // Every page has its own address (src/screenUrl.ts). Vercel answers each with the one page of the
 // app, through the rewrite in vercel.json; this is the check that the rewrite works live.
-const pagePaths = ["/o-projektu", "/jak-hodnotime", "/prohlidka", "/vyzvy", "/vyzva/decompose-tender", "/role/project-manager", "/ukol/project-manager-budget", "/ukol/project-manager-budget/podklady", "/ukol/project-manager-budget/asistent", "/profil", "/co-je-noveho", "/testovani", "/vlastni-vyzva", "/vlastni-vyzva/abcdefghijkl", "/admin", "/admin/ukoly", "/neexistuje"];
+const pagePaths = ["/o-projektu", "/jak-hodnotime", "/prohlidka", "/vyzvy", "/vyzva/decompose-tender", "/role/project-manager", "/ukol/project-manager-budget", "/ukol/project-manager-budget/podklady", "/ukol/project-manager-budget/asistent", "/profil", "/co-je-noveho", "/testovani", "/vlastni-vyzva", "/vlastni-vyzva/abcdefghijkl", "/admin", "/admin/ukoly", "/neexistuje", "/en", "/en/tour", "/en/custom-task/abcdefghijkl"];
 await check("každá adresa stránky vrací stránku aplikace", async () => {
   for (const path of pagePaths) {
     const response = await fetch(`${base}${path}`);

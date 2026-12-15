@@ -1,5 +1,6 @@
 import { isWebBuild } from "../buildFlags";
 import { apiHeaders } from "./apiHeaders";
+import { customTaskIdOf } from "../customTask/customTaskRole";
 
 /**
  * Anonymous usage counts for the author (web version only): which screens are opened, how
@@ -26,7 +27,8 @@ type Extra = Record<string, string | number>;
 export function track(event: StatsEvent, id: string, extra: Extra = {}): void {
   if (!isWebBuild) return;
   // Generated custom tasks have random ids; they are counted together.
-  const reportedId = id.startsWith("custom-") ? "custom" : id;
+  // Czech ones are "custom-<id>", English ones "en-custom-<id>".
+  const reportedId = customTaskIdOf(id) !== null ? "custom" : id;
   try {
     void fetch("/api/stats", {
       method: "POST",

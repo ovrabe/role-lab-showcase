@@ -2,6 +2,7 @@ import { addMetrics, measureCall } from "./metrics.js";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { buildGeneratorPrompt } from "../src/customTask/generatorPrompt.js";
+import { buildRequestText } from "../src/customTask/requestText.js";
 import { checkGeneratedTask, publicPart, type PublicGeneratedTask } from "../src/customTask/generatedTask.js";
 import { asClaudeError, mayTryAgain, parseJsonReply, type HandlerDeps } from "./handlers.js";
 import { badRequest, json, limitReachedResponse, limitResponse, readJson } from "./http.js";
@@ -9,7 +10,7 @@ import { handleClaudeFailure } from "./claudeFailure.js";
 import { cutOffEstimator, reserveBudget, settleAfter, worstCaseMicroUsd, type BudgetReservation } from "./spendBudget.js";
 import { callDeadline, generatorModel, maxOutputTokens, type CallDeadline } from "./claudeClient.js";
 import { giveBackToLimit } from "./rateLimit.js";
-import type { CustomTaskStore } from "./customTaskStore.js";
+import { customTaskLocales, type CustomTaskStore } from "./customTaskStore.js";
 import { hasBlockingData } from "../src/customTask/sensitiveData.js";
 import { countCustomTask } from "./statsHandler.js";
 
@@ -26,6 +27,8 @@ const CustomTaskRequest = z.object({
   situation: z.string().trim().min(40).max(1500),
   deliverable: z.string().trim().max(500),
   data: z.string().trim().max(4000).nullable(),
+  // The page's language (only the languages with the whole app); the task is generated in it.
+  locale: z.enum(customTaskLocales).default("cs"),
 });
 
 export type CustomTaskResponse =
@@ -35,11 +38,10 @@ export type CustomTaskResponse =
 
 export type CustomTaskDeps = HandlerDeps & { customTasks: CustomTaskStore };
 
-/** The description as the generator gets it: the same text the person saw in the preview. */
+/** The description as the generator gets it: the same text the person saw in the preview, in its language. */
 export function describeRequest(input: z.infer<typeof CustomTaskRequest>): string {
-  return [`Role: ${input.role}`, `Situace: ${input.situation}`, `Co má výsledek obsahovat: ${input.deliverable || "neuvedeno"}`, input.data ? `\n${input.data}` : ""]
-    .join("\n")
-    .trim();
+  const { locale, ...fields } = input;
+  return buildRequestText(fields, locale);
 }
 
 export async function handleCustomTask(request: Request, deps: CustomTaskDeps): Promise<Response> {
@@ -56,7 +58,7 @@ export async function handleCustomTask(request: Request, deps: CustomTaskDeps): 
   }
 
   if (await customTasks.isGenerationOff()) return badRequest("custom_tasks_off", "Custom tasks are switched off.", 503);
-  const prompt = buildGeneratorPrompt(describeRequest(parsed.data));
+  const prompt = buildGeneratorPrompt(describeRequest(parsed.data), parsed.data.locale);
   const promptChars = prompt.system.length + prompt.user.length;
   const deadline = callDeadline(request);
   const full = await limitReachedResponse(limiter, "customTask", request);
@@ -96,11 +98,12 @@ async function generateWithinBudget(
       await call.finish(failure.code);
       return json({ kind: "error", code: failure.code, message: failure.message } satisfies CustomTaskResponse);
     }
-    const checked = checkGeneratedTask(parseJsonReply(reply));
+    const checked = checkGeneratedTask(parseJsonReply(reply), input.locale);
     if (checked.ok) {
       const id = randomBytes(9).toString("base64url");
       try {
-        await customTasks.save({ id, createdAt: new Date().toISOString(), input, task: checked.task });
+        const { locale, ...typed } = input;
+        await customTasks.save({ id, createdAt: new Date().toISOString(), input: typed, task: checked.task, ...(locale === "cs" ? {} : { locale }) });
       } catch (error) {
         console.error("Custom task store failed:", error);
         return badRequest("service_unavailable", "Could not store the task.", 503);

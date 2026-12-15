@@ -7,9 +7,10 @@ import { getEvaluatorKey } from "../src/evaluation/evaluatorKeys";
 import { loadPreviewSamples } from "../src/evaluation/previewFixture";
 import { loadCalibrationRuns } from "../src/calibration/calibrationFixtures";
 // A session to build prompts from: a sample evaluation if the task has one, otherwise its
-// first calibration run (new tasks get samples only after they are calibrated).
+// first calibration run (new tasks get samples only after they are calibrated). The English
+// tasks have neither until their calibration runs are written (docs/LOKALIZACE.md, step 4d).
 const sessionFor = (task: Parameters<typeof loadPreviewSamples>[0]) =>
-  loadPreviewSamples(task)[0]?.session ?? loadCalibrationRuns(task)[0].session;
+  loadPreviewSamples(task)[0]?.session ?? loadCalibrationRuns(task)[0]?.session;
 
 import { buildAssistantTurns } from "../src/prompts/assistant";
 import { buildEvaluatorPrompt } from "../src/prompts/evaluator";
@@ -24,11 +25,12 @@ const page = loadRoles();
 describe("server content matches the page", () => {
   it("loads the same active roles without errors", () => {
     expect(server.roles.errors).toEqual([]);
-    // The server serves every language at once; the Romanian tasks follow the Czech ones.
-    expect(server.roles.activeRoles).toEqual([...page.activeRoles, ...loadRoles("ro").activeRoles]);
+    // The server serves every language at once; the translated tasks follow the Czech ones.
+    expect(server.roles.activeRoles).toEqual([...page.activeRoles, ...loadRoles("ro").activeRoles, ...loadRoles("en").activeRoles]);
   });
 
-  describe.each(page.activeRoles.map((role) => [role.id, role] as const))("%s", (_id, role) => {
+  const allTasks = [...page.activeRoles, ...loadRoles("ro").activeRoles, ...loadRoles("en").activeRoles];
+  describe.each(allTasks.map((role) => [role.id, role] as const))("%s", (_id, role) => {
     it("reads every material file with the same text", () => {
       for (const material of role.materials) {
         expect(server.getMaterialText(material.file)).toBe(getMaterialText(material.file));
@@ -59,8 +61,8 @@ describe("server content matches the page", () => {
       );
     });
 
-    it("builds the same evaluator prompt", () => {
-      const session = sessionFor(role);
+    it.skipIf(!sessionFor(role))("builds the same evaluator prompt", () => {
+      const session = sessionFor(role)!;
       expect(buildEvaluatorPrompt(role, server.getEvaluatorKey(role.id)!, session)).toBe(
         buildEvaluatorPrompt(role, getEvaluatorKey(role.id)!, session),
       );

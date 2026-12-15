@@ -1,0 +1,16 @@
+{
+  "id": "framing-survey-summary",
+  "skill": "framing",
+  "order": 2,
+  "title": "Survey briefing for management",
+  "minutes": 5,
+  "situation": "Tomorrow morning management is meeting to decide whether to strengthen customer support. You have an export of a satisfaction survey: 412 responses, with the columns *region*, *satisfaction* (1–5) and *comment*. You need a one-page briefing.\n\nThe first attempt looked like this:\n\n> Summarise the survey for me.",
+  "aiOutput": "The survey shows that customers are mostly satisfied with your services, but there is room for improvement. Some customers mention longer waiting times, others appreciate the helpfulness of staff. I recommend monitoring feedback regularly and working on improving communication. Overall, it can be said that customer satisfaction is key to the company's success and should remain a priority.",
+  "task": "Write a new brief for the AI that will get you a briefing you can use at the meeting.",
+  "rubric": {
+    "1": "Repeats the general brief, for example \"summarise it better\".",
+    "2": "Adds one important thing, for example length, but the AI still does not know what the briefing is for.",
+    "3": "Says who the briefing is for and what for, what format it should have and what the AI should calculate from the data.",
+    "4": "The brief contains the purpose, the format, specific calculations from the data and an instruction to give numbers and not to estimate anything."
+  }
+}

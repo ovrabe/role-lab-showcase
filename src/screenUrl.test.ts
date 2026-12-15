@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Screen } from "./AppScreens";
-import { adminSegmentOf, pathToScreen, screenToPath, searchWithoutScreenFlags, sharedTaskIdOf, taskPath, taskSegmentOf, type KnownContent } from "./screenUrl";
+import { adminSegmentOf, pathToScreen, screenToPath, searchWithoutScreenFlags, sharedTaskIdOf, taskPartOf, taskPath, type KnownContent } from "./screenUrl";
 import { loadRoles } from "./roles/loadRoles";
 import { loadChallenges } from "./challenges/loadChallenges";
 
@@ -61,7 +61,7 @@ describe("screen addresses", () => {
   it("never puts a custom task's id into a path (it is the key to its shared link)", () => {
     const path = screenToPath({ name: "task", roleId: "custom-3f9a1c0b7d" });
     expect(path).toBe("/ukol/vlastni");
-    expect(taskPath("custom-3f9a1c0b7d", "podklady")).toBe("/ukol/vlastni/podklady");
+    expect(taskPath("custom-3f9a1c0b7d", "materials")).toBe("/ukol/vlastni/podklady");
     expect(path).not.toContain("3f9a1c0b7d");
   });
 
@@ -117,18 +117,20 @@ describe("screen addresses", () => {
 
 describe("tabs inside a task and the admin", () => {
   it("opens the task on any of its tabs and on its result", () => {
-    for (const segment of ["zadani", "podklady", "asistent", "odevzdani", "vysledek"]) {
+    const parts = { zadani: "brief", podklady: "materials", asistent: "assistant", odevzdani: "submit", vysledek: "result" } as const;
+    for (const [segment, part] of Object.entries(parts)) {
       expect(pathToScreen(`/ukol/project-manager-budget/${segment}`, known)).toEqual({ name: "task", roleId: "project-manager-budget" });
-      expect(taskSegmentOf(`/ukol/project-manager-budget/${segment}`)).toBe(segment);
+      expect(taskPartOf(`/ukol/project-manager-budget/${segment}`)).toBe(part);
+      expect(taskPath("project-manager-budget", part)).toBe(`/ukol/project-manager-budget/${segment}`);
     }
-    expect(taskPath("project-manager-budget", "podklady")).toBe("/ukol/project-manager-budget/podklady");
+    expect(taskPath("project-manager-budget", "materials")).toBe("/ukol/project-manager-budget/podklady");
   });
 
   it("does not know a tab that does not exist, and reads none from other pages", () => {
     expect(pathToScreen("/ukol/project-manager-budget/neco", known)).toBeNull();
-    expect(taskSegmentOf("/ukol/project-manager-budget")).toBeNull();
-    expect(taskSegmentOf("/ukol/project-manager-budget/neco")).toBeNull();
-    expect(taskSegmentOf("/role/project-manager/podklady")).toBeNull();
+    expect(taskPartOf("/ukol/project-manager-budget")).toBeNull();
+    expect(taskPartOf("/ukol/project-manager-budget/neco")).toBeNull();
+    expect(taskPartOf("/role/project-manager/podklady")).toBeNull();
   });
 
   it("opens the admin on any of its tabs", () => {

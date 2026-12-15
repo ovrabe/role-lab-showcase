@@ -1,22 +1,18 @@
 import { TrapStatusIcon } from "../result/TrapReview";
 import type { ChallengeResult } from "./challengeResult";
 import type { ChallengeConfig } from "./challengeSchema";
-
-// Neutral wording: the person may be anyone. "partial" means the answer pointed the right
-// way without naming the problem.
-const trapStatusLabels = {
-  caught: "Zachyceno",
-  partial: "Naznačeno, ale nepojmenováno",
-  missed: "Nezachyceno",
-} as const;
+import { t } from "../i18n";
 
 /** The result of one challenge: score with its rubric line, quotes, what was hidden, a tip. */
 export function ChallengeResultView({ challenge, result }: { challenge: ChallengeConfig; result: ChallengeResult }) {
+  // Neutral wording: the person may be anyone. "partial" means the answer pointed the right
+  // way without naming the problem.
+  const text = t().challengeResult;
   return (
     <div className="space-y-6">
       <section aria-labelledby="challenge-score-heading" className="card space-y-3">
         <h2 id="challenge-score-heading" className="flex items-baseline gap-3">
-          Hodnocení
+          {text.heading}
           <span className="text-3xl font-semibold tabular-nums text-accent">
             {result.score}
             <span className="text-lg text-ink-muted"> / 4</span>
@@ -38,8 +34,8 @@ export function ChallengeResultView({ challenge, result }: { challenge: Challeng
       <section aria-labelledby="challenge-traps-heading" className="space-y-4">
         <div>
           {/* Neutral for every skill: not every challenge is about errors in the AI's output. */}
-          <h2 id="challenge-traps-heading">Co výzva skrývala</h2>
-          <p className="text-ink-muted">Tohle měla dobrá odpověď zachytit.</p>
+          <h2 id="challenge-traps-heading">{text.hidden}</h2>
+          <p className="text-ink-muted">{text.hiddenIntro}</p>
         </div>
         {result.traps.map((trap) => (
           <article key={trap.id} className="card space-y-2">
@@ -48,7 +44,7 @@ export function ChallengeResultView({ challenge, result }: { challenge: Challeng
               <div className="min-w-0">
                 <h3>{trap.title}</h3>
                 <p className="mt-1 inline-flex rounded-full bg-paper px-3 py-0.5 text-sm font-semibold text-ink-muted">
-                  {trapStatusLabels[trap.status]}
+                  {text.trapStatus[trap.status]}
                 </p>
               </div>
             </div>
@@ -60,7 +56,7 @@ export function ChallengeResultView({ challenge, result }: { challenge: Challeng
 
       {result.tip && (
         <section aria-labelledby="challenge-tip-heading" className="card space-y-2">
-          <h2 id="challenge-tip-heading">Tip na příště</h2>
+          <h2 id="challenge-tip-heading">{text.tip}</h2>
           <p>{result.tip}</p>
         </section>
       )}
@@ -68,7 +64,7 @@ export function ChallengeResultView({ challenge, result }: { challenge: Challeng
       {result.humanReviewFlags.length > 0 && (
         <section aria-labelledby="challenge-flags-heading" className="rounded-control bg-notice text-notice-ink p-4 space-y-1">
           <h2 id="challenge-flags-heading" className="text-base">
-            K ověření člověkem
+            {text.toCheck}
           </h2>
           <ul className="list-disc pl-5">
             {result.humanReviewFlags.map((flag) => (
@@ -84,8 +80,8 @@ export function ChallengeResultView({ challenge, result }: { challenge: Challeng
 function Quote({ text, verified }: { text: string; verified: boolean }) {
   return (
     <blockquote className="border-l-2 border-accent pl-3 text-ink-muted">
-      „{text}“
-      {!verified && <span className="ml-2 text-sm text-notice-ink">(citace v odpovědi není doslova)</span>}
+      {t().challengeResult.quoted(text)}
+      {!verified && <span className="ml-2 text-sm text-notice-ink">{t().challengeResult.notVerbatim}</span>}
     </blockquote>
   );
 }

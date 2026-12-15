@@ -3,7 +3,7 @@ import type { Screen } from "./AppScreens";
 import { homeScreen } from "./homeScreen";
 import { roleOfTask } from "./roles/taskRoles";
 import { isWebBuild } from "./buildFlags";
-import { screenToPath, searchWithoutScreenFlags, sharedTaskIdOf } from "./screenUrl";
+import { screenToPath, searchWithoutScreenFlags, sharedTaskIdOf, sharedTaskPath } from "./screenUrl";
 import { customTaskIdOf } from "./customTask/customTaskRole";
 
 // The screens the person came through, so the arrows in the header work like a browser's:
@@ -53,7 +53,7 @@ export function startingUrl(screen: Screen, isOpened: boolean, opened: { pathnam
   // The old shared link carries the task's id in the query; the new one has it in the path.
   if (screen.name === "customTask") {
     const sharedId = sharedTaskIdOf(opened);
-    return sharedId ? `/vlastni-vyzva/${encodeURIComponent(sharedId)}${labels}` : path + labels;
+    return sharedId ? sharedTaskPath(sharedId) + labels : path + labels;
   }
   // A task or the admin opened on a tab (/ukol/<id>/podklady) keeps it.
   const isSubPage = pathname.startsWith(`${path}/`) && (screen.name === "task" || screen.name === "admin");

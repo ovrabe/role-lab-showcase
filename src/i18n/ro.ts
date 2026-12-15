@@ -1,4 +1,11 @@
 import type { Messages } from "./cs.js";
+import { homeEn } from "./areas/home.js";
+import { tourEn } from "./areas/tour.js";
+import { challengesEn } from "./areas/challenges.js";
+import { profileEn } from "./areas/profile.js";
+import { methodologyEn } from "./areas/methodology.js";
+import { customTaskEn } from "./areas/customTask.js";
+import { makingEn } from "./areas/making.js";
 
 // Romanian texts of the participant's path (docs/LOKALIZACE.md, step 2). Informal "tu",
 // and no adjectives or past participles that agree with the person, so the text fits anyone.
@@ -22,6 +29,15 @@ const characters = (formatted: string) => {
 };
 
 export const ro: Messages = {
+  // Screens a Romanian page does not have (home, tour, …) stay in English.
+  ...homeEn,
+  ...tourEn,
+  ...challengesEn,
+  ...profileEn,
+  ...methodologyEn,
+  ...customTaskEn,
+  ...makingEn,
+
   locale: "ro-RO",
   formatAverage: (average: number) => average.toFixed(1).replace(".", ","),
   outOfFour: (score: number) => `${score} din 4`,
@@ -45,6 +61,7 @@ export const ro: Messages = {
     help: "Ajutor",
     helpLabel: "Ajutor: cum funcționează",
     savedNote: "Sarcina începută a rămas salvată",
+    language: "Limba",
   },
 
   beta: {
@@ -299,6 +316,7 @@ export const ro: Messages = {
   },
 
   result: {
+    quoted: (quote: string) => `„${quote}“`,
     overallLevel: "Nivelul general",
     adjustedByReviewer: ", modificat de evaluator",
     levelOf: (level: number, total: number) => `Nivelul ${level} din ${total}`,

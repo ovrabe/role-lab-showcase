@@ -17,7 +17,7 @@ Výsledkem je **jedna samostatná HTML stránka**, kterou autor publikuje v clau
 - `data/<role>/` — podklady k úkolům každé role
 - `evaluator-data/*.key.json` — klíče hodnotitele k úkolům, `evaluator-data/challenges/*.key.json` k výzvám
 
-Rolí je devět: category manager a projektový manažer (každá se třemi obtížnostmi), od verze 1.4.0 AI tech lead, recruiter, marketér, IT helpdesk, QA a molekulární biolog a od verze 1.6.0 controller (zatím s úkolem obtížnosti 1). Kód nesmí mít nic natvrdo pro jednu roli.
+Rolí je devět: category manager a projektový manažer (každá se třemi obtížnostmi), od verze 1.4.0 AI tech lead, recruiter, marketér, IT helpdesk, QA a molekulární biolog a od verze 1.6.0 controller (zatím s úkolem obtížnosti 1). Od verze 3.1.0 má recruiter navíc rumunskou cestu řešitele (`/ro/recruiter`, beta, jen webová verze, obsah v `data/i18n/ro/` a `evaluator-data/i18n/ro/`, plán v `docs/LOKALIZACE.md`). Od verze 3.2.0 je celá aplikace i v angličtině na `/en/…` (britská angličtina, jen webová verze); anglické jsou role AI tech lead, projektový manažer a recruiter i všech 15 výzev (obsah v `data/i18n/en/` a `evaluator-data/i18n/en/`), zbylých šest rolí zatím jen česky. Kód nesmí mít nic natvrdo pro jednu roli ani pro jeden jazyk.
 
 Tyto soubory neměň bez mého souhlasu. Když narazíš na rozpor mezi nimi, zeptej se.
 

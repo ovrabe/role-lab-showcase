@@ -1,0 +1,13 @@
+area,item,country,status,owner,note
+System,Security approval of production access (PK-219),all,Done,IT security,Approved 20 Oct
+System,Integration with the order system in production (PK-212),all,Done,IT integration,Deployed 22 Oct
+System,User acceptance testing (UAT),all,Done,Head of support,Test report 23 Oct
+Data,Migration of tickets from the last 12 months,all,Done,Tikeo,"Trial migration 21 Oct, error rate 0.8%"
+Data,Export of older tickets to the archive,all,Done,Tikeo,
+People,Agent training,CZ,Done,Head of support CZ,
+People,Agent training,SK,Done,Head of support SK,
+People,Agent training,PL,Done,Head of support PL,
+People,Agent training,HU,Done,Head of support HU,Training sessions took place as planned
+People,Extra supplier support for the first two weeks (PK-357),all,Done,Tikeo,Ordered for 2–13 Nov
+Communication,Notice to customers about new contact details,all,Done,Marketing,Goes out 30 Oct
+Operations,Fallback to the old system in case of a serious outage,all,Ready,IT operations,The old system runs in parallel until the licence ends on 30 Nov

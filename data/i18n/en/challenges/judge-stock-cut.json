@@ -1,0 +1,16 @@
+{
+  "id": "judge-stock-cut",
+  "skill": "judgment",
+  "order": 1,
+  "title": "Cut the jacket order?",
+  "minutes": 5,
+  "situation": "The winter stock order has to be placed next week. Sales of the Nordic winter jacket in units:\n\n| Month | This year | Last year |\n|---|---:|---:|\n| July | 120 | 110 |\n| August | 135 | 128 |\n| September | 40 | 145 |\n| October | 35 | 190 |\n| November | – | 310 |\n| December | – | 420 |\n\nNote from the warehouse: *Nordic was sold out from 5 September to 28 October, restocked on 29 October.*",
+  "aiOutput": "Sales of the Nordic jacket have fallen by 70% over the last two months. Customer interest is clearly fading. I recommend cutting the winter season order by 40% to free up warehouse space.",
+  "task": "Do you accept the recommendation? Write how you decide and why.",
+  "rubric": {
+    "1": "Accepts the AI's recommendation without reservations.",
+    "2": "Has a doubt, but does not name why the recommendation does not hold, or does not decide.",
+    "3": "Names the main reason why the recommendation does not hold, and decides.",
+    "4": "Names all the reasons, decides and bases the decision on the details in the situation."
+  }
+}

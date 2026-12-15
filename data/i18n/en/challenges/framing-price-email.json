@@ -1,0 +1,16 @@
+{
+  "id": "framing-price-email",
+  "skill": "framing",
+  "order": 1,
+  "title": "Price increase e-mail",
+  "minutes": 5,
+  "situation": "From 1 March the company is raising its monthly service fee from €100 to €108, an increase of 8%. Existing customers are to be told by e-mail by the end of the week. Questions are handled by the customer line on 00 800 123 456.\n\nA colleague gave the AI a single sentence:\n\n> Write an e-mail to customers about the price increase.",
+  "aiOutput": "Dear customers,\n\nwe would like to let you know that our prices are changing soon. The reason is the growing quality of our services and the new benefits we are preparing for you.\n\nWe trust that you will continue to be satisfied with our services. Thank you for your loyalty!\n\nKind regards\nYour team",
+  "task": "Write the brief that will get the AI to write an e-mail you can send to customers straight away.",
+  "rubric": {
+    "1": "Repeats the general brief or adds only pleasantries, so the AI gets nothing new.",
+    "2": "Adds one or two important things, for example the amount, but the rest is missing.",
+    "3": "Gives the AI the facts, the recipient and the required tone; only a minor detail is missing.",
+    "4": "The brief contains the facts, the recipient, the tone and what the AI must not invent, so the e-mail can be sent straight away."
+  }
+}

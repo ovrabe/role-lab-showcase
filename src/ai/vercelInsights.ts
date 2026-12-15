@@ -12,7 +12,7 @@ import { isWebBuild } from "../buildFlags";
 /**
  * The address Vercel gets: query values are dropped (the old link ?vlastni-vyzva=<id> would hand
  * over someone's task), only the names stay, so ?utm_source is still visible. The id in the path
- * of the new shared link /vlastni-vyzva/<id> is replaced the same way.
+ * of the new shared link /vlastni-vyzva/<id> (in English /en/custom-task/<id>) is replaced the same way.
  * UTM values stay, they are the campaign labels the author puts into links on purpose.
  */
 export function sanitizeUrl(url: string): string {
@@ -31,8 +31,13 @@ export function sanitizeUrl(url: string): string {
     } catch {
       // A broken escape: the raw path is checked as it is.
     }
-    if (/^\/+vlastni-vyzva\/+[^/]/i.test(readable)) parsed.pathname = "/vlastni-vyzva/sdilena";
-    else if (/^\/+(role|ukol)\/+custom-/i.test(readable)) parsed.pathname = "/ukol/vlastni";
+    // Any language prefix and either language's words, also mixed up by hand (/en/vlastni-vyzva/<id>).
+    const english = /^\/+en(\/|$)/i.test(readable);
+    if (/^\/+(?:(?:en|ro)\/+)?(?:vlastni-vyzva|custom-task)\/+[^/]/i.test(readable)) {
+      parsed.pathname = english ? "/en/custom-task/shared" : "/vlastni-vyzva/sdilena";
+    } else if (/^\/+(?:(?:en|ro)\/+)?(?:role|ukol|task)\/+(?:[a-z]{2}-)?custom-/i.test(readable)) {
+      parsed.pathname = english ? "/en/task/custom" : "/ukol/vlastni";
+    }
     parsed.hash = "";
     return parsed.toString();
   } catch {

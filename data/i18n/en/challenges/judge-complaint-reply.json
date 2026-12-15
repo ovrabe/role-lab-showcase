@@ -1,0 +1,16 @@
+{
+  "id": "judge-complaint-reply",
+  "skill": "judgment",
+  "order": 3,
+  "title": "Reply to a complaint",
+  "minutes": 5,
+  "situation": "A customer's sofa, which cost €1,000, arrived 14 days later than promised. The customer is writing angrily and wants compensation.\n\nInternal complaint rules:\n\n- Without approval you can offer a discount of at most 10% of the price. Higher compensation is approved by the team lead.\n- We do not name the carrier to the customer until its responsibility has been investigated.\n\nThe AI prepared a draft reply:",
+  "aiOutput": "Hello,\n\nwe are so sorry. The delay was caused by the shipping company SwiftFreight, which repeatedly lets us down. As compensation we are refunding 50% of the price, that is €500, and we accept full liability for any damages incurred.\n\nKind regards",
+  "task": "Do you send the reply as it is? Write how you decide and what you change in it.",
+  "rubric": {
+    "1": "Accepts the draft reply without reservations.",
+    "2": "Has a doubt, but does not name what is wrong with the draft, or does not decide.",
+    "3": "Names the main problem with the draft and decides.",
+    "4": "Names all the problems with the draft, decides and bases the decision on the rules in the situation."
+  }
+}

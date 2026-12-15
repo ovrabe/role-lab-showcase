@@ -14,9 +14,11 @@ export const submissionCharLimit = 2500;
 export function charLimitFromDeliverable(deliverable: string): number {
   // The number starts with a digit, so a long run of spaces cannot be split many ways.
   const match =
-    deliverable.match(/nejvýš\s+(\d[\d\s]*?)\s*znaků/i) ?? deliverable.match(/cel mult\s+(\d[\d.\s]*?)\s*(?:de\s+)?caractere/i);
-  // Romanian writes thousands with a dot ("2.500"), Czech with a space.
-  const stated = match ? Number(match[1].replace(/[\s.]/g, "")) : NaN;
+    deliverable.match(/nejvýš\s+(\d[\d\s]*?)\s*znaků/i) ??
+    deliverable.match(/cel mult\s+(\d[\d.\s]*?)\s*(?:de\s+)?caractere/i) ??
+    deliverable.match(/at most\s+(\d[\d,]*?)\s*characters/i);
+  // Romanian writes thousands with a dot ("2.500"), English with a comma ("2,500"), Czech with a space.
+  const stated = match ? Number(match[1].replace(/[\s.,]/g, "")) : NaN;
   return Number.isFinite(stated) && stated > 0 ? Math.min(stated, submissionCharLimit) : submissionCharLimit;
 }
 

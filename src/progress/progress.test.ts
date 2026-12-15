@@ -89,7 +89,7 @@ describe("badges", () => {
   it("gives an ordinary first try only a few of the twenty", () => {
     const earned = earnedBadges([attempt("category-manager", 1, [2, 1, 2, 1, 1])]);
     expect(ids(earned)).toEqual(["first-attempt"]);
-    expect(allBadges).toHaveLength(20);
+    expect(allBadges()).toHaveLength(20);
   });
 
   it("names only the badges the latest attempt added", () => {

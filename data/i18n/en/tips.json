@@ -1,0 +1,30 @@
+{
+  "_note": "The example prompts on the result page for the weakest area, the same for all roles. English translation of data/tips.json.",
+  "framing": [
+    "I work as [role] at [company/sector]. The result is for [who] and I need it by [when]. Before you start, ask me about everything you are missing.",
+    "Here are the materials: [attachments]. The goal is [decision]. What will the result depend on most?",
+    "Summarise in your own words what I am asking you to do. Only then start."
+  ],
+  "decomposition": [
+    "Before you start solving it, propose the approach in steps. We will go through it together and then take it step by step.",
+    "What needs to be found out before I can decide? Put it in order, most important first.",
+    "Start with the first step only: [step]. I will ask about the next one once I have seen the result."
+  ],
+  "verification": [
+    "Before you start calculating, go through the data and tell me what does not add up or is missing.",
+    "For every number in the result, say which row or document it comes from.",
+    "Calculate [number] again in a different way and check whether it comes out the same.",
+    "Which of what you wrote is an estimate, and which follows directly from the data?"
+  ],
+  "iteration": [
+    "This is not right: [what]. Fix it and explain what changed.",
+    "The result is too general. Rewrite it for [a specific reader] in no more than [length].",
+    "What is the weakest point of your proposal? Suggest how to improve it."
+  ],
+  "judgment": [
+    "What are two or three options, and what speaks for and against each?",
+    "What would have to happen for my recommendation to be wrong?",
+    "What should I point out so that [the reader] does not misunderstand it?",
+    "The decision is mine: [decision]. Help me write it clearly, with the reasons."
+  ]
+}

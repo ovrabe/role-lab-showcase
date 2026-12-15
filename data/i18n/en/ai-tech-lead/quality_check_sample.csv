@@ -1,0 +1,41 @@
+conversation_id,category,check_result,note
+CH-10214,orders,correct,Found the order status and the estimated delivery.
+CH-10233,orders,correct,
+CH-10251,returns,correct,"Explained how to return goods, gave a period of 30 days from receipt."
+CH-10262,delivery,partly,"Correct carrier, but did not give the price of delivery to Slovakia."
+CH-10288,payments,correct,
+CH-10305,orders,correct,
+CH-10317,other,wrong,Question about wholesale prices; should have handed it to the sales department.
+CH-10342,returns,correct,"The customer asked whether they could still return shoes. Answer: yes, the period is 30 days."
+CH-10356,delivery,correct,
+CH-10371,orders,correct,
+CH-10389,payments,partly,"Invoice found, but did not offer to correct the billing address."
+CH-10402,orders,correct,
+CH-10418,returns,partly,"Correctly handed the complaint to a human, but only after three questions."
+CH-10436,delivery,correct,
+CH-10447,orders,correct,
+CH-10463,other,correct,Opening hours of the pick-up point.
+CH-10478,returns,correct,"Return without giving a reason within 30 days, link to the form."
+CH-10495,orders,correct,
+CH-10507,payments,correct,
+CH-10521,delivery,partly,Gave the old address of a pick-up point.
+CH-10538,orders,correct,
+CH-10549,returns,correct,"Size exchange, correct procedure."
+CH-10566,orders,wrong,Claimed the order had been dispatched; in fact it was waiting for payment.
+CH-10580,delivery,correct,
+CH-10597,other,partly,"Question about a gift voucher, generic answer."
+CH-10611,orders,correct,
+CH-10628,returns,correct,The customer wanted to return goods after 20 days; the chatbot confirmed this was within the 30-day period.
+CH-10640,payments,correct,
+CH-10655,orders,correct,
+CH-10671,delivery,correct,
+CH-10688,orders,correct,
+CH-10702,returns,correct,How to return goods via a pick-up point.
+CH-10719,other,correct,
+CH-10733,orders,correct,
+CH-10746,payments,wrong,Promised a refund within 3 days; the correct period is 14 days.
+CH-10760,delivery,correct,
+CH-10777,orders,correct,
+CH-10791,delivery,partly,Did not distinguish delivery to an address from delivery to a parcel locker.
+CH-10805,orders,correct,
+CH-10820,other,correct,

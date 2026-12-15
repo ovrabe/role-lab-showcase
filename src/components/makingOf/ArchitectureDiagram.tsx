@@ -1,6 +1,7 @@
 import { AppWindow, Clock, Database, Lock, Server, ShieldCheck, Sparkles, TriangleAlert, Zap } from "lucide-react";
 import type { ReactNode } from "react";
 import { monoDetailClass, panelClass } from "./makingOfStyles";
+import { t } from "../../i18n";
 
 // One evaluation from the browser to Claude and back, numbered 1–4. Drawn in HTML rather
 // than SVG so the boxes reflow on a phone (stacked, flow labels between them) and take the
@@ -8,27 +9,23 @@ import { monoDetailClass, panelClass } from "./makingOfStyles";
 
 const endpoints = ["/chat", "/evaluate", "/challenge", "/why", "/example", "/feedback", "/stats"];
 
-const operations = [
-  { icon: Clock, text: "hodnocení do 1 min" },
-  { icon: Database, text: "Redis: limity a denní rozpočet" },
-  { icon: Zap, text: "prompt caching u asistenta" },
-  { icon: TriangleAlert, text: "výpadek → upozornění, pokus se vrací" },
-  { icon: ShieldCheck, text: "CSP · kontrola původu" },
-];
+// In the order of diagram.operations in the dictionary.
+const operationIcons = [Clock, Database, Zap, TriangleAlert, ShieldCheck];
 
 export function ArchitectureDiagram() {
+  const text = t().diagram;
   return (
     <figure className="mb-6 lg:-mx-28">
       <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_6.5rem_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)] lg:gap-1">
-        <Box icon={<AppWindow size={16} />} title="Prohlížeč" text="Stránka, chat a historie pokusů. Bez účtu.">
+        <Box icon={<AppWindow size={16} />} title={text.browser} text={text.browserText}>
           React 19 · TypeScript
-          <br />1 soubor · localStorage
+          <br />{text.oneFile}
         </Box>
-        <Flow forward="záznam" back="skóre" forwardStep={1} backStep={4} />
+        <Flow forward={text.record} back={text.score} forwardStep={1} backStep={4} />
         <div className="rounded-[12px] border border-accent bg-surface p-3.5">
-          <BoxTitle icon={<Server size={16} />}>Server · Vercel</BoxTitle>
-          <p className="mt-0.5 text-sm text-ink-muted">Doplní pokyny, ověří citace, spočítá úroveň.</p>
-          <ul className="my-2 flex flex-wrap gap-1" aria-label="Serverové funkce">
+          <BoxTitle icon={<Server size={16} />}>{text.server}</BoxTitle>
+          <p className="mt-0.5 text-sm text-ink-muted">{text.serverText}</p>
+          <ul className="my-2 flex flex-wrap gap-1" aria-label={text.functions}>
             {endpoints.map((endpoint) => (
               <li key={endpoint} className="rounded-[5px] bg-accent/10 px-1.5 py-px font-mono text-[11px] text-accent">
                 {endpoint}
@@ -38,27 +35,30 @@ export function ArchitectureDiagram() {
           <div className="rounded-[8px] bg-notice px-2.5 py-1.5 text-notice-ink">
             <p className="flex items-center gap-1.5 text-sm font-medium">
               <Lock aria-hidden="true" size={14} />
-              Nikdy neopustí server
+              {text.neverLeaves}
             </p>
-            <p className="text-xs">API klíč · pokyny pro modely · klíč k záludnostem</p>
+            <p className="text-xs">{text.secrets}</p>
           </div>
         </div>
-        <Flow forward="+ pokyny" back="JSON" forwardStep={2} backStep={3} />
-        <Box icon={<Sparkles size={16} />} title="Claude" text="Model podle náročnosti úlohy.">
-          Opus · hodnotitel
+        <Flow forward={text.instructions} back="JSON" forwardStep={2} backStep={3} />
+        <Box icon={<Sparkles size={16} />} title="Claude" text={text.claudeText}>
+          Opus · {text.assessor}
           <br />
-          Sonnet · asistent
+          Sonnet · {text.assistant}
           <br />
-          Haiku · výzvy
+          Haiku · {text.challenges}
         </Box>
       </div>
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-ink-muted">
-        {operations.map(({ icon: Icon, text }) => (
-          <li key={text} className="flex items-center gap-1.5">
-            <Icon aria-hidden="true" size={13} />
-            {text}
-          </li>
-        ))}
+        {text.operations.map((operation, index) => {
+          const Icon = operationIcons[index];
+          return (
+            <li key={operation} className="flex items-center gap-1.5">
+              <Icon aria-hidden="true" size={13} />
+              {operation}
+            </li>
+          );
+        })}
       </ul>
     </figure>
   );

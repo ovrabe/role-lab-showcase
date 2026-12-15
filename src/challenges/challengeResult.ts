@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ChallengeKey } from "./challengeSchema.js";
 import { quoteAppearsIn } from "../evaluation/verifyQuote.js";
 import type { SampleErrorHandling } from "../assistant/sampleErrors.js";
+import { t } from "../i18n/index.js";
 
 // Checks the evaluator's reply to a challenge (docs/PROMPTS.md, section 4) and turns it
 // into what the page shows. The model's reply is never trusted as it is: the score must be
@@ -55,12 +56,12 @@ export function validateChallengeReply(raw: unknown, key: ChallengeKey, answer: 
   const evidence = reply.evidence
     .filter((item) => item.quote.trim() !== "")
     .map((item) => ({ quote: item.quote, verified: quoteAppearsIn(item.quote, answer) }));
-  if (evidence.some((item) => !item.verified)) flags.push("Některá citace v odpovědi není doslova.");
+  if (evidence.some((item) => !item.verified)) flags.push(t().challengeResult.flags.quoteNotFound);
 
   // Every trap of the key, in the key's order; unknown ids from the model are dropped.
   const traps = key.traps.map((trap) => {
     const judged = reply.traps.find((item) => item.id === trap.id);
-    if (!judged) flags.push(`Hodnotitel neuvedl stav záludnosti „${trap.title}“, počítá se jako přehlédnutá.`);
+    if (!judged) flags.push(t().challengeResult.flags.trapNotJudged(trap.title));
     const quote = judged && judged.status !== "missed" ? judged.quote : "";
     return {
       id: trap.id,
@@ -72,7 +73,7 @@ export function validateChallengeReply(raw: unknown, key: ChallengeKey, answer: 
     };
   });
 
-  if (traps.some((trap) => trap.quote !== "" && !trap.quoteVerified)) flags.push("Citace u některé záludnosti v odpovědi není doslova.");
+  if (traps.some((trap) => trap.quote !== "" && !trap.quoteVerified)) flags.push(t().challengeResult.flags.trapQuoteNotFound);
 
   return {
     ok: true,

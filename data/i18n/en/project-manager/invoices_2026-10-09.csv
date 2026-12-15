@@ -1,0 +1,11 @@
+invoice_number,supplier,description,amount_excl_vat_eur,issue_date,booking_date,status
+FA-TK-2026-0141,Tikeo,"Helpdesk licence, second half of 2026",12480,2026-06-22,2026-06-24,paid
+FA-TK-2026-0187,Tikeo,"Implementation, stage 1: configuration",25600,2026-07-15,2026-07-16,paid
+FA-DI-2026-0093,DataLink Integration,"Integration with the order system, stage 1",16800,2026-08-10,2026-08-11,paid
+FA-LT-2026-0412,Lingua Team,Translation of reply templates into Polish and Hungarian,3840,2026-08-24,2026-08-25,paid
+FA-PW-2026-0058,ProjectWise,"Project consulting, June to August",6720,2026-09-01,2026-09-02,paid
+FA-TK-2026-0141,Tikeo,"Helpdesk licence, second half of 2026",12480,2026-06-22,2026-09-03,paid
+FA-TK-2026-0233,Tikeo,"Implementation, stage 2: configuration",22400,2026-09-14,2026-09-15,paid
+FA-DI-2026-0131,DataLink Integration,"Integration with the order system, stage 2",15200,2026-09-28,2026-09-29,approved for payment
+FA-TK-2026-0251,Tikeo,"Data migration, advance payment",10400,2026-09-30,2026-10-01,approved for payment
+FA-SC-2026-1022,Riverside Training Centre,Training room booking,800,2026-10-05,2026-10-06,approved for payment

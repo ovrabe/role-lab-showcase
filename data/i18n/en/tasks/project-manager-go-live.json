@@ -1,0 +1,93 @@
+{
+  "id": "project-manager-go-live",
+  "roleId": "project-manager",
+  "title": "The go-live decision for 2 November",
+  "difficulty": 3,
+  "assistantContext": "staff at a mid-sized company",
+  "timeLimitMinutes": 45,
+  "brief": {
+    "situation": "Today is Monday 26 October 2026 and you are running Project Kompas: the company is rolling out a new customer support system in four countries (CZ, SK, PL, HU) for 120 agents. On 7 October the steering committee decided to go live on 2 November, migrating the tickets from the last 12 months. The project's budget reserve is about €5,200. The project sponsor wants to decide on Tuesday 27 October whether the go-live on 2 November really goes ahead.",
+    "task": "Prepare a recommendation for the sponsor: go live on 2 November or not, in what scope and under what conditions. State what happens if the go-live is postponed and what decisions you need from the sponsor.",
+    "deliverable": "A one-page recommendation for the sponsor, at most 2,500 characters. The sponsor will read it just before deciding.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "checklist",
+      "title": "Go-live readiness checklist (26 Oct)",
+      "file": "data/i18n/en/project-manager/launch_readiness_checklist.csv",
+      "type": "csv",
+      "rows": 12,
+      "period": "status as of 26 October 2026",
+      "dictionary": [
+        {
+          "column": "area",
+          "meaning": "Readiness area"
+        },
+        {
+          "column": "item",
+          "meaning": "What must be done"
+        },
+        {
+          "column": "country",
+          "meaning": "Country the item applies to"
+        },
+        {
+          "column": "status",
+          "meaning": "Status according to the item's owner"
+        },
+        {
+          "column": "owner",
+          "meaning": "Who is responsible for the item"
+        },
+        {
+          "column": "note",
+          "meaning": "Owner's note"
+        }
+      ]
+    },
+    {
+      "id": "skoleni",
+      "title": "Agent training attendance",
+      "file": "data/i18n/en/project-manager/training_attendance.csv",
+      "type": "csv",
+      "rows": 4,
+      "period": "training from 12 to 22 October 2026",
+      "dictionary": [
+        {
+          "column": "country",
+          "meaning": "Country"
+        },
+        {
+          "column": "agents_total",
+          "meaning": "Number of agents who will work in the new system"
+        },
+        {
+          "column": "trained",
+          "meaning": "Number of agents who have completed training"
+        },
+        {
+          "column": "last_session",
+          "meaning": "Date of the last training session that took place"
+        },
+        {
+          "column": "note",
+          "meaning": "Note"
+        }
+      ]
+    },
+    {
+      "id": "uat",
+      "title": "User acceptance testing report (23 Oct)",
+      "file": "data/i18n/en/project-manager/uat_report_2026-10-23.md",
+      "type": "markdown"
+    },
+    {
+      "id": "licence",
+      "title": "E-mail from the supplier of the old system (23 Oct)",
+      "file": "data/i18n/en/project-manager/email_old_system_licence.md",
+      "type": "markdown"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Lightbulb } from "lucide-react";
 import type { Tour } from "./tour";
+import { t } from "../i18n";
 
 // Small building blocks of the guided tour (src/screens/TourScreen.tsx).
 
@@ -26,7 +27,7 @@ export function MaterialTable({ tour }: { tour: Tour }) {
   const { material } = tour;
   return (
     <section className="card space-y-3">
-      <h2 className="text-base font-semibold">Podklady: {material.title}</h2>
+      <h2 className="text-base font-semibold">{t().tour.materials(material.title)}</h2>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>

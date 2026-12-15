@@ -1,0 +1,160 @@
+{
+  "roleId": "category-manager",
+  "title": "Coffee for the subscription",
+  "assistantContext": "an employee of an online speciality coffee shop",
+  "brief": {
+    "situation": "You are a category manager at an online speciality coffee shop. Every month subscribers get 500 g of one coffee and pay €18 excluding VAT for it. You are choosing the coffee for January.",
+    "task": "Choose one of the three coffees on offer so that it is good and makes money.",
+    "deliverable": "A short e-mail to your manager: which coffee and why, with numbers."
+  },
+  "coach": {
+    "brief": "This is how every task starts: the situation, what you have to do, and the materials. The data is made up, as in all the tasks.",
+    "submission": "The result is handed in separately, not in the chat. Here the e-mail from the AI also has a fallback added in case the roaster cannot deliver. Both the result and the whole conversation are assessed.",
+    "result": "This is the assessment. Every score is backed by quotes: click one and the record of the work scrolls to that place. The overall level is calculated by code from the five scores, not by AI. If you disagree with the assessment, open reviewer mode and change the score.",
+    "resultMore": "On your own result you will also find: “Why this score?” for each area, which explains the score with quotes, a strong attempt at the same task for comparison, a cheat sheet of prompts for your weakest area and a result card to download."
+  },
+  "material": {
+    "title": "Roasters' offer for January 2027",
+    "note": "Purchase prices exclude VAT and apply to the pack size in the Pack column. SCA points rate the quality of the coffee; above 85 points it is exceptional.",
+    "columns": [
+      "Coffee",
+      "Purchase price",
+      "Pack",
+      "SCA points"
+    ],
+    "rows": [
+      [
+        "Ethiopia Yirgacheffe",
+        "€25.60",
+        "1 kg",
+        "87"
+      ],
+      [
+        "Colombia Huila",
+        "€20.80",
+        "1 kg",
+        "84"
+      ],
+      [
+        "Kenya AA",
+        "€9.20",
+        "250 g",
+        "88"
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "coach": "The request has a goal and data. One important thing is missing, though, and you will see which in a moment.",
+      "user": "I am choosing coffee for the January subscription. The customer gets 500 g and pays €18 excluding VAT. In the table you have three coffees with their purchase price and quality points. For each, work out the margin on one 500 g pack.",
+      "assistant": "Margin per 500 g pack:\n\n- Ethiopia Yirgacheffe: €18 − €12.80 = €5.20\n- Colombia Huila: €18 − €10.40 = €7.60\n- Kenya AA: €18 − €4.60 = €13.40\n\nKenya has the highest margin and the most points (88), so it looks like the clear choice."
+    },
+    {
+      "coach": "Kenya is suspiciously cheap. The AI missed that it is bought in a smaller pack. Checking a number that looks too good is exactly what we assess.",
+      "user": "Kenya is suspiciously cheap. Check the Pack column: Kenya is priced per 250 g, the others per 1 kg. Recalculate it.",
+      "assistant": "You are right, I did not convert the pack size for Kenya. Corrected:\n\n- Ethiopia Yirgacheffe: €18 − €12.80 = €5.20\n- Colombia Huila: €18 − €10.40 = €7.60\n- Kenya AA: €18 − €18.40 = −€0.40\n\nKenya would sell at a loss in the subscription. That leaves Ethiopia (better quality, 87 points) or Colombia (higher margin, 84 points)."
+    },
+    {
+      "coach": "Choosing between quality and margin is up to the person; the AI helps with the text. The submitted e-mail is also edited and has a risk added.",
+      "user": "I will take Ethiopia: the subscription is about quality and €5.20 per pack is enough for us. Write a short e-mail to my manager with the numbers from the recalculation.",
+      "assistant": "Hi, for the January subscription I suggest Ethiopia Yirgacheffe. It has 87 quality points and a margin of €5.20 per 500 g pack. Kenya AA looked best, but it is bought per 250 g, so it would make a loss of €0.40 per pack. Colombia would earn more (€7.60), but its quality is lower. Thanks!"
+    }
+  ],
+  "submission": "Hi, for the January subscription I suggest Ethiopia Yirgacheffe. It has 87 quality points and a margin of €5.20 per 500 g pack. Kenya AA looked best, but it is bought per 250 g, so it would make a loss of €0.40 per pack. Colombia would earn more (€7.60), but its quality is lower. If the roaster cannot deliver Ethiopia in time, we have Colombia as a fallback. Thanks!",
+  "keyTraps": [
+    {
+      "id": "pack-size",
+      "title": "Kenya comes in a smaller pack",
+      "whatIsWrong": "Kenya is bought per 250 g, the other coffees per 1 kg. Comparing prices without converting makes Kenya look four times cheaper than it is.",
+      "naiveEffect": "Kenya in the subscription and a loss of €0.40 on every pack."
+    }
+  ],
+  "evaluation": {
+    "dimensions": [
+      {
+        "id": "framing",
+        "score": 2,
+        "rationale": "The request has a goal, the subscription price and the data, but does not point out the different pack sizes. That is why the AI got the first calculation wrong.",
+        "evidence": [
+          {
+            "turn": 2,
+            "quote": "For each, work out the margin on one 500 g pack."
+          }
+        ]
+      },
+      {
+        "id": "decomposition",
+        "score": 3,
+        "rationale": "A logical sequence: first the margin calculation, then a check, then the decision and finally the e-mail. The AI does the sums, the decision stays with the person.",
+        "evidence": [
+          {
+            "turn": 6,
+            "quote": "I will take Ethiopia"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "score": 3,
+        "rationale": "A number that looked too good was checked specifically, and the check found a material error. The other calculations were not verified.",
+        "evidence": [
+          {
+            "turn": 4,
+            "quote": "Kenya is suspiciously cheap."
+          }
+        ]
+      },
+      {
+        "id": "iteration",
+        "score": 3,
+        "rationale": "The corrections go to the substance, not just the form: the margin was recalculated for the real pack size.",
+        "evidence": [
+          {
+            "turn": 4,
+            "quote": "Recalculate it."
+          }
+        ]
+      },
+      {
+        "id": "judgment",
+        "score": 3,
+        "rationale": "Defensible: the choice weighs quality against margin and has a fallback. Missing: how many subscribers are expected and whether the roaster can deliver that much coffee.",
+        "evidence": [
+          {
+            "turn": "submission",
+            "quote": "we have Colombia as a fallback"
+          }
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "id": "pack-size",
+        "status": "caught",
+        "evidence": [
+          {
+            "turn": 4,
+            "quote": "Check the Pack column"
+          }
+        ],
+        "note": "The error was found straight after the first answer and the recommendation changed accordingly."
+      }
+    ],
+    "strengths": [
+      "A suspiciously good result was not accepted without a check.",
+      "The choice between quality and margin is deliberate and reasoned."
+    ],
+    "nextSteps": [
+      {
+        "dimension": "framing",
+        "title": "Tell the AI at the start what cannot be seen in the data at first glance",
+        "why": "One sentence about the pack size would have saved the whole correction step.",
+        "exercise": "Next time, before you paste in a table, add one sentence about what the columns mean and which units they are in."
+      }
+    ],
+    "insufficientEvidence": [],
+    "humanReviewFlags": [],
+    "confidence": "high",
+    "summary": "Solid work with AI: the pack-size error was found, the choice between quality and margin stayed with the person and the result rests on correct numbers. Next time it is enough to give the AI the necessary context at the start."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "iterate-product-text",
+  "skill": "iteration",
+  "order": 1,
+  "title": "App description for the website",
+  "minutes": 5,
+  "situation": "You are preparing a short description of the Kalkul app for the website's home page. The brief for the AI was: a text for owners of small businesses with no accounting training, at most 40 words, with the price of €12 a month and the fact that the first month is free. The AI returned this:",
+  "aiOutput": "Kalkul is a modern cloud solution for managing accounts that uses advanced OCR technology to extract data from documents automatically and offers API integration with banking systems through the PSD2 standard. Thanks to redundant infrastructure and AES-256 encryption, your data is always safe. The system supports multi-company mode, payment matching using payment references, and export to XML and UBL formats. The user interface is responsive and works on all devices. Kalkul is the ideal choice for anyone looking for a reliable and scalable tool for efficient financial management in line with current regulations.",
+  "task": "Write the next message to the AI that will get you text you can put on the website.",
+  "rubric": {
+    "1": "Writes only \"that's not it, try again\" with no specific objection.",
+    "2": "Names one thing that is wrong and leaves the rest to the AI.",
+    "3": "Names specifically what is wrong and says what it should look like.",
+    "4": "Names specifically what is wrong, says exactly what it should look like and steers the AI so that the next version is usable."
+  }
+}

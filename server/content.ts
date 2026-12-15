@@ -90,13 +90,29 @@ export function loadServerContent(root: string = process.cwd()): ServerContent {
     return findEvaluatorKey(translatedKeys.get(locale) ?? {}, baseTaskId(roleId));
   };
   const challengeKeyFiles = readJsonFiles(join(root, "evaluator-data", "challenges"), ".key.json");
+  // Challenges like tasks: Czech first, then every translation with the language in the id.
+  const challenges = parseChallenges(readJsonFiles(join(dataDir, "challenges"), ".json"));
+  const translatedChallengeKeys = new Map<string, Record<string, unknown>>();
+  for (const locale of translatedLocales) {
+    const challengeDir = join(dataDir, "i18n", locale, "challenges");
+    if (!existsSync(challengeDir)) continue;
+    const translated = parseChallenges(readJsonFiles(challengeDir, ".json"), locale);
+    challenges.challenges.push(...translated.challenges);
+    challenges.errors.push(...translated.errors);
+    translatedChallengeKeys.set(locale, readJsonFiles(join(root, "evaluator-data", "i18n", locale, "challenges"), ".key.json"));
+  }
+  const getChallengeKey = (challengeId: string) => {
+    const locale = taskLocaleOf(challengeId);
+    if (locale === "cs") return findChallengeKey(challengeKeyFiles, challengeId);
+    return findChallengeKey(translatedChallengeKeys.get(locale) ?? {}, baseTaskId(challengeId));
+  };
 
   return {
     roles,
     getMaterialText,
     getEvaluatorKey,
-    challenges: parseChallenges(readJsonFiles(join(dataDir, "challenges"), ".json")),
-    getChallengeKey: (challengeId) => findChallengeKey(challengeKeyFiles, challengeId),
+    challenges,
+    getChallengeKey,
     customRole: parseCustomRole(JSON.parse(readFileSync(join(dataDir, "custom-task", "role.json"), "utf8"))),
   };
 }

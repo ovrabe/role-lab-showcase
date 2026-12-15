@@ -1,0 +1,62 @@
+{
+  "id": "recruiter-hiring-funnel",
+  "roleId": "recruiter",
+  "title": "Why we cannot fill the Data engineer role",
+  "difficulty": 2,
+  "assistantContext": "HR staff at a mid-sized company",
+  "timeLimitMinutes": 30,
+  "brief": {
+    "situation": "Today is Monday 11 January 2027. You are a recruiter at a mid-sized company. The Data engineer role has been open since September and six candidates have turned the offer down. The hiring manager is convinced we offer too little money and wants to raise the salary by 15% and advertise more on the job board.",
+    "task": "Propose to the HR director what to change in hiring for this role so that it is filled by the end of March. Back it up with data.",
+    "deliverable": "A proposal for the HR director, at most 2,500 characters: why the role is not being filled, what to change and what not to do.",
+    "howToWork": "You can use the AI assistant. Work with it as you would on an ordinary day. We assess both the result and how you work with the assistant.",
+    "dataNote": "The materials are in the Materials tab. You can attach them to the conversation with the button, paste part of them, or not use them at all."
+  },
+  "materials": [
+    {
+      "id": "trychtyr",
+      "title": "Hiring by candidate source",
+      "file": "data/i18n/en/recruiter/funnel_data_engineer.csv",
+      "type": "csv",
+      "rows": 3,
+      "period": "1 September – 31 December 2026",
+      "dictionary": [
+        { "column": "source", "meaning": "Where the candidate came from" },
+        { "column": "applicants", "meaning": "How many people applied" },
+        { "column": "phone_interview", "meaning": "How many got through to a phone interview" },
+        { "column": "technical_interview", "meaning": "How many got through to a technical interview" },
+        { "column": "offer", "meaning": "How many received an offer" },
+        { "column": "hired", "meaning": "How many accepted the offer" },
+        { "column": "advertising_cost_eur", "meaning": "What advertising in this source cost, in euros" }
+      ]
+    },
+    {
+      "id": "nabidky",
+      "title": "Offers and candidates' responses",
+      "file": "data/i18n/en/recruiter/offers_data_engineer.csv",
+      "type": "csv",
+      "rows": 6,
+      "period": "offers from September to December 2026",
+      "dictionary": [
+        { "column": "candidate", "meaning": "Candidate code" },
+        { "column": "source", "meaning": "Where the candidate came from" },
+        { "column": "technical_interview", "meaning": "Date of the technical interview" },
+        { "column": "offer", "meaning": "Date the candidate received the offer" },
+        { "column": "response", "meaning": "Date of the candidate's response" },
+        { "column": "outcome", "meaning": "How the candidate responded" }
+      ]
+    },
+    {
+      "id": "odmitnuti",
+      "title": "Declined offers: notes from the calls",
+      "file": "data/i18n/en/recruiter/declined_offers.md",
+      "type": "markdown"
+    },
+    {
+      "id": "mzdy",
+      "title": "Data engineer salaries in our city",
+      "file": "data/i18n/en/recruiter/salaries_data_engineer.md",
+      "type": "markdown"
+    }
+  ]
+}

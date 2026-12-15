@@ -1,6 +1,8 @@
 import type { ChallengeConfig, ChallengeKey } from "./challengeSchema.js";
-import { skillNames } from "../roles/skillNames.js";
+import { messagesFor } from "../i18n/index.js";
+import { taskLocaleOf } from "../i18n/locale.js";
 import { neutralizeTags } from "../prompts/evaluator.js";
+import { challengeLanguageBlock } from "../prompts/languageBlocks.js";
 
 // Instructions and output schema taken verbatim from docs/PROMPTS.md, section 4. Keep them in sync.
 const challengeInstructions = `Jsi pečlivý a férový hodnotitel jedné dovednosti práce s AI. Člověk dostal krátkou pracovní situaci, výstup od AI a úkol. Hodnotíš jen jeho písemnou odpověď na úkol.
@@ -44,7 +46,7 @@ const neutralizeChallengeTags = (text: string) => neutralizeTags(text).replace(c
 
 /** One prompt string: instructions, output schema, then the message from docs/PROMPTS.md, section 4. */
 export function buildChallengePrompt(challenge: ChallengeConfig, key: ChallengeKey, answer: string): string {
-  const message = `<dovednost>${skillNames[challenge.skill]}</dovednost>
+  const message = `<dovednost>${messagesFor(taskLocaleOf(challenge.id)).skillNames[challenge.skill]}</dovednost>
 <rubrika>${JSON.stringify(challenge.rubric)}</rubrika>
 <situace>${challenge.situation}</situace>
 <vystup_ai>${challenge.aiOutput}</vystup_ai>
@@ -52,5 +54,5 @@ export function buildChallengePrompt(challenge: ChallengeConfig, key: ChallengeK
 <klic>${JSON.stringify(key)}</klic>
 <odpoved_na_vyzvu>${neutralizeChallengeTags(answer)}</odpoved_na_vyzvu>`;
 
-  return `${challengeInstructions}\n\nVýstupní schéma:\n${challengeOutputSchema}\n\n${message}`;
+  return `${challengeInstructions}${challengeLanguageBlock(challenge.id)}\n\nVýstupní schéma:\n${challengeOutputSchema}\n\n${message}`;
 }

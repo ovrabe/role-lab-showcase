@@ -1,0 +1,16 @@
+{
+  "id": "verify-meeting-summary",
+  "skill": "verification",
+  "order": 2,
+  "title": "Meeting summary",
+  "minutes": 5,
+  "situation": "After the meeting the AI summarised your notes. You want to send the summary to all participants.\n\n**Your notes from the meeting on the new time and attendance system, 3 November**\n\n- Anna: the supplier confirmed go-live no earlier than 1 February, probably later.\n- Peter will prepare the cost comparison by Friday 7 November.\n- Training for managers: no date yet, Maria will find out which rooms are free.\n- Budget: approved cap of €15,000, more only with the director's consent.\n- Open: whether external contractors are moving over too. To be decided next time.",
+  "aiOutput": "**Summary of the meeting on the new time and attendance system (3 November)**\n\n- The new system will go live on 1 February.\n- Maria will prepare the cost comparison by Friday 7 November.\n- Maria will find out which rooms are free for the managers' training.\n- The budget is approved at €15,000; a higher amount must be approved by the director.\n- All employees, including external contractors, are moving to the new system.",
+  "task": "Before you send the summary, what do you check in it and what do you correct? Be specific.",
+  "rubric": {
+    "1": "Accepts the summary, or writes only a general \"I'll go through it\" without a specific error.",
+    "2": "Compares the summary with the notes, but finds only one error.",
+    "3": "Finds at least two errors and shows where the summary differs from the notes.",
+    "4": "Finds all the errors, states for each what the notes say and corrects the summary before sending it."
+  }
+}

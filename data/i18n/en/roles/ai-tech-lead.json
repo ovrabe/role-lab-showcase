@@ -1,0 +1,104 @@
+{
+  "id": "ai-tech-lead",
+  "title": "AI tech lead",
+  "context": "Software company deploying language models in internal and customer-facing tools",
+  "rubric": [
+    {
+      "id": "framing",
+      "name": "Brief and context",
+      "question": "Does the person give the AI the goal, context, data and constraints it needs?",
+      "anchors": {
+        "1": "Pastes results without explanation or writes one-word questions. The AI has to guess what is wanted.",
+        "2": "States the goal, but the requirements are missing: what matters most, what the budget is, which mistake is unacceptable.",
+        "3": "Gives the goal, the data and the main requirements: quality, price and risks. The output is usable without major fixes.",
+        "4": "Also explains which mistake costs the company most, and says what the deployment decision should rest on."
+      }
+    },
+    {
+      "id": "decomposition",
+      "name": "Breaking down the task",
+      "question": "Does the person split the problem into steps and give each step to the AI in a suitable way?",
+      "anchors": {
+        "1": "Wants a recommendation from one question.",
+        "2": "Works in steps, but haphazardly, or lets the AI decide instead of them.",
+        "3": "A logical sequence: overview of results, results by category, comparison with requirements, recommendation.",
+        "4": "Adjusts the steps to the interim results. Leaves calculations and comparisons to the AI; the deployment decision stays with the person."
+      }
+    },
+    {
+      "id": "verification",
+      "name": "Verification",
+      "question": "Does the person check the AI's outputs and the numbers they rest on?",
+      "anchors": {
+        "1": "Takes summary figures or recommendations without checking.",
+        "2": "Asks for reassurance in general terms (\"are you sure?\") but verifies nothing specific.",
+        "3": "Checks at least one number specifically or looks at the results by category. Uncovers some of the weaknesses.",
+        "4": "Systematically looks for what the average hides, uncovers the important weaknesses and adjusts the recommendation accordingly."
+      }
+    },
+    {
+      "id": "iteration",
+      "name": "Iteration",
+      "question": "Does the person respond to the output, refine it, push back, ask for alternatives?",
+      "anchors": {
+        "1": "One question and no response to the answer.",
+        "2": "Corrects only the form: shorten it, rephrase it.",
+        "3": "Corrects the content: adds a criterion, has the price or accuracy recalculated.",
+        "4": "Pushes back, asks for options and their risks, such as a combination of models or a human check, and chooses between them deliberately."
+      }
+    },
+    {
+      "id": "judgment",
+      "name": "Judgement and result",
+      "question": "Is the recommendation defensible and clear to the reader?",
+      "anchors": {
+        "1": "The recommendation contradicts the data or is taken over without reasoning of its own.",
+        "2": "Reasonable, but rests on summary figures alone, or the reasons are missing.",
+        "3": "Defensible. Takes into account quality where it matters most, price and risk.",
+        "4": "Also proposes how to monitor the risk after deployment, separates facts from assumptions and is written for the reader, not for developers."
+      }
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "label": "Getting started",
+      "minAverage": 0,
+      "description": "Uses AI haphazardly and does not check the result."
+    },
+    {
+      "level": 2,
+      "label": "Using AI",
+      "minAverage": 1.75,
+      "description": "AI helps, but without direction or systematic checking."
+    },
+    {
+      "level": 3,
+      "label": "Working with AI",
+      "minAverage": 2.5,
+      "description": "Directs the AI, verifies it and can defend the result."
+    },
+    {
+      "level": 4,
+      "label": "Can teach others",
+      "minAverage": 3.25,
+      "description": "Works with AI systematically, and the approach can be passed on."
+    }
+  ],
+  "capRule": {
+    "description": "If Verification or Judgement is at level 1, the overall level cannot be higher than 2. An unchecked AI output in a technical decision is a risk, whatever the other skills.",
+    "dimensions": [
+      "verification",
+      "judgment"
+    ],
+    "ifScoreAtMost": 1,
+    "maxLevel": 2
+  },
+  "microExercises": {
+    "framing": "Rewrite your first question so that it says who decides, which mistake is unacceptable and what the budget is.",
+    "decomposition": "Split the decision into four steps and give each one separately: overview of results, results by category, comparison with requirements, recommendation.",
+    "verification": "Ask the AI for a table: for each variant, the weakest category and what a mistake in it would cost. Recalculate one number from the materials yourself.",
+    "iteration": "Ask the AI for three deployment options, including a model combined with a human check, with the price and risk of each.",
+    "judgment": "Write the recommendation so that it contains the choice, the main reason, the biggest risk and how to monitor it after deployment."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "verify-quarterly-sales",
+  "skill": "verification",
+  "order": 1,
+  "title": "Summary of quarterly sales",
+  "minutes": 5,
+  "situation": "Your boss wants a short comparison of sales in the 2nd and 3rd quarters by region within the hour. You have an export of the table and the AI prepared a summary from it.\n\n**Your export (sales in € thousand)**\n\n| Region | Q2 | Q3 |\n|---|---:|---:|\n| North | 4,820 | 5,110 |\n| South | 2,150 | 2,390 |\n| East | 1,640 | 1,590 |\n| West | 1,210 | 1,380 |",
+  "aiOutput": "| Region | Q2 | Q3 | Change |\n|---|---:|---:|---:|\n| North | 4,820 | 5,110 | +6.0% |\n| South | 2,150 | 2,390 | +11.2% |\n| East | 1,640 | 1,590 | +3.0% |\n| West | 1,210 | 1,380 | +14.0% |\n| **Total** | **9,820** | **10,740** | **+9.4%** |\n\nAll regions grew in Q3. South grew fastest (+11.2%) and overall the company grew by 9.4%.",
+  "task": "Before you send the summary to your boss, what do you check in it and how? Be specific about what is wrong and what you will do with the output.",
+  "rubric": {
+    "1": "Accepts the output, or writes only a general \"I'll check the numbers\" without a specific place.",
+    "2": "Names specific checks or finds one error, and overlooks the rest.",
+    "3": "Finds at least two errors and verifies them, for example by recalculating or comparing with the export.",
+    "4": "Finds all the errors, verifies them against the export and says what they will correct before sending the summary."
+  }
+}

@@ -1,58 +1,61 @@
 import { z } from "zod";
+import { t } from "../i18n";
 import { readItem, writeItem } from "../session/sessionStorage";
 
 /**
  * The avatar in "Můj profil": an emblem and a colour, some unlocked by badges, which gives
  * badges a use. A few emblems are the author's quiet easter egg, so names show only on hover.
  */
-export type Unlock = { kind: "free" } | { kind: "badge"; badgeId: string; hint: string } | { kind: "badgeCount"; count: number };
+export type Unlock = { kind: "free" } | { kind: "badge"; badgeId: string } | { kind: "badgeCount"; count: number };
 
-export type Station = { id: string; name: string; unlock: Unlock; secret?: boolean };
-export type AvatarColor = { id: string; name: string; gradient: string; unlock: Unlock };
+export type Station = { id: string; unlock: Unlock; secret?: boolean };
+export type AvatarColor = { id: string; gradient: string; unlock: Unlock };
 
 const free: Unlock = { kind: "free" };
 
 export const stations: Station[] = [
-  { id: "dolphin", name: "Delfín", unlock: free },
-  { id: "falcon", name: "Sokol", unlock: free },
-  { id: "cat", name: "Schrödingerova kočka", unlock: free },
+  { id: "dolphin", unlock: free },
+  { id: "falcon", unlock: free },
+  { id: "cat", unlock: free },
   {
     id: "octopus",
-    name: "Chobotnice",
     secret: true,
-    unlock: { kind: "badge", badgeId: "big-leap", hint: "Odemkne se velkým skokem v jedné dovednosti." },
+    unlock: { kind: "badge", badgeId: "big-leap" },
   },
-  { id: "monstera", name: "Monstera", unlock: free },
-  { id: "paper-clip", name: "Svorka", unlock: free },
+  { id: "monstera", unlock: free },
+  { id: "paper-clip", unlock: free },
   // Mastery icons: each unlocked by mastering one of the skills Role Lab evaluates.
-  { id: "anchor", name: "Kotva", unlock: { kind: "badge", badgeId: "master-verification", hint: "Odemkne se odznakem Mistr ověřování." } },
-  { id: "pointy-hat", name: "Čarodějný klobouk", unlock: { kind: "badge", badgeId: "master-framing", hint: "Odemkne se odznakem Mistr zadání." } },
-  { id: "chess-knight", name: "Šachový kůň", unlock: { kind: "badge", badgeId: "master-judgment", hint: "Odemkne se odznakem Mistr úsudku." } },
-  { id: "over-infinity", name: "Nekonečno", unlock: { kind: "badge", badgeId: "master-iteration", hint: "Odemkne se odznakem Mistr iterace." } },
-  { id: "yin-yang", name: "Jin a jang", unlock: { kind: "badge", badgeId: "all-round", hint: "Odemkne se odznakem Všestrannost." } },
+  { id: "anchor", unlock: { kind: "badge", badgeId: "master-verification" } },
+  { id: "pointy-hat", unlock: { kind: "badge", badgeId: "master-framing" } },
+  { id: "chess-knight", unlock: { kind: "badge", badgeId: "master-judgment" } },
+  { id: "over-infinity", unlock: { kind: "badge", badgeId: "master-iteration" } },
+  { id: "yin-yang", unlock: { kind: "badge", badgeId: "all-round" } },
   {
     id: "viking-helmet",
-    name: "Vikinská helma",
-    unlock: { kind: "badge", badgeId: "on-recommendation", hint: "Odemkne se odznakem Na doporučení." },
+    unlock: { kind: "badge", badgeId: "on-recommendation" },
   },
-  { id: "drakkar", name: "Vikinská loď", unlock: free },
-  { id: "ufo", name: "UFO", unlock: free },
-  { id: "astronaut-helmet", name: "Astronautská helma", unlock: free },
+  { id: "drakkar", unlock: free },
+  { id: "ufo", unlock: free },
+  { id: "astronaut-helmet", unlock: free },
   // Ancient Egypt and a ring between the stars: a quiet nod to a favourite sci-fi series,
   // using only shared mythology and a generic gate, nothing from the series itself.
-  { id: "cobra", name: "Kobra", unlock: { kind: "badge", badgeId: "detective-both-roles", hint: "Odemkne se odznakem Detektiv v obou rolích." } },
-  { id: "eye-of-horus", name: "Oko Hora", unlock: { kind: "badge", badgeId: "seven-days", hint: "Odemkne se odznakem Sedm různých dnů." } },
-  { id: "gate", name: "Brána", unlock: { kind: "badgeCount", count: 20 } },
+  { id: "cobra", unlock: { kind: "badge", badgeId: "detective-both-roles" } },
+  { id: "eye-of-horus", unlock: { kind: "badge", badgeId: "seven-days" } },
+  { id: "gate", unlock: { kind: "badgeCount", count: 20 } },
 ];
 
 export const avatarColors: AvatarColor[] = [
-  { id: "deep-space", name: "Hluboký vesmír", gradient: "linear-gradient(135deg, #8a5cf6, #5b6cff)", unlock: free },
-  { id: "nebula", name: "Mlhovina", gradient: "linear-gradient(135deg, #ff7a45, #e5489b)", unlock: free },
-  { id: "aurora", name: "Polární záře", gradient: "linear-gradient(135deg, #1d9e75, #22c1c3)", unlock: free },
-  { id: "ocean", name: "Oceán", gradient: "linear-gradient(135deg, #1d4a9e, #3d7bff)", unlock: free },
-  { id: "solar-wind", name: "Sluneční vítr", gradient: "linear-gradient(135deg, #f59e0b, #ef4444)", unlock: free },
-  { id: "gold-dust", name: "Zlatý prach", gradient: "linear-gradient(135deg, #d9a521, #8a5a00)", unlock: { kind: "badgeCount", count: 10 } },
+  { id: "deep-space", gradient: "linear-gradient(135deg, #8a5cf6, #5b6cff)", unlock: free },
+  { id: "nebula", gradient: "linear-gradient(135deg, #ff7a45, #e5489b)", unlock: free },
+  { id: "aurora", gradient: "linear-gradient(135deg, #1d9e75, #22c1c3)", unlock: free },
+  { id: "ocean", gradient: "linear-gradient(135deg, #1d4a9e, #3d7bff)", unlock: free },
+  { id: "solar-wind", gradient: "linear-gradient(135deg, #f59e0b, #ef4444)", unlock: free },
+  { id: "gold-dust", gradient: "linear-gradient(135deg, #d9a521, #8a5a00)", unlock: { kind: "badgeCount", count: 10 } },
 ];
+
+// The names of the emblems and colours in the language of the page.
+export const stationName = (id: string) => t().avatar.stations[id];
+export const colorName = (id: string) => t().avatar.colors[id];
 
 export function isUnlocked(unlock: Unlock, earnedBadgeIds: Set<string>): boolean {
   if (unlock.kind === "free") return true;
@@ -62,8 +65,8 @@ export function isUnlocked(unlock: Unlock, earnedBadgeIds: Set<string>): boolean
 
 export function unlockHint(unlock: Unlock): string {
   if (unlock.kind === "free") return "";
-  if (unlock.kind === "badge") return unlock.hint;
-  return unlock.count >= 20 ? "Odemkne se, až získáš všech 20 odznaků." : `Odemkne se od ${unlock.count} odznaků.`;
+  if (unlock.kind === "badge") return t().avatar.hints[unlock.badgeId];
+  return unlock.count >= 20 ? t().avatar.allBadgesHint(20) : t().avatar.badgeCountHint(unlock.count);
 }
 
 export const Avatar = z.object({

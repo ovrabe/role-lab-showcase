@@ -11,10 +11,15 @@ export type StoredCustomTask = {
   createdAt: string;
   input: { role: string; situation: string; deliverable: string; data: string | null };
   task: GeneratedTask;
+  // The language of the page it was generated on; older tasks have none and are Czech.
+  locale?: CustomTaskLocale;
   // Sharing with colleagues (docs/SPEC.md, section 14): asked for by the person, decided by the
   // author with `npm run custom-task`. Without it the task is only for whoever generated it.
   share?: { status: "pending" | "approved" | "rejected"; requestedAt: string; decidedAt?: string };
 };
+
+export const customTaskLocales = ["cs", "en"] as const;
+export type CustomTaskLocale = (typeof customTaskLocales)[number];
 
 export type CustomTaskStore = {
   save(record: StoredCustomTask): Promise<void>;

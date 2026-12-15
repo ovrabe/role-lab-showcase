@@ -6,7 +6,7 @@ import { attemptIndex, changesAt } from "./progress";
 import { badgesAt } from "./badges";
 import { loadProgress } from "./progressStorage";
 import { t } from "../i18n";
-import { taskLocaleOf } from "../i18n/locale";
+import { isFullLocale, taskLocaleOf } from "../i18n/locale";
 
 type ResultProgressProps = { role: RoleConfig; evaluation: StoredEvaluation };
 
@@ -22,7 +22,7 @@ export function ResultProgress({ role, evaluation }: ResultProgressProps) {
 
   const changes = changesAt(attempts, index);
   // Badges are named in Czech only (src/progress/badges.ts); a translated task shows the skills alone.
-  const badges = taskLocaleOf(role.id) === "cs" ? badgesAt(attempts, index) : [];
+  const badges = isFullLocale(taskLocaleOf(role.id)) ? badgesAt(attempts, index) : [];
   const nameOf = (id: string) => role.rubric.find((dimension) => dimension.id === id)?.name ?? id;
   const text = t().result.progress;
 
