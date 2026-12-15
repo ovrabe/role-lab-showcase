@@ -149,6 +149,12 @@ export function ScreenContent({ screen, setScreen, aiStatus, backend }: ScreenCo
           roles={groups.map((group) => group.role)}
           onEnter={() => (leaveWelcome("start"), setScreen({ name: "home" }))}
           onPickRole={(roleId) => (leaveWelcome("role"), setScreen({ name: "role", roleId }))}
+          dailyChallengeMinutes={todaysChallenge?.minutes ?? null}
+          onOpenDailyChallenge={() => {
+            if (!todaysChallenge) return;
+            leaveWelcome("challenge");
+            openChallenge(todaysChallenge.id);
+          }}
           onOpenMakingOf={() => (leaveWelcome("about"), setScreen({ name: "makingOf" }))}
         />
       )}

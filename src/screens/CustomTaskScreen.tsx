@@ -46,6 +46,7 @@ function CustomTaskForm({ onStart }: { onStart: (taskId: string) => void }) {
   const [deliverable, setDeliverable] = useState("");
   const [summary, setSummary] = useState<DataSummary | null>(null);
   const [leftOut, setLeftOut] = useState<Set<string>>(new Set());
+  const [fileName, setFileName] = useState<string | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const [generating, setGenerating] = useState(false);
@@ -53,6 +54,7 @@ function CustomTaskForm({ onStart }: { onStart: (taskId: string) => void }) {
 
   async function onFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
+    setFileName(file?.name ?? null);
     setFileError(null);
     setSummary(null);
     setLeftOut(new Set());
@@ -138,14 +140,24 @@ function CustomTaskForm({ onStart }: { onStart: (taskId: string) => void }) {
         <p id="custom-task-table-help" className="text-sm text-ink-muted mb-2">
           {text.tableHelp}
         </p>
-        <input
-          type="file"
-          accept=".csv,.tsv,.txt,.xlsx,.xls,.ods"
-          onChange={onFile}
-          aria-label={text.tableLabel}
-          aria-describedby="custom-task-table-help"
-          className="block text-sm"
-        />
+        {/* The browser writes its own button in its own language, so it lies invisible over ours: clicks and dropped files still reach it. */}
+        <label className="relative flex flex-wrap items-center gap-x-3 gap-y-1 text-sm w-fit max-w-full">
+          <input
+            type="file"
+            accept=".csv,.tsv,.txt,.xlsx,.xls,.ods"
+            onChange={onFile}
+            aria-label={`${text.chooseFile}: ${text.tableLabel}`}
+            aria-describedby="custom-task-table-help custom-task-file-name"
+            title={fileName ?? text.noFile}
+            className="peer absolute inset-0 size-full opacity-0 cursor-pointer file:cursor-pointer"
+          />
+          <span className="rounded-full border border-line bg-surface px-4 py-1.5 peer-hover:border-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+            {text.chooseFile}
+          </span>
+          <span id="custom-task-file-name" className="min-w-0 break-all text-ink-muted">
+            {fileName ?? text.noFile}
+          </span>
+        </label>
         {fileError && <p role="alert" className="mt-2 text-sm text-notice-ink">{fileError}</p>}
         {summary && (
           <fieldset className="mt-3 rounded-control border border-line p-3">

@@ -64,12 +64,12 @@ describe("botStats", () => {
 
 describe("welcomeStats", () => {
   it("counts views and exits, and what is left is the views without an exit", () => {
-    expect(welcomeStats({ "screen.welcome": 20, "welcome.exit.start": 9, "welcome.exit.role": 6, "welcome.exit.about": 2, "screen.home": 40 })).toEqual({ views: 20, start: 9, role: 6, about: 2, left: 3 });
+    expect(welcomeStats({ "screen.welcome": 20, "welcome.exit.start": 9, "welcome.exit.role": 6, "welcome.exit.challenge": 1, "welcome.exit.about": 2, "screen.home": 40 })).toEqual({ views: 20, start: 9, role: 6, challenge: 1, about: 2, left: 2 });
   });
 
   it("never goes below zero and is empty without data", () => {
     expect(welcomeStats({ "screen.welcome": 2, "welcome.exit.start": 3 }).left).toBe(0);
-    expect(welcomeStats({})).toEqual({ views: 0, start: 0, role: 0, about: 0, left: 0 });
+    expect(welcomeStats({})).toEqual({ views: 0, start: 0, role: 0, challenge: 0, about: 0, left: 0 });
   });
 });
 
@@ -78,6 +78,6 @@ describe("welcome page in the summary's digest", () => {
     const { digest } = await import("./digest");
     expect(hasWelcomeExits({ "screen.welcome": 30 })).toBe(false);
     expect(digest([{ day: "2026-12-01", visitors: 5, metrics: { "screen.welcome": 30 } }]).welcome).toBeNull();
-    expect(digest([{ day: "2026-12-07", visitors: 5, metrics: { "screen.welcome": 10, "welcome.exit.start": 6 } }]).welcome).toEqual({ views: 10, start: 6, role: 0, about: 0, left: 4 });
+    expect(digest([{ day: "2026-12-07", visitors: 5, metrics: { "screen.welcome": 10, "welcome.exit.start": 6 } }]).welcome).toEqual({ views: 10, start: 6, role: 0, challenge: 0, about: 0, left: 4 });
   });
 });

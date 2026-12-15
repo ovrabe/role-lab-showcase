@@ -100,8 +100,8 @@ Kontrola před vydáním je hotová.
 
 - Pět zbylých klíčů z 5b odpovídá významem českým. Upravené jsou jen dva odborné výrazy u molekulárního biologa, podmínky ani čísla se nezměnily, nová kalibrace proto není potřeba.
 - Stránka O projektu a poznámka pod tabulkou kalibrace uvádějí devět anglických rolí a jeden úkol jen v češtině. Počet hodnocení (186 = 69 z verze 3.2.0 a 117 z kroku 5c) i počet testů jsou aktuální. Citace ve 117 nových hodnoceních se v záznamech našly všechny.
-- Kontroly klíčů anglických rolí jsou celé v `evaluator-data/i18n/en/keyFacts.test.ts`. Stejný přesun čeká rumunštinu (`src/roles/romanianContent.test.ts`).
-- Verze 3.3.0 je připravená přes `/rc`, vydá se po „Vydej“.
+- Kontroly klíčů anglických rolí jsou celé v `evaluator-data/i18n/en/keyFacts.test.ts`. Rumunské jsou v `evaluator-data/i18n/ro/keyFacts.test.ts`.
+- Verze 3.3.0 vyšla 15. 12. 2026.
 
 ### Co má v 5d zkontrolovat Opus (bez nápověd k záludnostem)
 

@@ -81,6 +81,7 @@ describe("anonymous statistics", () => {
         { event: "client_error", id: "render" },
         { event: "tour_completed", id: "tour" },
         { event: "welcome_exit", id: "role" },
+        { event: "welcome_exit", id: "challenge" },
       ]) expect((await handleStats(post(body), deps)).status).toBe(200);
       expect(await metrics.readDay(day)).toEqual({
         "screen.home": 1,
@@ -92,6 +93,7 @@ describe("anonymous statistics", () => {
         "client_error.render": 1,
         "tour.completed": 1,
         "welcome.exit.role": 1,
+        "welcome.exit.challenge": 1,
       });
     });
 

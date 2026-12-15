@@ -5,6 +5,7 @@ import { AvatarCard } from "../profile/AvatarCard";
 import { BadgeIcon } from "../progress/BadgeIcon";
 import { recommendedSkill, skillLevels } from "../progress/progress";
 import { loadProgress } from "../progress/progressStorage";
+import { taskForDisplay } from "../roles/taskRoles";
 import { NextStepCard, SkillBars } from "../progress/SkillsPanel";
 import { t } from "../i18n";
 
@@ -19,17 +20,18 @@ export function ProfileScreen({ roles, onSelectRole }: ProfileScreenProps) {
   const { attempts } = loadProgress();
   const latest = attempts[attempts.length - 1];
   // The latest role still offered; otherwise any role, for the skill names and exercises.
-  const role = roles.find((candidate) => candidate.id === latest?.roleId) ?? roles[0];
+  const latestId = latest && taskForDisplay(latest.roleId)?.id;
+  const role = roles.find((candidate) => candidate.id === latestId) ?? roles[0];
   const levels = skillLevels(attempts);
   const focus = recommendedSkill(levels);
   const earned = new Set(earnedBadges(attempts).map((badge) => badge.id));
   // Attempts name the task in the field "roleId" (src/roles/taskRoles.ts): show role and task.
   const roleTitle = (taskId: string) => {
-    const task = roles.find((candidate) => candidate.id === taskId);
+    const task = taskForDisplay(taskId);
     return task ? `${task.title} · ${task.taskTitle}` : taskId;
   };
   const levelLabel = (roleId: string, level: number) =>
-    roles.find((candidate) => candidate.id === roleId)?.levels.find((item) => item.level === level)?.label;
+    taskForDisplay(roleId)?.levels.find((item) => item.level === level)?.label;
 
   const text = t().profile;
   const badges = allBadges();

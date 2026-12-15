@@ -8,10 +8,11 @@ const minViewsForShares = 5;
 /** The welcome page: how often it was shown and where people went from it (src/home/WelcomeScreen.tsx). */
 export function WelcomeCard({ stats }: { stats: WelcomeStats }) {
   // A share is never above 100 %: an exit can arrive without its view (a lost or hand-made request).
-  const base = Math.max(stats.views, stats.start + stats.role + stats.about + stats.left);
+  const base = Math.max(stats.views, stats.start + stats.role + stats.challenge + stats.about + stats.left);
   const rows = [
     { label: "Začít", value: stats.start },
     { label: "Obor", value: stats.role },
+    { label: "Výzva dne", value: stats.challenge },
     { label: "O projektu", value: stats.about },
     { label: "Bez odchodu", value: stats.left },
   ];

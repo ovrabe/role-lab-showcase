@@ -8,6 +8,8 @@ export const homeCs = {
     ask: "Co v\u00a0práci děláš?",
     showTasks: "Ukázat úkoly",
     start: "Začít",
+    orChallenge: "Nebo rovnou",
+    challenge: (minutes: number) => `Výzva dne na ${minutes}\u00a0minut`,
     about: "O projektu",
     // The field of each role (src/home/welcomeLabels.ts); an unlisted role keeps its title.
     fields: {
@@ -95,6 +97,8 @@ export const homeEn: typeof homeCs = {
     ask: "What do you do at work?",
     showTasks: "Show tasks",
     start: "Start",
+    orChallenge: "Or take the",
+    challenge: (minutes: number) => `${minutes}-minute daily challenge`,
     about: "About the project",
     fields: {
       "project-manager": "Projects",

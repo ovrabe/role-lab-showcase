@@ -2,6 +2,19 @@
 
 An overview of the changes in every version of Role Lab. The format is based on Keep a Changelog and versions follow semantic versioning: a fix raises the last number, a new feature the middle one, a major change the first.
 
+## 3.3.1 – 15 Dec 2026
+
+The daily challenge straight from the welcome page.
+
+### Added
+
+- The welcome page shown on the first visit has a link straight to the daily challenge.
+
+### Fixed
+
+- The attempt history in the profile shows task and level names for attempts made in another language too; before, it showed only a technical id.
+- The button for choosing a table for your own challenge is in the language of the page, not of the browser.
+
 ## 3.3.0 – 15 Dec 2026
 
 All nine roles in English.

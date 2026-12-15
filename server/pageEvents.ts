@@ -15,8 +15,8 @@ export const screenNames = [
   "home", "welcome", "methodology", "about", "makingOf", "customTask", "profile", "releaseNotes",
   "challenge", "challengeMap", "calibration", "samples", "tour", "testing", "role", "task",
 ] as const;
-// Where a person went from the welcome page (src/home/WelcomeScreen.tsx): "Začít", an area chip or "O projektu".
-export const welcomeExits = ["start", "role", "about"] as const;
+// Where a person went from the welcome page (src/home/WelcomeScreen.tsx): "Začít", an area chip, the challenge of the day or "O projektu".
+export const welcomeExits = ["start", "role", "challenge", "about"] as const;
 export const taskSteps = ["first_message", "data_attached", "restarted"] as const;
 
 const TaskId = z.string().max(80);

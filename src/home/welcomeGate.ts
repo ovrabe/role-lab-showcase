@@ -16,9 +16,9 @@ export function shouldShowWelcome({ pathname, isWebBuild, guideSeen }: { pathnam
 
 /**
  * Called when the person leaves the welcome page, whichever way: remembers it and counts where they
- * went ("start", "role" or "about"), anonymously, for the admin page.
+ * went ("start", "role", "challenge" or "about"), anonymously, for the admin page.
  */
-export function leaveWelcome(exit: "start" | "role" | "about"): void {
+export function leaveWelcome(exit: "start" | "role" | "challenge" | "about"): void {
   writeItem(guideKey, "seen");
   track("welcome_exit", exit);
 }

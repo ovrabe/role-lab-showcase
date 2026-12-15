@@ -9,15 +9,18 @@ import { t } from "../i18n";
 type WelcomeScreenProps = {
   // One role per chip (the first task of each role carries the role's own fields).
   roles: RoleConfig[];
+  // Null when there is no challenge to offer; the line under the button is then left out.
+  dailyChallengeMinutes: number | null;
   onEnter: () => void;
   onPickRole: (roleId: string) => void;
+  onOpenDailyChallenge: () => void;
   onOpenMakingOf: () => void;
 };
 
 // The first thing a new visitor sees on the web: what Role Lab is, one question, one button.
 // It fills the whole screen without the header and footer of the other pages (src/App.tsx);
 // the footer's author line is repeated here in short, because nobody sees the footer yet.
-export function WelcomeScreen({ roles, onEnter, onPickRole, onOpenMakingOf }: WelcomeScreenProps) {
+export function WelcomeScreen({ roles, dailyChallengeMinutes, onEnter, onPickRole, onOpenDailyChallenge, onOpenMakingOf }: WelcomeScreenProps) {
   const [pickedRoleId, setPickedRoleId] = useState<string | null>(null);
 
   const text = t().welcome;
@@ -72,8 +75,16 @@ export function WelcomeScreen({ roles, onEnter, onPickRole, onOpenMakingOf }: We
           >
             {pickedRoleId ? text.showTasks : text.start}
           </button>
+          {/* For someone who came by a link with a few minutes to spare; quieter than the button on purpose. */}
+          {dailyChallengeMinutes !== null && (
+            <button type="button" onClick={onOpenDailyChallenge} className="group mt-3 [@media(max-height:700px)]:mt-1 w-full min-h-11 text-center">
+              {text.orChallenge}{" "}
+              <span className="font-semibold underline underline-offset-4 group-hover:decoration-2">{text.challenge(dailyChallengeMinutes)}</span>{" "}
+              <span aria-hidden="true">→</span>
+            </button>
+          )}
           {/* One line: © says whose project it is; the links lead to the person and to the page about the project (the numbers, how it was built, how it is protected). */}
-          <p className="mt-5 [@media(max-height:700px)]:mt-3 flex flex-wrap items-center justify-center gap-x-2 text-center text-sm text-white/80">
+          <p className="mt-3 [@media(max-height:700px)]:mt-3 flex flex-wrap items-center justify-center gap-x-2 text-center text-sm text-white/80">
             <span>© Ondřej Vrabeľ</span>
             <span aria-hidden="true">·</span>
             <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center gap-1 underline underline-offset-4 hover:text-white">

@@ -2,6 +2,19 @@
 
 Přehled změn v každé verzi Role Lab. Formát vychází z Keep a Changelog, verze se číslují podle sémantického verzování: oprava zvýší poslední číslo, nová funkce prostřední, zásadní změna první.
 
+## 3.3.1 – 15. 12. 2026
+
+Výzva dne hned z úvodní stránky.
+
+### Přidáno
+
+- Na úvodní stránce, která se ukáže při první návštěvě, je odkaz přímo na Výzvu dne.
+
+### Opraveno
+
+- Historie pokusů v profilu ukazuje názvy úkolů a úrovní i u pokusů v jiném jazyce, dřív tam bylo jen technické označení.
+- Tlačítko pro výběr tabulky u vlastní výzvy je v jazyce stránky, ne v jazyce prohlížeče.
+
 ## 3.3.0 – 15. 12. 2026
 
 Všech devět rolí v angličtině.
