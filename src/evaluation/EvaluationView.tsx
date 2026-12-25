@@ -1,10 +1,10 @@
 import type { RoleConfig } from "../roles/roleSchema";
 import type { ReviewerReview, TaskSession } from "../session/sessionSchema";
 import type { AiAvailability } from "../runtime/useAiAvailability";
-import type { EvaluationRun } from "./useEvaluation";
+import type { EvaluationRun } from "./evaluationRuns";
 import { ResultScreen } from "../result/ResultScreen";
 import { SampleViewer } from "../result/SampleViewer";
-import { isParticipantBuild } from "../buildFlags";
+import { isParticipantBuild, isWebBuild } from "../buildFlags";
 import { EvaluationProgress } from "./EvaluationProgress";
 import type { WhyControls } from "../result/WhyScore";
 import { t } from "../i18n";
@@ -52,12 +52,18 @@ export function EvaluationView({ role, session, run, aiStatus, onEvaluate, onCan
           <span aria-hidden="true" className="rl-spin shrink-0 size-12 rounded-full bg-[conic-gradient(from_0deg,transparent_0%,#8a5cf6_55%,#5b6cff_100%)] [mask:radial-gradient(farthest-side,transparent_calc(100%-5px),#000_calc(100%-4px))]" />
           <div className="space-y-3">
             <p role="status" className="font-semibold">{text.running}</p>
-            <EvaluationProgress />
-            {/* Closing or reloading the page drops the evaluation; on the web it still counts toward the daily limit. */}
-            <p className="text-sm text-ink-muted">{text.dontClose}</p>
-            <button type="button" onClick={onCancel} className="rounded-full border border-line px-4 py-2">
-              {t().common.cancel}
-            </button>
+            <EvaluationProgress since={run.since} />
+            {/* Leaving the task is fine (evaluationRuns.ts). Closing or reloading the page drops the evaluation. */}
+            <p className="text-sm text-ink-muted">
+              {text.dontClose}
+              {isWebBuild && ` ${text.stillCounts}`}
+            </p>
+            {/* The web server finishes and counts the evaluation anyway, so cancelling would only lose it. */}
+            {!isWebBuild && (
+              <button type="button" onClick={onCancel} className="rounded-full border border-line px-4 py-2">
+                {t().common.cancel}
+              </button>
+            )}
           </div>
         </div>
       ) : run.status === "failed" ? (

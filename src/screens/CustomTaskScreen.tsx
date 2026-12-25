@@ -146,7 +146,7 @@ function CustomTaskForm({ onStart }: { onStart: (taskId: string) => void }) {
         <label className="relative flex flex-wrap items-center gap-x-3 gap-y-1 text-sm w-fit max-w-full">
           <input
             type="file"
-            accept=".csv,.tsv,.txt,.xlsx,.xls,.ods"
+            accept=".csv,.tsv,.txt,.xlsx,.ods"
             onChange={onFile}
             aria-label={`${text.chooseFile}: ${text.tableLabel}`}
             aria-describedby="custom-task-table-help custom-task-file-name"

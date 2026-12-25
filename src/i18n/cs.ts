@@ -270,7 +270,10 @@ export const cs = {
     previewIntro:
       "V náhledu bez AI hodnocení neběží, tvoje práce proto ohodnocená nebude. Můžeš se podívat, jak hodnocení vypadá, na ukázce jiného, vymyšleného člověka.",
     running: "Hodnotím. Obvykle to trvá do minuty.",
-    dontClose: "Stránku mezitím nezavírej ani neobnovuj, jinak se hodnocení ztratí.",
+    dontClose: "Z úkolu můžeš odejít, hodnocení doběhne a výsledek najdeš tady. Stránku ale nezavírej ani neobnovuj, jinak se výsledek ztratí.",
+    // Web only, after dontClose and restartLosesResult: the server has already counted the evaluation.
+    stillCounts: "Do denního limitu se hodnocení přesto započítá.",
+    restartLosesResult: "Hodnocení ještě běží a jeho výsledek se ztratí.",
     cancelled: "Hodnocení je zrušené. Odevzdaný text zůstává, hodnocení můžeš spustit znovu.",
     notRun: "Hodnocení zatím neproběhlo nebo bylo přerušeno.",
     evaluate: "Vyhodnotit",

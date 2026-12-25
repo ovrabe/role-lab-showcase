@@ -65,7 +65,7 @@ export const makingCs = {
     pipeline: {
       spec: { title: "Specifikace", detail: "SPEC.md · PROMPTS.md" },
       code: { title: "Kód a revize", detail: "Claude Code · 6 revizních agentů" },
-      tests: { title: "Testy a kalibrace", detail: "1490 testů · 22 úkolů" },
+      tests: { title: "Testy a kalibrace", detail: "1518 testů · 22 úkolů" },
       build: { title: "Sestavení", detail: "kontrola tajných dat · CSP" },
       release: { title: "Release", detail: "semver · changelog" },
       production: { title: "Produkce", detail: "Vercel · 13 kontrol" },
@@ -190,7 +190,7 @@ export const makingEn: typeof makingCs = {
     pipeline: {
       spec: { title: "Specification", detail: "SPEC.md · PROMPTS.md" },
       code: { title: "Code and review", detail: "Claude Code · 6 review agents" },
-      tests: { title: "Tests and calibration", detail: "1490 tests · 22 tasks" },
+      tests: { title: "Tests and calibration", detail: "1518 tests · 22 tasks" },
       build: { title: "Build", detail: "secrets check · CSP" },
       release: { title: "Release", detail: "semver · changelog" },
       production: { title: "Production", detail: "Vercel · 13 checks" },

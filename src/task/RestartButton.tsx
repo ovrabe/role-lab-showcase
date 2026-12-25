@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { isWebBuild } from "../buildFlags";
 import { t } from "../i18n";
 
 // Confirmation lives in the page: window.confirm() may be blocked inside claude.ai.
-export function RestartButton({ onConfirm }: { onConfirm: () => void }) {
+export function RestartButton({ onConfirm, isEvaluating }: { onConfirm: () => void; isEvaluating: boolean }) {
   const [isConfirming, setIsConfirming] = useState(false);
   const text = t().task;
 
@@ -20,7 +21,12 @@ export function RestartButton({ onConfirm }: { onConfirm: () => void }) {
 
   return (
     <div role="alertdialog" aria-label={text.restart} className="flex flex-wrap items-center gap-2 text-sm">
-      <span>{text.restartQuestion}</span>
+      <span>
+        {isEvaluating && `${t().evaluation.restartLosesResult} `}
+        {/* The web server has already counted the evaluation; claude.ai has no such limit. */}
+        {isEvaluating && isWebBuild && `${t().evaluation.stillCounts} `}
+        {text.restartQuestion}
+      </span>
       <button
         type="button"
         onClick={() => {

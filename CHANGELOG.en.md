@@ -2,6 +2,20 @@
 
 An overview of the changes in every version of Role Lab. The format is based on Keep a Changelog and versions follow semantic versioning: a fix raises the last number, a new feature the middle one, a major change the first.
 
+## 3.3.3 – 25 Dec 2026
+
+Your assessment is not lost when you leave the task.
+
+### Changed
+
+- The assessment finishes even if you go to another page of the app in the meantime, and the result is waiting at the task. Before, it was lost but still counted towards the daily limit. Closing or reloading the page during the assessment still loses the result.
+- On the web, a running assessment has no Cancel button, because a cancelled assessment counted towards the limit anyway.
+
+### Fixed
+
+- Your own challenge reads the real numbers and dates from Excel, not the rounded or shortened form shown in the cell. The ranges in the task therefore match the table.
+- The old Excel format (.xls) is no longer offered for your own challenge, because it could not be read. For such a file, and for a file with a password, the page explains how to save it.
+
 ## 3.3.2 – 25 Dec 2026
 
 Small fixes.

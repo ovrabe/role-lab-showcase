@@ -256,7 +256,10 @@ export const en: Messages = {
     previewIntro:
       "Assessment does not run in the preview without AI, so your work will not be assessed. You can see what an assessment looks like using a sample from another, made-up person.",
     running: "Assessing. This usually takes up to a minute.",
-    dontClose: "Do not close or reload the page in the meantime, or the assessment will be lost.",
+    dontClose: "You can leave the task: the assessment will finish and the result will be here. Just do not close or reload the page, or the result will be lost.",
+    // Web only, after dontClose and restartLosesResult: the server has already counted the evaluation.
+    stillCounts: "The assessment will still count towards the daily limit.",
+    restartLosesResult: "The assessment is still running and its result will be lost.",
     cancelled: "The assessment was cancelled. Your submitted text is still here and you can run the assessment again.",
     notRun: "The assessment has not run yet, or it was interrupted.",
     evaluate: "Assess",

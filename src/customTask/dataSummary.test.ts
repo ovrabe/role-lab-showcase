@@ -80,9 +80,80 @@ describe("summarizeFile", () => {
     expect(summary.columns.map((column) => column.name)).toEqual(["Středisko", "Částka"]);
   });
 
+  it("explains what to do with an old .xls or a locked file, and still reads plain text called .xls", async () => {
+    const book = utils.book_new();
+    utils.book_append_sheet(book, utils.aoa_to_sheet(table), "List1");
+    const old = write(book, { type: "array", bookType: "xls" });
+    await expect(summarizeFile(asFile(old, "prodeje.xls"))).rejects.toThrow("Ulož tabulku v Excelu jako .xlsx");
+    // A file locked with a password keeps the .xlsx name but has the same container.
+    await expect(summarizeFile(asFile(old, "prodeje.xlsx"))).rejects.toThrow("s heslem");
+    const page = "<html><table><tr><td>Zbozi</td></tr><tr><td>A</td></tr></table></html>";
+    await expect(summarizeFile(asFile(page, "export.xls"))).rejects.toThrow("Ulož tabulku v Excelu jako .xlsx");
+    expect((await summarizeFile(asFile("Zbozi\tKusy\nA\t12\n", "export.xls"))).columns.map((column) => column.name)).toEqual(["Zbozi", "Kusy"]);
+  });
+
   it("rejects an empty table and a file over the size limit", async () => {
     await expect(summarizeFile(asFile("Jen záhlaví\n", "a.csv"))).rejects.toThrow("prázdná");
     const big = { size: limits.fileBytes + 1, name: "big.csv", arrayBuffer: async () => new ArrayBuffer(0) } as unknown as File;
     await expect(summarizeFile(big)).rejects.toThrow("10 MB");
+  });
+
+  // One column "X" of number cells, each with its Excel number format, read back as a person's file.
+  async function columnOf(cells: [value: number | boolean | string | null, format?: string][], { bookType = "xlsx" as "xlsx" | "ods", date1904 = false } = {}) {
+    const sheet = utils.aoa_to_sheet([["X", "Y"], ...cells.map(([value]) => [value, "y"])]);
+    cells.forEach(([, format], index) => {
+      if (format) sheet[`A${index + 2}`].z = format;
+    });
+    const book = utils.book_new();
+    utils.book_append_sheet(book, sheet, "List1");
+    if (date1904) book.Workbook = { WBProps: { date1904: true } };
+    return (await summarizeFile(asFile(write(book, { type: "array", bookType }), `a.${bookType}`))).columns[0];
+  }
+
+  it.each([
+    ["thousands separator", "#,##0"],
+    ["decimals", "#,##0.00"],
+    ["Czech currency", '#,##0\\ "Kč"'],
+    ["currency with a language", "[$€-407]#,##0.00"],
+    ["a text with % in quotes", '#,##0" % z cíle"'],
+    ["shown in thousands", "#,##0,"],
+    ["scientific", "0.00E+00"],
+    ["no format", "General"],
+  ])("takes the real number whatever Excel shows: %s", async (_name, format) => {
+    expect(await columnOf([[45000, format], [1200, format]])).toMatchObject({ type: "číslo", min: 1200, max: 45000 });
+  });
+
+  it("reads small, large and negative numbers of one column alike", async () => {
+    const format = "#,##0;(#,##0)";
+    expect(await columnOf([[450, format], [45000, format]])).toMatchObject({ type: "číslo", min: 450, max: 45000 });
+    expect(await columnOf([[-45000, format], [3400000, format]])).toMatchObject({ type: "číslo", min: -45000, max: 3400000 });
+    expect(await columnOf([[1e-16], [1200]])).toMatchObject({ type: "číslo", min: 0, max: 1200 });
+  });
+
+  it("keeps percents as people read them", async () => {
+    expect(await columnOf([[0.25, "0%"], [0.4, "0.0%"]])).toMatchObject({ type: "číslo", min: 25, max: 40 });
+  });
+
+  it.each(["m/d/yy", "d.m.yyyy", "d.m.yyyy h:mm", "yyyy-mm-dd", "d-mmm-yy", "[$-405]d. mmmm yyyy", "mmmm"])(
+    "recognises a date in the format %s",
+    async (format) => {
+      // 46347 = 21. 11. 2026, 46357 = 1. 12. 2026 in Excel's day count.
+      expect(await columnOf([[46347.5, format], [46357, format]])).toMatchObject({ type: "datum", from: "2026-11", to: "2026-12" });
+    },
+  );
+
+  it("counts days from 1904 in files that say so, and leaves a time without a day as text", async () => {
+    expect(await columnOf([[46347 - 1462, "d.m.yyyy"]], { date1904: true })).toMatchObject({ type: "datum", from: "2026-11" });
+    expect(await columnOf([[0.5, "h:mm"], [0.7, "h:mm"]])).toMatchObject({ type: "text", distinct: 2 });
+  });
+
+  it("copes with empty cells, yes/no and a mix with text", async () => {
+    expect(await columnOf([[45000, "#,##0"], [null], [1200, "#,##0"]])).toMatchObject({ type: "číslo", empty: 1, min: 1200, max: 45000 });
+    expect(await columnOf([[true], [false]])).toMatchObject({ type: "ano/ne" });
+    expect(await columnOf([[45000, "#,##0"], ["nevíme"]])).toMatchObject({ type: "text", distinct: 2 });
+  });
+
+  it("reads numbers and dates from OpenDocument too", async () => {
+    expect(await columnOf([[45000, "#,##0"], [1200, "#,##0"]], { bookType: "ods" })).toMatchObject({ type: "číslo", min: 1200, max: 45000 });
   });
 });

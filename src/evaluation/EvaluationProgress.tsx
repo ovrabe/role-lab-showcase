@@ -10,8 +10,8 @@ import { t } from "../i18n";
  * The steps and their timing are in src/i18n.
  */
 
-export function EvaluationProgress() {
-  const [seconds, setSeconds] = useState(0);
+export function EvaluationProgress({ since }: { since: number }) {
+  const [seconds, setSeconds] = useState(() => Math.floor((Date.now() - since) / 1000));
   const text = t().evaluation;
   const steps = text.progressSteps;
   // One tip per wait, chosen once so it does not jump while reading.
@@ -21,10 +21,9 @@ export function EvaluationProgress() {
   }, []);
 
   useEffect(() => {
-    const started = Date.now();
-    const timer = window.setInterval(() => setSeconds(Math.floor((Date.now() - started) / 1000)), 1000);
+    const timer = window.setInterval(() => setSeconds(Math.floor((Date.now() - since) / 1000)), 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [since]);
 
   const current = steps.filter((step) => seconds >= step.from).length - 1;
   return (

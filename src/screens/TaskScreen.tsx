@@ -116,7 +116,7 @@ export function TaskScreen({ role, roleSweepPosition, aiStatus, backend }: TaskS
   }
 
   function restart() {
-    evaluation.cancel();
+    evaluation.forget();
     controls.restart();
     setPendingAttachmentIds([]);
   }
@@ -182,7 +182,7 @@ export function TaskScreen({ role, roleSweepPosition, aiStatus, backend }: TaskS
         {!controls.session.submittedAt && (
           <SoftTimer startedAt={controls.session.startedAt} limitMinutes={role.timeLimitMinutes} />
         )}
-        <RestartButton onConfirm={restart} />
+        <RestartButton onConfirm={restart} isEvaluating={evaluation.run.status === "running"} />
       </div>
       {!controls.session.submittedAt && guide.guide}
 

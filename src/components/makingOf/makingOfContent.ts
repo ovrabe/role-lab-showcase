@@ -11,10 +11,10 @@ export const sourceCodeUrl = "https://github.com/ovrabe/role-lab-showcase";
 export const figures = [
   { value: "9 / 22 / 15", label: "scope" },
   { value: "< 1 min", label: "speed" },
-  { value: "44", label: "releases" },
+  { value: "45", label: "releases" },
   { value: "3", label: "models" },
   { value: "13", label: "checks" },
-  { value: "1490", label: "tests" },
+  { value: "1518", label: "tests" },
 ] as const;
 
 /**
@@ -47,7 +47,7 @@ export const workingDays: { month: number; day: number; commits: number; hours: 
   { month: 12, day: 14, commits: 29, hours: 4.04 },
   { month: 12, day: 15, commits: 31, hours: 5.2 },
   { month: 12, day: 24, commits: 10, hours: 0.48 },
-  { month: 12, day: 25, commits: 4, hours: 0.43 },
+  { month: 12, day: 25, commits: 8, hours: 1.46 },
 ];
 
 /** The prototype phase, highlighted in the chart: up to the full prototype (3. 10.). */

@@ -277,7 +277,10 @@ export const ro: Messages = {
     previewIntro:
       "În previzualizarea fără AI evaluarea nu rulează, deci lucrul tău nu va fi evaluat. Poți vedea cum arată o evaluare pe exemplul unei alte persoane, inventate.",
     running: "Evaluez. De obicei durează cel mult un minut.",
-    dontClose: "Între timp nu închide și nu reîncărca pagina, altfel evaluarea se pierde.",
+    dontClose: "Poți ieși din sarcină: evaluarea continuă, iar rezultatul îl găsești aici. Dar nu închide și nu reîncărca pagina, altfel rezultatul se pierde.",
+    // Web only, after dontClose and restartLosesResult: the server has already counted the evaluation.
+    stillCounts: "Evaluarea se scade totuși din limita zilnică.",
+    restartLosesResult: "Evaluarea este încă în curs, iar rezultatul ei se va pierde.",
     cancelled: "Evaluarea a fost anulată. Textul predat rămâne, iar evaluarea o poți porni din nou.",
     notRun: "Evaluarea nu a rulat încă sau a fost întreruptă.",
     evaluate: "Evaluează",

@@ -2,6 +2,20 @@
 
 Přehled změn v každé verzi Role Lab. Formát vychází z Keep a Changelog, verze se číslují podle sémantického verzování: oprava zvýší poslední číslo, nová funkce prostřední, zásadní změna první.
 
+## 3.3.3 – 25. 12. 2026
+
+Hodnocení se neztratí, když z úkolu odejdeš.
+
+### Změněno
+
+- Hodnocení doběhne, i když mezitím odejdeš na jinou stránku aplikace, a výsledek najdeš u úkolu. Dřív se ztratilo, ale do denního limitu se započítalo. Když stránku během hodnocení zavřeš nebo obnovíš, výsledek se pořád ztratí.
+- Na webu u běžícího hodnocení není tlačítko Zrušit, protože zrušené hodnocení se do limitu stejně počítalo.
+
+### Opraveno
+
+- Vlastní výzva čte z Excelu skutečná čísla a data, ne jejich zaokrouhlenou nebo zkrácenou podobu z buňky. Rozsahy v zadání proto odpovídají tabulce.
+- Starý formát Excelu (.xls) se u vlastní výzvy už nenabízí, protože přečíst nešel. U takového souboru a u souboru s heslem stránka poradí, jak ho uložit.
+
 ## 3.3.2 – 25. 12. 2026
 
 Drobné opravy.
