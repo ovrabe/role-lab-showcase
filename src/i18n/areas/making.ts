@@ -20,7 +20,7 @@ export const makingCs = {
     figureLabels: {
       scope: "rolí, úkolů a výzev",
       speed: "trvá hodnocení",
-      releases: "releasů za 32 dní",
+      releases: "releasů za 42 dní",
       models: "Claude modely podle úlohy",
       checks: "kontrol webu po každém releasu",
       tests: "automatických testů",
@@ -65,7 +65,7 @@ export const makingCs = {
     pipeline: {
       spec: { title: "Specifikace", detail: "SPEC.md · PROMPTS.md" },
       code: { title: "Kód a revize", detail: "Claude Code · 6 revizních agentů" },
-      tests: { title: "Testy a kalibrace", detail: "1479 testů · 22 úkolů" },
+      tests: { title: "Testy a kalibrace", detail: "1490 testů · 22 úkolů" },
       build: { title: "Sestavení", detail: "kontrola tajných dat · CSP" },
       release: { title: "Release", detail: "semver · changelog" },
       production: { title: "Produkce", detail: "Vercel · 13 kontrol" },
@@ -145,7 +145,7 @@ export const makingEn: typeof makingCs = {
     figureLabels: {
       scope: "roles, tasks and challenges",
       speed: "for an assessment",
-      releases: "releases in 32 days",
+      releases: "releases in 42 days",
       models: "Claude models, by job",
       checks: "site checks after every release",
       tests: "automated tests",
@@ -190,7 +190,7 @@ export const makingEn: typeof makingCs = {
     pipeline: {
       spec: { title: "Specification", detail: "SPEC.md · PROMPTS.md" },
       code: { title: "Code and review", detail: "Claude Code · 6 review agents" },
-      tests: { title: "Tests and calibration", detail: "1479 tests · 22 tasks" },
+      tests: { title: "Tests and calibration", detail: "1490 tests · 22 tasks" },
       build: { title: "Build", detail: "secrets check · CSP" },
       release: { title: "Release", detail: "semver · changelog" },
       production: { title: "Production", detail: "Vercel · 13 checks" },

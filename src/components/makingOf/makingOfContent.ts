@@ -3,7 +3,7 @@
 // statusDate, figures, workingDays here; the test and task counts also in src/i18n/areas/making.ts. No money amounts on purpose (the author's decision):
 // they make the project read as a hobby; mechanisms like limits and budgets stay.
 
-export const statusDate = "15. 12. 2026";
+export const statusDate = "25. 12. 2026";
 
 export const sourceCodeUrl = "https://github.com/ovrabe/role-lab-showcase";
 
@@ -11,10 +11,10 @@ export const sourceCodeUrl = "https://github.com/ovrabe/role-lab-showcase";
 export const figures = [
   { value: "9 / 22 / 15", label: "scope" },
   { value: "< 1 min", label: "speed" },
-  { value: "43", label: "releases" },
+  { value: "44", label: "releases" },
   { value: "3", label: "models" },
   { value: "13", label: "checks" },
-  { value: "1479", label: "tests" },
+  { value: "1490", label: "tests" },
 ] as const;
 
 /**
@@ -46,6 +46,8 @@ export const workingDays: { month: number; day: number; commits: number; hours: 
   { month: 12, day: 6, commits: 8, hours: 0.83 },
   { month: 12, day: 14, commits: 29, hours: 4.04 },
   { month: 12, day: 15, commits: 31, hours: 5.2 },
+  { month: 12, day: 24, commits: 10, hours: 0.48 },
+  { month: 12, day: 25, commits: 4, hours: 0.43 },
 ];
 
 /** The prototype phase, highlighted in the chart: up to the full prototype (3. 10.). */

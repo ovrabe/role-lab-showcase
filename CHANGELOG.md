@@ -2,6 +2,17 @@
 
 Přehled změn v každé verzi Role Lab. Formát vychází z Keep a Changelog, verze se číslují podle sémantického verzování: oprava zvýší poslední číslo, nová funkce prostřední, zásadní změna první.
 
+## 3.3.2 – 25. 12. 2026
+
+Drobné opravy.
+
+### Opraveno
+
+- Vlastní výzva načte stejnou tabulku i podruhé, třeba po úpravě v Excelu. Dřív zůstal starý seznam sloupců.
+- Dlouhý komentář k postupu už nezablokuje hodnocení. Pole bere nejvýš 5 000 znaků a dřív odevzdaný delší komentář se pro hodnocení zkrátí.
+- Server odmítne nesmyslně velké požadavky hned na začátku, takže nezpomalí ostatní.
+- Aktualizovaný nástroj, kterým se aplikace sestavuje, kvůli bezpečnostní opravě.
+
 ## 3.3.1 – 15. 12. 2026
 
 Výzva dne hned z úvodní stránky.

@@ -45,7 +45,8 @@ export function buildAssistantTurns(
 
   for (const item of transcript) {
     if (item.event === "data_attached" && item.materialId) {
-      attachedIds.push(item.materialId);
+      // One copy per message is enough; a forged record could attach the same one 2 000 times.
+      if (!attachedIds.includes(item.materialId)) attachedIds.push(item.materialId);
     } else if (item.kind === "user") {
       const blocks = attachedIds.map((materialId) => materialBlock(role, materialId, getMaterialText)).filter(Boolean);
       const content = [...blocks, item.content.trim()].filter(Boolean).join("\n\n");

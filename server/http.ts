@@ -25,6 +25,26 @@ function isOwnPage(request: Request): boolean {
   }
 }
 
+// Far above any real request: a full record of 2 000 items has about 14 000 values. Not higher:
+// from about 60 000 broken items zod itself fails with a stack overflow instead of refusing them.
+const maxJsonValues = 40_000;
+
+// A few megabytes of "[{},{},…" are over a million values. Checking them against a schema took
+// 2 GB of memory and many seconds, before any daily limit was asked. Stops at the cap.
+function hasTooManyValues(body: unknown): boolean {
+  const waiting: unknown[] = [body];
+  let count = 0;
+  while (waiting.length > 0) {
+    const value = waiting.pop();
+    if (typeof value !== "object" || value === null) continue;
+    const children = Array.isArray(value) ? value : Object.values(value);
+    count += children.length;
+    if (count > maxJsonValues) return true;
+    for (const child of children) waiting.push(child);
+  }
+  return false;
+}
+
 /** The parsed JSON body, or the error response to send instead. */
 export async function readJson(request: Request, maxBodyBytes = 1_000_000): Promise<unknown | Response> {
   if (request.method !== "POST") return badRequest("method_not_allowed", "Use POST.", 405);
@@ -33,11 +53,14 @@ export async function readJson(request: Request, maxBodyBytes = 1_000_000): Prom
   if (length > maxBodyBytes) return badRequest("too_large", "Request body too large.", 413);
   const text = await request.text();
   if (text.length > maxBodyBytes) return badRequest("too_large", "Request body too large.", 413);
+  let body: unknown;
   try {
-    return JSON.parse(text);
+    body = JSON.parse(text);
   } catch {
     return badRequest("invalid_json", "Body is not JSON.");
   }
+  if (hasTooManyValues(body)) return badRequest("too_large", "Request body has too many values.", 413);
+  return body;
 }
 
 // Counted only for requests that passed every check. A counter that cannot be reached

@@ -16,3 +16,8 @@ export const maxEventChars = 300;
 // (server/claudeClient.ts), well under this. Only a forged record goes over; the web server
 // refuses it before any work on it.
 export const maxAssistantChars = 100_000;
+
+// The longest comment on the approach. Shared by the page, whose field takes no more, and the
+// web server, which shortens a longer one: by then the attempt is locked, so a refusal would
+// leave the person with no way to get it evaluated.
+export const maxReflectionChars = 5_000;

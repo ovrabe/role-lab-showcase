@@ -4,7 +4,7 @@ export type ChatTurn = { role: "user" | "assistant"; content: string };
 export const maxPromptBytes = 200_000;
 
 const encoder = new TextEncoder();
-const bytesOf = (turns: ChatTurn[]) => turns.reduce((total, turn) => total + encoder.encode(turn.content).length, 0);
+const bytesOf = (turn: ChatTurn) => encoder.encode(turn.content).length;
 
 export type FittedTurns = { turns: ChatTurn[]; droppedTurns: number };
 
@@ -15,11 +15,14 @@ export type FittedTurns = { turns: ChatTurn[]; droppedTurns: number };
  */
 export function fitTurnsToBudget(turns: ChatTurn[], budget = maxPromptBytes): FittedTurns | null {
   const [instructions, ...conversation] = turns;
+  // Each turn is measured once: measuring everything again after every dropped turn took
+  // seconds on a long record.
+  const sizes = conversation.map(bytesOf);
+  let total = bytesOf(instructions) + sizes.reduce((sum, size) => sum + size, 0);
   let droppedTurns = 0;
-  while (conversation.length > 1 && bytesOf([instructions, ...conversation]) > budget) {
-    conversation.shift();
+  while (droppedTurns < conversation.length - 1 && total > budget) {
+    total -= sizes[droppedTurns];
     droppedTurns++;
   }
-  const fitted = [instructions, ...conversation];
-  return bytesOf(fitted) > budget ? null : { turns: fitted, droppedTurns };
+  return total > budget ? null : { turns: [instructions, ...conversation.slice(droppedTurns)], droppedTurns };
 }

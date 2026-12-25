@@ -4,7 +4,12 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const page = readFileSync("dist-web/index.html", "utf8");
+const rawPage = readFileSync("dist-web/index.html", "utf8");
+// The bundler writes texts as JavaScript strings: a straight quote becomes \", a line break \n.
+// A key sentence with quotes in it (common in English) would slip past a plain search, so the
+// check also searches the page with those escapes undone.
+const unescapedPage = rawPage.replace(/\\(["'`\\n])/g, (_, character) => (character === "n" ? "\n" : character));
+const page = { includes: (text) => rawPage.includes(text) || unescapedPage.includes(text) };
 const problems = [];
 
 // Every trap explanation from every evaluator key.
@@ -56,15 +61,15 @@ if (!challengeLine) problems.push("Could not read the challenge evaluator instru
 else if (page.includes(challengeLine)) problems.push("Challenge evaluator instructions found in the page");
 
 // Anything that looks like an Anthropic API key.
-if (/sk-ant-[A-Za-z0-9_-]{10,}/.test(page)) problems.push("Something like an Anthropic API key found in the page");
+if (/sk-ant-[A-Za-z0-9_-]{10,}/.test(rawPage)) problems.push("Something like an Anthropic API key found in the page");
 
 // Anything that looks like a GitHub token (the issues token is server-only, like the API key).
-if (/(github_pat_|ghp_|gho_|ghs_)[A-Za-z0-9_]{20,}/.test(page)) problems.push("Something like a GitHub token found in the page");
+if (/(github_pat_|ghp_|gho_|ghs_)[A-Za-z0-9_]{20,}/.test(rawPage)) problems.push("Something like a GitHub token found in the page");
 
 // The other server-only settings: the Slack webhook, the Upstash database, private keys.
-if (/hooks\.slack\.com\/services\/[A-Za-z0-9/]+/.test(page)) problems.push("Something like a Slack webhook found in the page");
-if (/https:\/\/[a-z0-9-]+\.upstash\.io/.test(page)) problems.push("An Upstash database address found in the page");
-if (/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(page)) problems.push("A private key found in the page");
+if (/hooks\.slack\.com\/services\/[A-Za-z0-9/]+/.test(rawPage)) problems.push("Something like a Slack webhook found in the page");
+if (/https:\/\/[a-z0-9-]+\.upstash\.io/.test(rawPage)) problems.push("An Upstash database address found in the page");
+if (/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(rawPage)) problems.push("A private key found in the page");
 
 if (problems.length > 0) {
   console.error("Web bundle check failed:\n- " + problems.join("\n- "));

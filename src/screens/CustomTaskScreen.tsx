@@ -54,6 +54,8 @@ function CustomTaskForm({ onStart }: { onStart: (taskId: string) => void }) {
 
   async function onFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
+    // Without this, choosing the same file again (e.g. after editing it) fires no change event.
+    if (file) event.target.value = "";
     setFileName(file?.name ?? null);
     setFileError(null);
     setSummary(null);

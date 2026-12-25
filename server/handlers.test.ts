@@ -4,6 +4,7 @@ import { exampleTokenFor } from "./exampleHandler";
 import { loadServerContent } from "./content";
 import { callDeadline, type ClaudeClient } from "./claudeClient";
 import { memoryCounter } from "./rateLimit";
+import { maxReflectionChars } from "../src/assistant/limits";
 import type { ChatTurn } from "../src/assistant/promptBudget";
 import { loadPreviewSamples } from "../src/evaluation/previewFixture";
 import type { TranscriptItem } from "../src/session/sessionSchema";
@@ -154,6 +155,19 @@ describe("POST /api/chat", () => {
     expect(sent.turns).toBeUndefined();
   });
 
+  it("puts a material attached many times to one message into the prompt once, and quickly", async () => {
+    const { claude, sent } = fakeClaude();
+    const material = role.materials[0];
+    const ts = "2026-11-08T10:00:00.000Z";
+    const attached = Array.from({ length: 1_900 }, (_, index): TranscriptItem => ({
+      turn: index + 1, kind: "event", event: "data_attached", materialId: material.id, content: "x", ts,
+    }));
+    const response = await handleChat(post("/api/chat", { roleId: role.id, transcript: [...attached, userMessage(1_901, "Ahoj")] }), deps(claude));
+    expect(response.status).toBe(200);
+    await response.text();
+    expect(sent.turns?.at(-1)?.content.split(`soubor="${material.file}"`)).toHaveLength(2);
+  });
+
   it("rejects an oversized body", async () => {
     const { claude } = fakeClaude();
     const huge = post("/api/chat", { roleId: role.id, transcript: [userMessage(1, "x".repeat(1_100_000))] });
@@ -255,6 +269,38 @@ describe("POST /api/evaluate", () => {
     const response = await handleEvaluate(post("/api/evaluate", body), deps(claude));
     expect(response.status).toBeGreaterThanOrEqual(400);
     expect(sent.prompt).toBeUndefined();
+  });
+
+  // Small enough in bytes, but over a million values: checking them took gigabytes of memory.
+  it.each([
+    ["in the conversation", 1_000_000, (items: unknown[]) => ({ ...session, transcript: items })],
+    // Few enough bytes for any size cap, but zod would overflow the stack on them.
+    ["deeper in the evaluation", 60_000, (items: unknown[]) => ({ ...session, evaluation: { output: { dimensions: [{ evidence: items }] } } })],
+  ])("refuses a huge list of empty items %s before checking it", async (_name, count, build) => {
+    const { claude, sent } = fakeClaude();
+    const body = { roleId: role.id, session: build(Array.from({ length: count }, () => ({}))) };
+    const response = await handleEvaluate(post("/api/evaluate", body), deps(claude));
+    expect(response.status).toBe(413);
+    expect(await response.json()).toMatchObject({ error: { code: "too_large" } });
+    expect(sent.prompt).toBeUndefined();
+  });
+
+  it("accepts the longest record it allows", async () => {
+    const { claude } = fakeClaude();
+    const events = Array.from({ length: 2_000 - session.transcript.length }, (_, index): TranscriptItem => ({
+      turn: 1_000 + index, kind: "event", event: "submission_saved", content: "Uloženo", ts: "2026-11-08T10:00:00.000Z",
+    }));
+    const response = await handleEvaluate(post("/api/evaluate", { roleId: role.id, session: { ...session, transcript: [...session.transcript, ...events] } }), deps(claude));
+    expect(((await response.json()) as EvaluateResponse).kind).toBe("ok");
+  });
+
+  it("shortens a comment that is too long instead of refusing the locked attempt", async () => {
+    const { claude, sent } = fakeClaude();
+    // The emoji lies across the cut: its half must not reach Claude.
+    const reflection = "k".repeat(maxReflectionChars - 1) + "😀" + "KONEC";
+    const response = await handleEvaluate(post("/api/evaluate", { roleId: role.id, session: { ...session, reflection } }), deps(claude));
+    expect(response.status).toBe(200);
+    expect(sent.prompt).toContain(`<komentar_k_postupu>${"k".repeat(maxReflectionChars - 1)}</komentar_k_postupu>`);
   });
 
   it("refuses a record that stays over the prompt budget after shortening, instead of paying for it", async () => {

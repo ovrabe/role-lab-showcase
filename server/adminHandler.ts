@@ -282,6 +282,17 @@ export async function readDays(limiter: RateLimiter, dayCount: number, skip: num
   );
 }
 
+// A damaged or older-shaped value, or a cache outage, must not break the admin or the morning
+// message: it counts as no cache, and a fresh summary is written instead.
+async function readCachedSummary(cache: SummaryCache, key: string): Promise<AdminSummary | null> {
+  try {
+    const cached = await cache.get(key);
+    return cached ? validateAdminSummary(JSON.parse(cached)) : null;
+  } catch {
+    return null;
+  }
+}
+
 export type SummaryOutcome = { ok: true; summary: AdminSummary; cached: boolean } | { ok: false; code: string; status: number };
 
 /** The AI summary of the last dayCount days: from today's cache, or newly written by the quick model. */
@@ -290,8 +301,8 @@ export async function writeSummary(deps: AdminDeps, dayCount: number, refresh: b
   const cache = deps.summaryCache ?? memorySummaryCache();
   const key = `admin:summary:${pragueDay(now)}:${dayCount}`;
   if (!refresh) {
-    const cached = await cache.get(key);
-    if (cached) return { ok: true, summary: JSON.parse(cached) as AdminSummary, cached: true };
+    const cached = await readCachedSummary(cache, key);
+    if (cached) return { ok: true, summary: cached, cached: true };
   }
   if (!claude?.evaluateChallenge) return { ok: false, code: "unavailable", status: 503 };
   // Only a new summary counts; a cached one costs nothing.
@@ -305,7 +316,8 @@ export async function writeSummary(deps: AdminDeps, dayCount: number, refresh: b
     const result = validateAdminSummary(parseJsonReply(reply));
     await call.finish(result ? "ok" : "invalid_json");
     if (!result) return { ok: false, code: "invalid_reply", status: 502 };
-    await cache.set(key, JSON.stringify(result));
+    // The summary is paid for: a failed cache write only means the next request writes it again.
+    await cache.set(key, JSON.stringify(result)).catch((error) => console.error("Caching the admin summary failed:", error));
     return { ok: true, summary: result, cached: false };
   } catch (error) {
     const failure = asClaudeError(error);

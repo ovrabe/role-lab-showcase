@@ -1,5 +1,6 @@
 import { useState, type FocusEvent } from "react";
 import type { TaskSessionControls } from "../session/useTaskSession";
+import { maxReflectionChars } from "../assistant/limits";
 import { t } from "../i18n";
 
 // The upper limit for every task (docs/SPEC.md, section 4). Going over is allowed while
@@ -87,6 +88,7 @@ export function SubmissionPanel({ controls, charLimit, onSubmit }: SubmissionPan
           id="reflection"
           value={session.reflection}
           onChange={(event) => controls.setReflection(event.target.value)}
+          maxLength={maxReflectionChars}
           onFocus={bringFieldToTop}
           rows={3}
           className="rl-submission-field w-full rounded-control border border-line bg-surface p-3 text-base"

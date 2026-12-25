@@ -130,6 +130,35 @@ describe("/api/admin", () => {
     expect(prompts).toHaveLength(2);
   });
 
+  it("writes a fresh summary when the cached one is damaged, of an old shape or unreadable", async () => {
+    const { deps } = await setup();
+    let calls = 0;
+    deps.claude = { evaluateChallenge: async () => (calls++, JSON.stringify({ headline: "Nové.", details: "Čerstvé." })) } as AdminDeps["claude"];
+    const key = `admin:summary:${pragueDay(new Date())}:7`;
+    for (const stored of ["{not json", JSON.stringify({ foo: 1 })]) {
+      const cache = memorySummaryCache();
+      await cache.set(key, stored);
+      deps.summaryCache = cache;
+      expect(await (await call(deps, { action: "summary", days: 7 })).json()).toEqual({ headline: "Nové.", details: "Čerstvé.", cached: false });
+    }
+    deps.summaryCache = { get: async () => { throw new Error("cache down"); }, set: async () => {} };
+    expect((await call(deps, { action: "summary", days: 7 })).status).toBe(200);
+    expect(calls).toBe(3);
+  });
+
+  it("shows a paid summary even when it cannot be cached, and reads a valid cached one", async () => {
+    const { deps } = await setup();
+    deps.claude = { evaluateChallenge: async () => JSON.stringify({ headline: "Nové.", details: "Čerstvé." }) } as AdminDeps["claude"];
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    deps.summaryCache = { get: async () => null, set: async () => { throw new Error("cache down"); } };
+    expect(await (await call(deps, { action: "summary", days: 7 })).json()).toEqual({ headline: "Nové.", details: "Čerstvé.", cached: false });
+    errors.mockRestore();
+    const cache = memorySummaryCache();
+    await cache.set(`admin:summary:${pragueDay(new Date())}:7`, JSON.stringify({ headline: "Uložené.", details: "Z cache." }));
+    deps.summaryCache = cache;
+    expect(await (await call(deps, { action: "summary", days: 7 })).json()).toEqual({ headline: "Uložené.", details: "Z cache.", cached: true });
+  });
+
   it("returns the previous period for trends", async () => {
     const { deps } = await setup();
     const body = (await (await call(deps, { action: "overview", days: 7 })).json()) as AdminOverview;

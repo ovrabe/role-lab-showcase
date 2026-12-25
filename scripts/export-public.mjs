@@ -42,14 +42,15 @@ copyFileSync("scripts/public/README.md", join(target, "README.md"));
 rmSync(join(target, "scripts/public"), { recursive: true, force: true });
 
 // Final check against the real keys: nothing that gives a trap away may appear in the copy.
-// Role keys: the trap titles, which name the exact data ("Nulové náklady u …").
+// Role keys: the trap titles, which name the exact data ("Nulové náklady u …"), and what is wrong.
 // Challenge keys: their titles are short generic phrases that the public rubric uses too
 // ("Tvar odpovědi"), so the check looks for the long, specific texts instead: what is
 // wrong, when it counts as caught, and the strong answer.
 const keyFiles = readdirSync("evaluator-data", { recursive: true }).filter((name) => name.endsWith(".key.json"));
 const secrets = keyFiles.flatMap((name) => {
   const key = JSON.parse(readFileSync(join("evaluator-data", name), "utf8"));
-  if (!name.startsWith("challenges")) return key.traps.map((trap) => trap.title);
+  // Challenge keys sit in challenges/ and, translated, in i18n/<language>/challenges/.
+  if (!name.split(/[\\/]/).includes("challenges")) return key.traps.flatMap((trap) => [trap.title, trap.whatIsWrong]);
   return [...key.traps.flatMap((trap) => [trap.whatIsWrong, trap.caughtIf]), key.strongAnswer];
 });
 const trapTitles = secrets.filter((text) => typeof text === "string" && text.trim() !== "").map((text) => text.toLowerCase());

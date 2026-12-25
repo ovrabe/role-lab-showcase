@@ -35,7 +35,7 @@ Před každým krokem ukázat autorovi krátký plán, po každém se zastavit.
 
 Rumunština vyšla 14. 12. 2026 jako 3.1.0 (beta, bez revize rodilým mluvčím).
 
-- **Trh:** mezinárodní firma v EU, částky v eurech, bez zákonů konkrétní země. Záludnosti, které stojí na českém zákoně nebo svátcích (např. výpovědní lhůta u recruitera), se přepíšou tak, aby fakt stál v podkladech (např. výpovědní lhůta ze smlouvy kandidáta). Poměry čísel zůstanou.
+- **Trh:** mezinárodní firma v EU, částky v eurech, bez zákonů konkrétní země. Záludnosti, které stojí na českém zákoně nebo svátcích, se přepíšou tak, aby fakt stál v podkladech. Poměry čísel zůstanou.
 - **Vydání po částech:** **3.2.0** anglické rozhraní, přepínač „CS | EN“ a první tři role (AI tech lead, projektový manažer, recruiter); **3.3.0** zbylých šest rolí (13 úkolů, `research-associate-inflammation` zůstal jen česky).
 - **Bez štítku Beta.**
 - **Jen česky zůstane** admin a scénář pro testery (`/testovani`). Přeloží se i O projektu, Jak vznikl, Co je nového a vlastní výzva.

@@ -2,6 +2,17 @@
 
 An overview of the changes in every version of Role Lab. The format is based on Keep a Changelog and versions follow semantic versioning: a fix raises the last number, a new feature the middle one, a major change the first.
 
+## 3.3.2 – 25 Dec 2026
+
+Small fixes.
+
+### Fixed
+
+- Your own challenge reads the same table again when you choose it a second time, for example after editing it in Excel. Before, the old list of columns stayed.
+- A long note on your approach no longer blocks the evaluation. The field takes at most 5,000 characters, and a longer note submitted earlier is shortened for the evaluation.
+- The server refuses absurdly large requests right at the start, so they do not slow others down.
+- The tool that builds the app is updated for a security fix.
+
 ## 3.3.1 – 15 Dec 2026
 
 The daily challenge straight from the welcome page.

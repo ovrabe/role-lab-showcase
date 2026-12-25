@@ -6,7 +6,7 @@ import type { RoleConfig } from "../src/roles/roleSchema.js";
 import { buildAssistantTurns } from "../src/prompts/assistant.js";
 import { buildEvaluatorPrompt } from "../src/prompts/evaluator.js";
 import { fitTurnsToBudget } from "../src/assistant/promptBudget.js";
-import { maxAssistantChars, maxEventChars, maxMessageChars, maxUserMessages } from "../src/assistant/limits.js";
+import { maxAssistantChars, maxEventChars, maxMessageChars, maxReflectionChars, maxUserMessages } from "../src/assistant/limits.js";
 import { maxPromptBytes } from "../src/assistant/promptBudget.js";
 import { validateEvaluation } from "../src/evaluation/validateEvaluation.js";
 import type { StoredEvaluation } from "../src/evaluation/evaluationSchema.js";
@@ -44,7 +44,6 @@ import { exampleTokenFor } from "./exampleHandler.js";
 // so the item cap is generous: 300 could be reached by switching tabs on a phone.
 const maxTranscriptItems = 2_000;
 export const maxSubmissionChars = 10_000;
-const maxReflectionChars = 5_000;
 
 const Transcript = z.array(TranscriptItem).max(maxTranscriptItems);
 const ChatRequest = z.object({ roleId: z.string(), transcript: Transcript });
@@ -211,6 +210,10 @@ export async function handleChat(request: Request, deps: HandlerDeps): Promise<R
   });
 }
 
+// The cut may split an emoji in half; the broken half goes too, it is not valid text.
+const shortenReflection = (text: string) =>
+  text.length > maxReflectionChars ? text.slice(0, maxReflectionChars).replace(/[\uD800-\uDBFF]$/, "") : text;
+
 export async function handleEvaluate(request: Request, deps: HandlerDeps): Promise<Response> {
   const { limiter, issues } = deps;
   // A whole attempt can be long (25 messages, long answers). The prompt is cut to its budget
@@ -222,13 +225,11 @@ export async function handleEvaluate(request: Request, deps: HandlerDeps): Promi
   const task = await resolveTask(deps, parsed.data.roleId);
   if (!task) return badRequest("unknown_role", "Unknown role.");
   const { role } = task;
-  const { session } = parsed.data;
+  const session = { ...parsed.data.session, reflection: shortenReflection(parsed.data.session.reflection) };
   if (session.roleId !== role.id) return badRequest("invalid_request", "Session belongs to another role.");
   const problem = transcriptProblem(role, session.transcript);
   if (problem) return badRequest("invalid_request", problem);
-  if (session.submission.length > maxSubmissionChars || session.reflection.length > maxReflectionChars) {
-    return badRequest("too_large", "Submission too long.", 413);
-  }
+  if (session.submission.length > maxSubmissionChars) return badRequest("too_large", "Submission too long.", 413);
   if (!session.submittedAt) return badRequest("invalid_request", "Only a submitted attempt can be evaluated.");
   if (!isTimestamp(session.startedAt) || !isTimestamp(session.submittedAt)) return badRequest("invalid_request", "Invalid time of the attempt.");
 
